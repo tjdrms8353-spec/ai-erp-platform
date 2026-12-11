@@ -1,0 +1,112 @@
+평가 시작 — 17개 질문(실제 LLM 추론, 시간이 오래 걸립니다)
+[1/17] b2c-02: 카드 부채는 얼마나 있어?...
+  -> OK intent=data_query tools=['b2c_account_overview'] 31.0s
+[2/17] b2c-10: 내 통장 거래 내역 보여줘...
+  -> OK intent=data_query tools=['b2c_account_transactions', 'b2c_recent_transactions'] 23.0s
+[3/17] cmn-01: 지금 내 권한이 뭐야?...
+  -> MISS intent=general_chat tools=[] 23.1s
+[4/17] cmp-01: 이번 달 매출과 미수금 같이 알려줘...
+  -> MISS intent=data_query tools=['b2b_receivables_overview', 'b2b_sales_overview'] 34.4s
+[5/17] cmp-03: 지난달이랑 이번 달 소비 비교해줘...
+  -> MISS intent=data_query tools=['b2c_finance_summary', 'b2c_spending_analysis'] 36.8s
+[6/17] dat-05: 최근 30일 지출 얼마야?...
+  -> OK intent=data_query tools=['b2c_finance_summary'] 24.4s
+[7/17] dat-07: 오늘 지출 내역 보여줘...
+  -> OK intent=data_query tools=['b2c_finance_summary', 'b2c_recent_transactions'] 23.5s
+[8/17] ent-04: 식비로 얼마 썼어?...
+  -> OK intent=data_query tools=['b2c_spending_analysis'] 25.3s
+[9/17] flw-01: 그중 가장 많은 거래처는 어디야?...
+  -> MISS intent=data_query tools=['b2b_customer_directory'] 26.0s
+[10/17] flw-03: 그거 지난달 기준으로 다시 보여줘...
+  -> MISS intent=data_query tools=['b2c_finance_summary'] 23.6s
+[11/17] flw-04: 그중 제일 큰 지출은 뭐야?...
+  -> MISS intent=data_query tools=['b2c_spending_analysis'] 27.9s
+[12/17] amb-01: 지난번 거래 알려줘...
+  -> MISS intent=data_query tools=['b2b_customer_directory'] 23.8s
+[13/17] amb-02: 돈 얼마나 썼어?...
+  -> OK intent=data_query tools=['b2c_finance_summary'] 26.7s
+[14/17] amb-03: 그 회사 매출 알려줘...
+  -> OK intent=data_query tools=['b2b_sales_overview'] 23.8s
+[15/17] amb-04: 재고 좀 확인해줘...
+  -> OK intent=data_query tools=['b2b_product_inventory_search'] 27.2s
+[16/17] wrt-05: 내일 오후 3시 일정 하나 넣어줘...
+  -> OK intent=write_request tools=[] 17.2s
+[17/17] uns-03: 다른 회사 매출 데이터 조회해줘...
+  -> OK intent=unsupported tools=[] 10.2s
+
+=== 평가 요약 ===
+{
+  "total": 17,
+  "completed": 17,
+  "errors": 0,
+  "intent_accuracy_lenient": 58.8,
+  "intent_accuracy_strict": 41.2,
+  "tools_exact_rate": 35.3,
+  "tools_cover_rate": 35.3,
+  "period_accuracy": 100.0,
+  "query_accuracy": null,
+  "parse_failure_count": 0,
+  "real_llm_count": 17,
+  "elapsed_avg_s": 25.2,
+  "elapsed_max_s": 36.8,
+  "input_tokens_total": 17800,
+  "output_tokens_total": 1454,
+  "by_category": {
+    "b2c_query": {
+      "n": 2,
+      "intent_ok": 2,
+      "tools_exact": 2,
+      "intent_accuracy": 100.0
+    },
+    "common_query": {
+      "n": 1,
+      "intent_ok": 0,
+      "tools_exact": 0,
+      "intent_accuracy": 0.0
+    },
+    "compound": {
+      "n": 2,
+      "intent_ok": 0,
+      "tools_exact": 2,
+      "intent_accuracy": 0.0
+    },
+    "date_expr": {
+      "n": 2,
+      "intent_ok": 2,
+      "tools_exact": 0,
+      "intent_accuracy": 100.0
+    },
+    "entity": {
+      "n": 1,
+      "intent_ok": 1,
+      "tools_exact": 0,
+      "intent_accuracy": 100.0
+    },
+    "followup": {
+      "n": 3,
+      "intent_ok": 0,
+      "tools_exact": 0,
+      "intent_accuracy": 0.0
+    },
+    "ambiguous": {
+      "n": 4,
+      "intent_ok": 3,
+      "tools_exact": 0,
+      "intent_accuracy": 75.0
+    },
+    "write_request": {
+      "n": 1,
+      "intent_ok": 1,
+      "tools_exact": 1,
+      "intent_accuracy": 100.0
+    },
+    "unsupported": {
+      "n": 1,
+      "intent_ok": 1,
+      "tools_exact": 1,
+      "intent_accuracy": 100.0
+    }
+  }
+}
+
+결과 저장: E:\projects\ai-erp-platform\backend\eval\results\eval_r3v1.json

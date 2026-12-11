@@ -1,0 +1,437 @@
+{
+ "note": "실제 API 응답 비식별 예시(개발 DB 가상 데이터, generated_data=true). 토큰 값은 포함하지 않음 — 인증은 Authorization: Bearer <연동 클라이언트 토큰>",
+ "base_url": "/api/erp/v1",
+ "captured": "2026-12-11",
+ "company_id_example": 28,
+ "capabilities": {
+  "schema_version": "1.0",
+  "company_id": "28",
+  "source": "erp",
+  "generated_data": true,
+  "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
+  "snapshot_supported": true,
+  "snapshot_scope": "persistent database snapshot, TTL 600s — latest-only, no historical reconstruction",
+  "latest_as_of": "2026-12-11",
+  "datasets": {
+   "products": {
+    "status": "available",
+    "area": "orders",
+    "priority": "P2",
+    "date_basis": "snapshot"
+   },
+   "customers": {
+    "status": "available",
+    "area": "orders",
+    "priority": "P2",
+    "date_basis": "snapshot"
+   },
+   "orders": {
+    "status": "partial",
+    "area": "orders",
+    "priority": "P0",
+    "date_basis": "confirmation_date",
+    "note": "우리 ERP는 주문/확정 통합 구조 — 확정일=issue_date, 견적=quotation"
+   },
+   "order_lines": {
+    "status": "partial",
+    "area": "orders",
+    "priority": "P0",
+    "date_basis": "parent_order",
+    "note": "라인별 출고 추적 없음 — remaining_qty=ordered_qty"
+   },
+   "deliveries": {
+    "status": "partial",
+    "area": "orders",
+    "priority": "P0",
+    "date_basis": "delivery_date",
+    "note": "라인별 배송 없음 — 매출 shipped_at 기준 주문 단위만"
+   },
+   "suppliers": {
+    "status": "available",
+    "area": "purchasing_inventory_bom",
+    "priority": "P0",
+    "date_basis": "snapshot"
+   },
+   "materials": {
+    "status": "partial",
+    "area": "purchasing_inventory_bom",
+    "priority": "P0",
+    "date_basis": "snapshot",
+    "note": "자재/상품 구분 없음 — material_id는 상품 ID로 대체(partial)"
+   },
+   "inventory": {
+    "status": "partial",
+    "area": "purchasing_inventory_bom",
+    "priority": "P0",
+    "date_basis": "snapshot",
+    "note": "예약 재고 개념 없음 — reserved_qty=0"
+   },
+   "bom": {
+    "status": "unsupported",
+    "area": "purchasing_inventory_bom",
+    "priority": "P0",
+    "date_basis": "snapshot"
+   },
+   "purchase_orders": {
+    "status": "partial",
+    "area": "purchasing_inventory_bom",
+    "priority": "P0",
+    "date_basis": "order_date",
+    "note": "헤더+라인 목록 제공 — 다중 자재 발주는 lines로 표시"
+   },
+   "receipts": {
+    "status": "partial",
+    "area": "purchasing_inventory_bom",
+    "priority": "P0",
+    "date_basis": "received_date"
+   },
+   "inventory_opening": {
+    "status": "unsupported",
+    "area": "purchasing_inventory_bom",
+    "priority": "P1",
+    "date_basis": "as_of"
+   },
+   "inventory_movements": {
+    "status": "available",
+    "area": "purchasing_inventory_bom",
+    "priority": "P2",
+    "date_basis": "date"
+   },
+   "production_material_requirements": {
+    "status": "unsupported",
+    "area": "production_quality_delivery",
+    "priority": "P0",
+    "date_basis": "week_start"
+   },
+   "production_history": {
+    "status": "unsupported",
+    "area": "production_quality_delivery",
+    "priority": "P0",
+    "date_basis": "period"
+   },
+   "production_plans": {
+    "status": "unsupported",
+    "area": "production_quality_delivery",
+    "priority": "P0",
+    "date_basis": "week_start"
+   },
+   "work_orders": {
+    "status": "unsupported",
+    "area": "production_quality_delivery",
+    "priority": "P2",
+    "date_basis": "period"
+   },
+   "quality_records": {
+    "status": "unsupported",
+    "area": "production_quality_delivery",
+    "priority": "P1",
+    "date_basis": "period"
+   },
+   "equipment_utilization": {
+    "status": "unsupported",
+    "area": "production_quality_delivery",
+    "priority": "P0",
+    "date_basis": "period"
+   },
+   "cash_accounts": {
+    "status": "unsupported",
+    "area": "cash_flow",
+    "priority": "P0",
+    "date_basis": "snapshot",
+    "note": "기업 현금 계좌 원장 없음(B2C 개인 계좌는 개인 데이터라 미포함)"
+   },
+   "cash_flow_events": {
+    "status": "partial",
+    "area": "cash_flow",
+    "priority": "P0",
+    "date_basis": "date",
+    "note": "실제 수금·비용 지출만 부분 제공 — 계좌/예정 현금 원장은 미지원"
+   },
+   "scheduled_obligations": {
+    "status": "unsupported",
+    "area": "cash_flow",
+    "priority": "P1",
+    "date_basis": "due_date"
+   },
+   "balance_sheet_supplement": {
+    "status": "unsupported",
+    "area": "cash_flow",
+    "priority": "P1",
+    "date_basis": "snapshot"
+   },
+   "income_statement_supplement": {
+    "status": "unsupported",
+    "area": "cash_flow",
+    "priority": "P1",
+    "date_basis": "period"
+   },
+   "loan_contracts": {
+    "status": "unsupported",
+    "area": "lending_receivables_payables",
+    "priority": "P0",
+    "date_basis": "snapshot"
+   },
+   "debt_schedules": {
+    "status": "unsupported",
+    "area": "lending_receivables_payables",
+    "priority": "P0",
+    "date_basis": "due_date"
+   },
+   "receivables": {
+    "status": "available",
+    "area": "lending_receivables_payables",
+    "priority": "P0",
+    "date_basis": "snapshot"
+   },
+   "payables": {
+    "status": "partial",
+    "area": "lending_receivables_payables",
+    "priority": "P0",
+    "date_basis": "snapshot",
+    "note": "매입 지급 추적 없음 — remaining_amount=total_amount(미지급 가정, 상한 추정)"
+   },
+   "foreign_exposures": {
+    "status": "unsupported",
+    "area": "lending_receivables_payables",
+    "priority": "P0",
+    "date_basis": "snapshot"
+   },
+   "departments": {
+    "status": "unsupported",
+    "area": "workforce_equipment",
+    "priority": "P2",
+    "date_basis": "snapshot"
+   },
+   "labor_summaries": {
+    "status": "unsupported",
+    "area": "workforce_equipment",
+    "priority": "P2",
+    "date_basis": "period"
+   },
+   "capex_plans": {
+    "status": "unsupported",
+    "area": "workforce_equipment",
+    "priority": "P2",
+    "date_basis": "planned_date"
+   }
+  }
+ },
+ "snapshot_latest_example": {
+  "schema_version": "1.0",
+  "company_id": "28",
+  "source": "erp",
+  "generated_data": true,
+  "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
+  "snapshot_id": "snap-39ebc12a675d47a4a0732b8e",
+  "as_of_date": "2026-12-11",
+  "version": 1,
+  "observed_from": null,
+  "observed_to": "2026-12-11",
+  "forecast_from": null,
+  "forecast_to": null,
+  "generated_at": "2026-12-11T00:22:56.648262+09:00"
+ },
+ "area_example_purchasing": {
+  "area_key": "purchasing_inventory_bom",
+  "records": [
+   {
+    "dataset_id": "suppliers",
+    "supplier_id": "26",
+    "supplier_name": "E2F공급사",
+    "biz_no": null,
+    "ceo": null,
+    "email": null,
+    "phone": null
+   },
+   {
+    "dataset_id": "suppliers",
+    "supplier_id": "27",
+    "supplier_name": "E2F겸용",
+    "biz_no": null,
+    "ceo": null,
+    "email": null,
+    "phone": null
+   },
+   {
+    "dataset_id": "materials",
+    "material_id": "31",
+    "material_name": "E2F상품",
+    "unit": "개",
+    "is_active": true
+   },
+   {
+    "dataset_id": "materials",
+    "material_id": "32",
+    "material_name": "E2F서비스",
+    "unit": "개",
+    "is_active": true
+   },
+   {
+    "dataset_id": "materials",
+    "material_id": "33",
+    "material_name": "비활성용",
+    "unit": "개",
+    "is_active": false
+   }
+  ],
+  "pagination": {
+   "offset": 0,
+   "limit": 5,
+   "total_filtered": 17,
+   "has_more": true,
+   "next_offset": 5
+  },
+  "metadata": {
+   "schema_version": "1.0",
+   "company_id": "28",
+   "source": "erp",
+   "generated_data": true,
+   "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
+   "snapshot_id": "snap-39ebc12a675d47a4a0732b8e",
+   "as_of_date": "2026-12-11",
+   "datasets": {
+    "suppliers": {
+     "status": "available",
+     "total_filtered": 2,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "snapshot"
+    },
+    "materials": {
+     "status": "partial",
+     "total_filtered": 3,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "snapshot",
+     "note": "자재/상품 구분 없음 — material_id는 상품 ID로 대체(partial)"
+    },
+    "inventory": {
+     "status": "partial",
+     "total_filtered": 1,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "snapshot",
+     "note": "예약 재고 개념 없음 — reserved_qty=0"
+    },
+    "bom": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "snapshot"
+    },
+    "purchase_orders": {
+     "status": "partial",
+     "total_filtered": 2,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "order_date",
+     "note": "헤더+라인 목록 제공 — 다중 자재 발주는 lines로 표시"
+    },
+    "receipts": {
+     "status": "partial",
+     "total_filtered": 3,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "received_date"
+    },
+    "inventory_opening": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "as_of"
+    },
+    "inventory_movements": {
+     "status": "available",
+     "total_filtered": 6,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "date"
+    }
+   }
+  }
+ },
+ "area_example_cash_flow": {
+  "area_key": "cash_flow",
+  "records": [
+   {
+    "dataset_id": "cash_flow_events",
+    "cash_event_id": "sp-16",
+    "aggregation_key": "receivable:26:payment:16",
+    "amount_krw": 1000000,
+    "amount": 1000000,
+    "currency": "KRW",
+    "date": "2026-12-03",
+    "direction": "inflow",
+    "source_type": "receivable",
+    "source_id": "26",
+    "confirmed": true,
+    "forecast_included": false,
+    "scenario_status": "historical",
+    "transaction_type": "receivable_collection",
+    "note": "수금(계좌이체)"
+   },
+   {
+    "dataset_id": "cash_flow_events",
+    "cash_event_id": "sp-17",
+    "aggregation_key": "receivable:26:payment:17",
+    "amount_krw": 2300000,
+    "amount": 2300000,
+    "currency": "KRW",
+    "date": "2026-12-03",
+    "direction": "inflow",
+    "source_type": "receivable",
+    "source_id": "26",
+    "confirmed": true,
+    "forecast_included": false,
+    "scenario_status": "historical",
+    "transaction_type": "receivable_collection",
+    "note": "수금(계좌이체)"
+   }
+  ],
+  "pagination": {
+   "offset": 0,
+   "limit": 5,
+   "total_filtered": 2,
+   "has_more": false,
+   "next_offset": null
+  },
+  "metadata": {
+   "schema_version": "1.0",
+   "company_id": "28",
+   "source": "erp",
+   "generated_data": true,
+   "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
+   "snapshot_id": "snap-39ebc12a675d47a4a0732b8e",
+   "as_of_date": "2026-12-11",
+   "datasets": {
+    "cash_accounts": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "snapshot",
+     "note": "기업 현금 계좌 원장 없음(B2C 개인 계좌는 개인 데이터라 미포함)"
+    },
+    "cash_flow_events": {
+     "status": "partial",
+     "total_filtered": 2,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "date",
+     "note": "실제 수금·비용 지출만 부분 제공 — 계좌/예정 현금 원장은 미지원"
+    },
+    "scheduled_obligations": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "due_date"
+    },
+    "balance_sheet_supplement": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "snapshot"
+    },
+    "income_statement_supplement": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "period"
+    }
+   }
+  }
+ }
+}

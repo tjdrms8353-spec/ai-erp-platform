@@ -1,0 +1,24 @@
+PASS: OCR 요청 접수(202)
+PASS: 실제 백그라운드 워커 처리 완료
+PASS: 한국어 OCR 완료 상태
+PASS: 금액 6,500 추출
+PASS: 사업자번호 추출
+PASS: 신뢰도 기록
+PASS: 엔진/버전 기록
+PASS: 동일 설정 재요청 시 재사용
+PASS: 언어 변경 시 재처리(새 작업)
+PASS: 텍스트 PDF 직접 추출(pdf_text)
+PASS: 직접 추출 신뢰도 null
+PASS: PO-2026-001 추출
+PASS: 혼합 PDF 페이지별 방식(pdf_text+ocr)
+PASS: 페이지 초과 명확한 실패
+PASS: 타 워크스페이스 OCR 요청 차단
+PASS: 타 워크스페이스 결과 조회 차단
+PASS: 비인증 OCR 차단
+PASS: OCR 참조 파일 삭제 보호(409)
+PASS: COMPANY 워크스페이스 OCR 요청
+PASS: OCR 중 일반 API 정상 응답
+PASS: 파일 목록 API 정상
+PASS: 문서함 API 정상
+
+=== 22/22 PASS ===

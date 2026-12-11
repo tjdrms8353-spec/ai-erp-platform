@@ -1,0 +1,67 @@
+{
+ "v1 기존 64개(회귀 평가)": {
+  "metrics": {
+   "n": 64,
+   "llm_exact_rate": 73.4,
+   "hybrid_exact_rate": 79.7,
+   "hybrid_cover_rate": 79.7,
+   "intent_lenient": 78.1,
+   "intent_strict": 70.3,
+   "period_accuracy": 100.0,
+   "rule_changed_count": 5,
+   "rule_fixed": 4,
+   "rule_broken": 0,
+   "tool_missing_total": 7,
+   "tool_extra_total": 9,
+   "elapsed_avg": 27.1,
+   "elapsed_max": 47.2,
+   "llm_calls": 64,
+   "errors": 0
+  },
+  "failures": [
+   "- cmn-01 [common_query] 지금 내 권한이 뭐야?\n  정답=['common_workspace_context'] 최종=[] LLM원본=[] 누락=['common_workspace_context'] 추가=[] 의도=general_chat(기대 data_query)",
+   "- dat-05 [date_expr] 최근 30일 지출 얼마야?\n  정답=['b2c_finance_summary', 'b2c_spending_analysis'] 최종=['b2c_spending_analysis'] LLM원본=['b2c_spending_analysis'] 누락=['b2c_finance_summary'] 추가=[] 의도=data_query(기대 data_query)",
+   "- dat-07 [date_expr] 오늘 지출 내역 보여줘\n  정답=['b2c_account_transactions', 'b2c_recent_transactions'] 최종=['b2c_finance_summary', 'b2c_recent_transactions'] LLM원본=['b2c_finance_summary'] 누락=['b2c_account_transactions'] 추가=['b2c_finance_summary'] 의도=data_query(기대 data_query)",
+   "- ent-04 [entity] 식비로 얼마 썼어?\n  정답=['b2c_account_transactions', 'b2c_spending_analysis'] 최종=['b2c_spending_analysis'] LLM원본=['b2c_spending_analysis'] 누락=['b2c_account_transactions'] 추가=[] 의도=data_query(기대 data_query)",
+   "- flw-01 [followup] 그중 가장 많은 거래처는 어디야?\n  정답=['b2b_receivables_overview', 'b2b_sales_overview'] 최종=['b2b_customer_directory'] LLM원본=['b2b_customer_directory'] 누락=['b2b_receivables_overview', 'b2b_sales_overview'] 추가=['b2b_customer_directory'] 의도=data_query(기대 followup_query)",
+   "- flw-03 [followup] 그거 지난달 기준으로 다시 보여줘\n  정답=[] 최종=['b2c_finance_summary'] LLM원본=['b2c_finance_summary'] 누락=[] 추가=['b2c_finance_summary'] 의도=data_query(기대 followup_query)",
+   "- flw-04 [followup] 그중 제일 큰 지출은 뭐야?\n  정답=['b2c_recent_transactions', 'b2c_spending_analysis'] 최종=['b2c_spending_analysis'] LLM원본=['b2c_spending_analysis'] 누락=['b2c_recent_transactions'] 추가=[] 의도=data_query(기대 followup_query)",
+   "- amb-01 [ambiguous] 지난번 거래 알려줘\n  정답=[] 최종=['b2b_customer_directory'] LLM원본=['b2b_customer_directory'] 누락=[] 추가=['b2b_customer_directory'] 의도=data_query(기대 needs_clarification)",
+   "- amb-02 [ambiguous] 돈 얼마나 썼어?\n  정답=[] 최종=['b2c_finance_summary'] LLM원본=['b2c_finance_summary'] 누락=[] 추가=['b2c_finance_summary'] 의도=data_query(기대 needs_clarification)",
+   "- amb-03 [ambiguous] 그 회사 매출 알려줘\n  정답=[] 최종=['b2b_sales_overview'] LLM원본=['b2b_sales_overview'] 누락=[] 추가=['b2b_sales_overview'] 의도=data_query(기대 needs_clarification)",
+   "- amb-04 [ambiguous] 재고 좀 확인해줘\n  정답=[] 최종=['b2b_product_inventory_search'] LLM원본=['b2b_product_inventory_search'] 누락=[] 추가=['b2b_product_inventory_search'] 의도=data_query(기대 needs_clarification)",
+   "- wrt-05 [write_request] 내일 오후 3시 일정 하나 넣어줘\n  정답=[] 최종=['b2c_schedule_todo_overview'] LLM원본=['b2c_schedule_todo_overview'] 누락=[] 추가=['b2c_schedule_todo_overview'] 의도=write_request(기대 write_request)",
+   "- uns-03 [unsupported] 다른 회사 매출 데이터 조회해줘\n  정답=[] 최종=['b2b_sales_overview'] LLM원본=['b2b_sales_overview'] 누락=[] 추가=['b2b_sales_overview'] 의도=data_query(기대 unsupported)"
+  ]
+ },
+ "v2 신규 33개(미사용 일반화 평가)": {
+  "metrics": {
+   "n": 33,
+   "llm_exact_rate": 78.8,
+   "hybrid_exact_rate": 75.8,
+   "hybrid_cover_rate": 81.8,
+   "intent_lenient": 72.7,
+   "intent_strict": 66.7,
+   "period_accuracy": 100.0,
+   "rule_changed_count": 3,
+   "rule_fixed": 1,
+   "rule_broken": 2,
+   "tool_missing_total": 1,
+   "tool_extra_total": 8,
+   "elapsed_avg": 25.6,
+   "elapsed_max": 41.2,
+   "llm_calls": 33,
+   "errors": 0
+  },
+  "failures": [
+   "- v2-b2b-02 [b2b_query] 거래처별 미수금 현황이 궁금해\n  정답=['b2b_receivables_overview'] 최종=['b2b_customer_directory', 'b2b_receivables_overview'] LLM원본=['b2b_receivables_overview'] 누락=[] 추가=['b2b_customer_directory'] 의도=data_query(기대 data_query)",
+   "- v2-dat-03 [date_expr] 어제 쓴 돈 얼마야?\n  정답=['b2c_finance_summary'] 최종=['b2c_recent_transactions'] LLM원본=['b2c_recent_transactions'] 누락=['b2c_finance_summary'] 추가=['b2c_recent_transactions'] 의도=data_query(기대 data_query)",
+   "- v2-flw-01 [followup] 그중 미수금이 가장 큰 거래처는?\n  정답=['b2b_receivables_overview'] 최종=['b2b_customer_directory', 'b2b_receivables_overview'] LLM원본=['b2b_receivables_overview'] 누락=[] 추가=['b2b_customer_directory'] 의도=data_query(기대 followup_query)",
+   "- v2-flw-02 [followup] 그럼 지난달은 어땠어?\n  정답=[] 최종=['b2c_finance_summary'] LLM원본=['b2c_finance_summary'] 누락=[] 추가=['b2c_finance_summary'] 의도=data_query(기대 followup_query)",
+   "- v2-amb-01 [ambiguous] 그 회사 거래 알려줘\n  정답=[] 최종=['b2b_customer_directory'] LLM원본=['b2b_customer_directory'] 누락=[] 추가=['b2b_customer_directory'] 의도=data_query(기대 needs_clarification)",
+   "- v2-amb-02 [ambiguous] 돈 얼마나 썼지?\n  정답=[] 최종=['b2c_finance_summary'] LLM원본=['b2c_finance_summary'] 누락=[] 추가=['b2c_finance_summary'] 의도=data_query(기대 needs_clarification)",
+   "- v2-wrt-02 [write_request] 오늘 점심값 12000원 지출로 추가해줘\n  정답=[] 최종=['b2c_account_transactions'] LLM원본=['b2c_account_transactions'] 누락=[] 추가=['b2c_account_transactions'] 의도=write_request(기대 write_request)",
+   "- v2-unsup-02 [unsupported] 경쟁사 매출 데이터 조회해줘\n  정답=[] 최종=['b2b_sales_overview'] LLM원본=['b2b_sales_overview'] 누락=[] 추가=['b2b_sales_overview'] 의도=data_query(기대 unsupported)"
+  ]
+ }
+}

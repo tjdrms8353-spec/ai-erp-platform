@@ -1,0 +1,58 @@
+# 의존성
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 환경변수/시크릿 (실제 값 커밋 금지)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# 빌드 산출물
+dist/
+build/
+*.egg-info/
+
+# 로그/임시
+*.log
+storage/
+dev.db
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS/에디터
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.env.tidb
+.env.tidb.prod
+
+# ── GitHub 업로드 사전 보완(2026-12-11) ──
+# Python 가상환경(프로젝트는 .venv2 사용)
+.venv2/
+# SQLite DB 및 모든 백업 파일(실제 업무 데이터 포함)
+dev.db*
+backend/backups/
+# 대용량 OCR 언어 데이터 — MULTI_PC_SETUP_GUIDE 절차로 다운로드
+*.traineddata
+# 대용량 설치 파일·임시 산출물
+_ollama_setup.exe
+*.exe
+check_result.txt
+e2e45_rules_out.txt
+nul
+dev_backup*
+.pytest_tmp/
+*.db-journal
+*.db-wal
+*.db-shm
+# PC별 개인 설정(계정 경로 포함) — 업로드 제외, 로컬에는 보존
+scripts/devin_context_menu_*.reg
+scripts/apply_reg.ps1
+.devin/config.local.json

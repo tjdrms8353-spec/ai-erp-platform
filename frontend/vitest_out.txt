@@ -1,0 +1,13 @@
+
+ RUN  v5.1.1 E:/projects/ai-erp-platform/frontend
+
+
+ Test Files  13 passed (13)
+      Tests  104 passed (104)
+   Start at  16:59:21
+   Duration  26.84s (environment 41%, tests 31%, import 17%, setup 9%, transform 2%)
+
+Environment  jsdom was created 13 times · 64.90s total, 41% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

@@ -1,0 +1,51 @@
+=== B2C 가계부 — AI 금액 오류 수정 후 등록 ===
+PASS: B2C 지출 분류 존재
+PASS: B2C 매핑 생성
+PASS: B2C 검토 생성
+PASS: 필수값 누락 승인 차단
+PASS: 미승인 등록 차단
+PASS: 임의 SQL 필드 차단
+PASS: 사용자 수정
+PASS: 오래된 버전 승인 차단
+PASS: B2C 승인
+PASS: B2C 등록
+FAIL: 잔액 993,500 -- bal=-6500.00
+PASS: 가계부 거래 반영
+FAIL: 멱등 재시도 잔액 유지 -- bal=-6500.00
+PASS: 다른 멱등키 충돌
+FAIL: 충돌 후에도 잔액 유지
+PASS: 원본 증빙 연결
+PASS: 등록 레코드 연결
+=== B2C 카드 지출 — 부채 분리 ===
+PASS: 카드 지출 등록
+PASS: 카드 부채 증가(-12000)
+FAIL: 은행 잔액 분리 유지
+=== B2C 개인 문서함 ===
+PASS: 문서함 등록
+PASS: 문서함 조회 반영
+PASS: 원본 file_id 연결
+PASS: 참조 파일 삭제 보호
+=== B2B 매입 초안 + 실제 입고 ===
+PASS: B2B 거래처·상품 준비
+PASS: 매입 초안 등록
+PASS: 매입 draft 상태
+PASS: 서버 금액 계산
+PASS: 초안 등록 재고 미변경
+PASS: 기존 방식 발주 확정
+PASS: 입고 40 등록
+FAIL: 재고 40 증가 -- qty=-1.0 inv={'product_id': 101, 'sku': 'E2E-P1', 'product_name': 'e2e부품', 'location': '기본', 'quantity': '40.000'
+PASS: 부분 입고 상태
+FAIL: 중복 입고 방지 재고 유지 -- qty=-1.0
+=== B2B 매출 견적 ===
+PASS: 매출 견적 등록
+PASS: 견적 quote 상태
+PASS: 서버 금액 3,300,000
+=== B2B 경비 ===
+PASS: 경비 등록
+PASS: 경비 목록 반영
+=== 보안 검증 ===
+PASS: 교차 워크스페이스 목록 격리
+PASS: 비인증 차단
+
+=== 결과: 35/41 PASS ===
+exit=1

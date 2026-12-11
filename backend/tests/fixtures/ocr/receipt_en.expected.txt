@@ -1,0 +1,5 @@
+RECEIPT
+Store: Virtual Test Shop
+Date: 2026-12-15
+Item: Apple x2 $4.00
+Total: $6.50

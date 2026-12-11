@@ -1,0 +1,218 @@
+
+ RUN  v5.1.1 E:/projects/ai-erp-platform/frontend
+
+ ❯ src/components/ToolResultView.test.tsx (6 tests | 1 failed) 185ms
+   ❯ ToolResultView (6)
+     × 매출 현황 — 지표 카드와 거래처별 차트·상태별 집계를 표시한다 133ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ToolResultView.test.tsx > ToolResultView > 매출 현황 — 지표 카드와 거래처별 차트·상태별 집계를 표시한다
+TestingLibraryElementError: Unable to find an element with the text: 상태별 집계. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"mt-2 rounded-xl border border-slate-200 bg-white p-3"[39m
+      [33mdata-testid[39m=[32m"tool-result-view"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mb-2 grid grid-cols-2 gap-2 sm:grid-cols-3"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-lg bg-slate-50 px-3 py-2"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-[10px] text-slate-500"[39m
+          [36m>[39m
+            [0m확정 매출[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm font-semibold text-slate-800"[39m
+          [36m>[39m
+            [0m1,500,000원[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-[10px] text-slate-400"[39m
+          [36m>[39m
+            [0m2건[0m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"rounded-lg bg-slate-50 px-3 py-2"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-[10px] text-slate-500"[39m
+          [36m>[39m
+            [0m견적[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm font-semibold text-slate-800"[39m
+          [36m>[39m
+            [0m500,000원[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-[10px] text-slate-400"[39m
+          [36m>[39m
+            [0m1건[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mt-2"[39m
+      [36m>[39m
+        [36m<h5[39m
+          [33mclass[39m=[32m"mb-1 text-[11px] font-semibold text-slate-500"[39m
+        [36m>[39m
+          [0m기간별 추이[0m
+        [36m</h5>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"overflow-x-auto"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-label[39m=[32m"기간별 추이 차트"[39m
+            [33mclass[39m=[32m"block"[39m
+            [33mheight[39m=[32m"120"[39m
+            [33mrole[39m=[32m"img"[39m
+            [33mwidth[39m=[32m"200"[39m
+          [36m>[39m
+            [36m<g>[39m
+              [36m<rect[39m
+                [33mfill[39m=[32m"#3b82f6"[39m
+                [33mheight[39m=[32m"2"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mx[39m=[32m"8"[39m
+                [33my[39m=[32m"90"[39m
+              [36m>[39m
+                [36m<title>[39m
+                  [0m11 건수: 1원[0m
+                [36m</title>[39m
+              [36m</rect>[39m
+              [36m<rect[39m
+                [33mfill[39m=[32m"#f59e0b"[39m
+                [33mheight[39m=[32m"41.06666666666667"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mx[39m=[32m"26"[39m
+                [33my[39m=[32m"50.93333333333333"[39m
+              [36m>[39m
+                [36m<title>[39m
+                  [0m11 금액: 700,000원[0m
+                [36m</title>[39m
+              [36m</rect>[39m
+              [36m<text[39m
+                [33mfill[39m=[32m"#64748b"[39m
+                [33mfont-size[39m=[32m"9"[39m
+                [33mtext-anchor[39m=[32m"middle"[39m
+                [33mx[39m=[32m"16"[39m
+                [33my[39m=[32m"116"[39m
+              [36m>[39m
+                [0m11[0m
+              [36m</text>[39m
+            [36m</g>[39m
+            [36m<g>[39m
+              [36m<rect[39m
+                [33mfill[39m=[32m"#3b82f6"[39m
+                [33mheight[39m=[32m"2"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mx[39m=[32m"64"[39m
+                [33my[39m=[32m"90"[39m
+              [36m>[39m
+                [36m<title>[39m
+                  [0m12 건수: 2원[0m
+                [36m</title>[39m
+              [36m</rect>[39m
+              [36m<rect[39m
+                [33mfill[39m=[32m"#f59e0b"[39m
+                [33mheight[39m=[32m"88"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mx[39m=[32m"82"[39m
+                [33my[39m=[32m"4"[39m
+              [36m>[39m
+                [36m<title>[39m
+                  [0m12 금액: 1,500,000원[0m
+                [36m</title>[39m
+              [36m</rect>[39m
+              [36m<text[39m
+                [33mfill[39m=[32m"#64748b"[39m
+                [33mfont-size[39m=[32m"9"[39m
+                [33mtext-anchor[39m=[32m"middle"[39m
+                [33mx[39m=[32m"72"[39m
+                [33my[39m=[32m"116"[39m
+              [36m>[39m
+                [0m12[0m
+              [36m</text>[39m
+            [36m</g>[39m
+            [36m<line[39m
+              [33mstroke[39m=[32m"#e2e8f0"[39m
+              [33mx1[39m=[32m"4"[39m
+              [33mx2[39m=[32m"196"[39m
+              [33my1[39m=[32m"92"[39m
+              [33my2[39m=[32m"92"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1 flex flex-wrap gap-3 text-[10px] text-slate-500"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-block h-2 w-2 rounded-sm"[39m
+                [33mstyle[39m=[32m"background: rgb(59, 130, 246);"[39m
+              [36m/>[39m
+              [0m건수[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-block h-2 w-2 rounded-sm"[39m
+                [33mstyle[39m=[32m"background: rgb(245, 158, 11);"[39m
+              [36m/>[39m
+              [0m금액[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"overflow-x-auto rounded-lg border border-slate-200"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"min-w-full text-xs"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr[39m
+                [33mclass[39m=[32m"bg-slate-50 text-slate-500"[39m
+              [36m>[39m
+                [36m<th[39m
+                  [33mclass[39m=[32m"px-2 py-1.5 text-left font-medium"[39m
+                [36m>[39m
+                  [0m월[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mclass[39m=[32m"px-2 py-1.5 text-left font-medium"[39m
+                ...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/ToolResultView.test.tsx:61:19
+     59|     expect(screen.getByText('기간별 추이')).toBeInTheDocument()
+     60|     // 상태별 집계
+     61|     expect(screen.getByText('상태별 집계')).toBeInTheDocument()
+       |                   ^
+     62|     // 출처 링크
+     63|     expect(screen.getByText('매출 관리에서 확인 →')).toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  11:01:31
+   Duration  2.01s (environment 62%, setup 13%, import 11%, tests 11%, transform 2%, worker 1%)
+

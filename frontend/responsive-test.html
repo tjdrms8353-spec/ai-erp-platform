@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>responsive harness</title>
+<style>html,body{margin:0;padding:0}iframe{border:0;display:block;position:absolute;left:-3000px}</style>
+</head><body>
+<script>
+// 6개 해상도를 동시에 측정 — 화면 밖에 배치해도 레이아웃은 정상 계산된다
+const sizes = [[1920,1080],[1366,768],[1024,768],[768,1024],[390,844],[360,800]]
+const path = new URLSearchParams(location.search).get('path') || '/app/ai-assistant'
+for (const [w,h] of sizes) {
+  const f = document.createElement('iframe')
+  f.id = `f${w}`
+  f.width = w; f.height = h
+  f.src = path
+  document.body.appendChild(f)
+}
+window.ready6 = false
+let loaded = 0
+document.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => {
+  loaded++
+  if (loaded === sizes.length) setTimeout(() => { window.ready6 = true }, 4000)
+}))
+</script>
+</body></html>

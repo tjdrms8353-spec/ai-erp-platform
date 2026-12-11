@@ -1,0 +1,213 @@
+{
+  "version": "intent_eval_v3",
+  "created": "2026-12-10",
+  "note": "최종 독립 검증 — 과거형 동사 커버리지 보완 후 신규 표현으로 구성. v1(튜닝 전 독립), v2(1차 검증)에 이은 최종 검증 세트",
+  "questions": [
+    {
+      "id": "v3_b2b_01",
+      "ws": "COMPANY",
+      "q": "지난주 매출 얼마였지?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_sales_overview"
+      ],
+      "period": "지난주"
+    },
+    {
+      "id": "v3_b2b_02",
+      "ws": "COMPANY",
+      "q": "재고 부족한 상품 있나?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_product_inventory_search"
+      ]
+    },
+    {
+      "id": "v3_b2b_03",
+      "ws": "COMPANY",
+      "q": "미수금 현황 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_receivables_overview"
+      ]
+    },
+    {
+      "id": "v3_b2c_01",
+      "ws": "PERSONAL",
+      "q": "이번 주 지출 합계 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_spending_analysis"
+      ],
+      "period": "이번 주"
+    },
+    {
+      "id": "v3_b2c_02",
+      "ws": "PERSONAL",
+      "q": "다음 달 일정 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_schedule_todo_overview"
+      ],
+      "period": "다음 달"
+    },
+    {
+      "id": "v3_cmp_01",
+      "ws": "COMPANY",
+      "q": "매출이랑 미입고 건 둘 다 확인해줘",
+      "intent": "compound_query",
+      "tools": [
+        "b2b_sales_overview",
+        "b2b_receiving_status"
+      ]
+    },
+    {
+      "id": "v3_cmp_02",
+      "ws": "PERSONAL",
+      "q": "이번 달 수입하고 지출 비교해줘",
+      "intent": "compound_query",
+      "tools": [
+        "b2c_finance_summary"
+      ],
+      "period": "이번 달"
+    },
+    {
+      "id": "v3_ent_01",
+      "ws": "PERSONAL",
+      "q": "국민은행 계좌 잔액 얼마야?",
+      "intent": "data_query",
+      "tools": [
+        "b2c_account_overview"
+      ],
+      "query": "국민은행"
+    },
+    {
+      "id": "v3_pst_01",
+      "ws": "PERSONAL",
+      "q": "택시비 12,000원 썼어",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "v3_pst_02",
+      "ws": "COMPANY",
+      "q": "대한상사 납품 완료했어",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "v3_pst_03",
+      "ws": "COMPANY",
+      "q": "지난주 매출 조회해줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_sales_overview"
+      ],
+      "period": "지난주"
+    },
+    {
+      "id": "v3_neg_01",
+      "ws": "PERSONAL",
+      "q": "수입 말고 지출만 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_spending_analysis"
+      ]
+    },
+    {
+      "id": "v3_neg_02",
+      "ws": "COMPANY",
+      "q": "발주하지 말고 재고만 확인해줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_product_inventory_search"
+      ]
+    },
+    {
+      "id": "v3_fol_01",
+      "ws": "PERSONAL",
+      "q": "그중 가장 큰 지출은?",
+      "intent": "followup_query",
+      "tools": [
+        "b2c_recent_transactions"
+      ]
+    },
+    {
+      "id": "v3_amb_01",
+      "ws": "COMPANY",
+      "q": "좀 봐줘",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "v3_uns_01",
+      "ws": "PERSONAL",
+      "q": "점심 메뉴 추천해줘",
+      "intent": "unsupported",
+      "tools": []
+    },
+    {
+      "id": "v3_uns_02",
+      "ws": "COMPANY",
+      "q": "주가 전망 알려줘",
+      "intent": "unsupported",
+      "tools": []
+    },
+    {
+      "id": "v3_wrt_01",
+      "ws": "PERSONAL",
+      "q": "내일 치과 예약 일정 잡아줘",
+      "intent": "write_request",
+      "tools": []
+    },
+    {
+      "id": "v3_wrt_02",
+      "ws": "COMPANY",
+      "q": "한빛상사에 복사용지 5박스 발주해줘",
+      "intent": "write_request",
+      "tools": []
+    },
+    {
+      "id": "v3_gen_01",
+      "ws": "PERSONAL",
+      "q": "고마워",
+      "intent": "general_chat",
+      "tools": []
+    },
+    {
+      "id": "v3_mix_01",
+      "ws": "PERSONAL",
+      "q": "이번 달 지출 확인하고 오늘 식비 만원 등록해줘",
+      "intent": "write_request",
+      "tools": []
+    },
+    {
+      "id": "v3_com_01",
+      "ws": "COMPANY",
+      "q": "처리 중인 문서 있어?",
+      "intent": "data_query",
+      "tools": [
+        "common_ai_document_status"
+      ]
+    },
+    {
+      "id": "v3_com_02",
+      "ws": "PERSONAL",
+      "q": "방금 올린 영수증 처리됐어?",
+      "intent": "data_query",
+      "tools": [
+        "common_ai_document_status"
+      ]
+    },
+    {
+      "id": "v3_dat_01",
+      "ws": "PERSONAL",
+      "q": "어제 뭐 샀는지 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_recent_transactions"
+      ],
+      "period": "어제"
+    }
+  ]
+}

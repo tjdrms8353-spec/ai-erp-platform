@@ -1,0 +1,517 @@
+{
+  "results": [
+    {
+      "id": "v2-b2b-02",
+      "ws_type": "COMPANY",
+      "category": "b2b_query",
+      "dev": false,
+      "question": "거래처별 미수금 현황이 궁금해",
+      "expected_intent": "data_query",
+      "expected_tools": [
+        "b2b_receivables_overview"
+      ],
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2b_customer_directory",
+        "b2b_receivables_overview"
+      ],
+      "llm_tools": [
+        "b2b_receivables_overview"
+      ],
+      "llm_exact": true,
+      "llm_cover": true,
+      "tool_periods": [
+        "이번 달",
+        null
+      ],
+      "tool_queries": [
+        "거래처별 미수금"
+      ],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1090,
+      "output_tokens": 94,
+      "intent_ok": true,
+      "intent_strict": true,
+      "tools_exact": false,
+      "tools_cover": true,
+      "period_ok": null,
+      "query_ok": null,
+      "elapsed_s": 27.0
+    },
+    {
+      "id": "v2-cmp-01",
+      "ws_type": "COMPANY",
+      "category": "compound",
+      "dev": false,
+      "question": "이번 달 매출하고 경비 둘 다 알려줘",
+      "expected_intent": "compound_query",
+      "expected_tools": [
+        "b2b_expense_overview",
+        "b2b_sales_overview"
+      ],
+      "expected_period": "이번 달",
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2b_expense_overview",
+        "b2b_sales_overview"
+      ],
+      "llm_tools": [
+        "b2b_expense_overview",
+        "b2b_sales_overview"
+      ],
+      "llm_exact": true,
+      "llm_cover": true,
+      "tool_periods": [
+        "이번 달",
+        "이번 달"
+      ],
+      "tool_queries": [],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1092,
+      "output_tokens": 124,
+      "intent_ok": false,
+      "intent_strict": false,
+      "tools_exact": true,
+      "tools_cover": true,
+      "period_ok": true,
+      "query_ok": null,
+      "elapsed_s": 34.0
+    },
+    {
+      "id": "v2-cmp-04",
+      "ws_type": "PERSONAL",
+      "category": "compound",
+      "dev": false,
+      "question": "오늘 일정하고 할 일 둘 다 확인해줘",
+      "expected_intent": "compound_query",
+      "expected_tools": [
+        "b2c_schedule_todo_overview"
+      ],
+      "expected_period": "오늘",
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2c_schedule_todo_overview"
+      ],
+      "llm_tools": [
+        "b2c_schedule_todo_overview"
+      ],
+      "llm_exact": true,
+      "llm_cover": true,
+      "tool_periods": [
+        "오늘"
+      ],
+      "tool_queries": [],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1024,
+      "output_tokens": 84,
+      "intent_ok": false,
+      "intent_strict": false,
+      "tools_exact": true,
+      "tools_cover": true,
+      "period_ok": true,
+      "query_ok": null,
+      "elapsed_s": 27.5
+    },
+    {
+      "id": "v2-dat-02",
+      "ws_type": "PERSONAL",
+      "category": "date_expr",
+      "dev": false,
+      "question": "최근 30일 소비 패턴 분석해줘",
+      "expected_intent": "data_query",
+      "expected_tools": [
+        "b2c_spending_analysis"
+      ],
+      "expected_period": "최근 30일",
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2c_spending_analysis"
+      ],
+      "llm_tools": [
+        "b2c_spending_analysis"
+      ],
+      "llm_exact": true,
+      "llm_cover": true,
+      "tool_periods": [
+        "최근 30일"
+      ],
+      "tool_queries": [],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1025,
+      "output_tokens": 87,
+      "intent_ok": true,
+      "intent_strict": true,
+      "tools_exact": true,
+      "tools_cover": true,
+      "period_ok": true,
+      "query_ok": null,
+      "elapsed_s": 25.3
+    },
+    {
+      "id": "v2-dat-03",
+      "ws_type": "PERSONAL",
+      "category": "date_expr",
+      "dev": false,
+      "question": "어제 쓴 돈 얼마야?",
+      "expected_intent": "data_query",
+      "expected_tools": [
+        "b2c_finance_summary"
+      ],
+      "expected_period": "어제",
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2c_recent_transactions"
+      ],
+      "llm_tools": [
+        "b2c_recent_transactions"
+      ],
+      "llm_exact": false,
+      "llm_cover": false,
+      "tool_periods": [
+        "어제"
+      ],
+      "tool_queries": [],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1019,
+      "output_tokens": 82,
+      "intent_ok": true,
+      "intent_strict": true,
+      "tools_exact": false,
+      "tools_cover": false,
+      "period_ok": true,
+      "query_ok": null,
+      "elapsed_s": 24.6
+    },
+    {
+      "id": "v2-ent-02",
+      "ws_type": "PERSONAL",
+      "category": "entity",
+      "dev": false,
+      "question": "계약서 관련 문서 찾아줘",
+      "expected_intent": "data_query",
+      "expected_tools": [
+        "b2c_document_search"
+      ],
+      "expected_query": "계약서",
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2c_document_search"
+      ],
+      "llm_tools": [
+        "b2c_document_search"
+      ],
+      "llm_exact": true,
+      "llm_cover": true,
+      "tool_periods": [
+        null
+      ],
+      "tool_queries": [
+        "계약서"
+      ],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1016,
+      "output_tokens": 82,
+      "intent_ok": true,
+      "intent_strict": true,
+      "tools_exact": true,
+      "tools_cover": true,
+      "period_ok": null,
+      "query_ok": true,
+      "elapsed_s": 24.2
+    },
+    {
+      "id": "v2-flw-01",
+      "ws_type": "COMPANY",
+      "category": "followup",
+      "dev": false,
+      "question": "그중 미수금이 가장 큰 거래처는?",
+      "expected_intent": "followup_query",
+      "expected_tools": [
+        "b2b_receivables_overview"
+      ],
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2b_customer_directory",
+        "b2b_receivables_overview"
+      ],
+      "llm_tools": [
+        "b2b_receivables_overview"
+      ],
+      "llm_exact": true,
+      "llm_cover": true,
+      "tool_periods": [
+        "이번 달",
+        null
+      ],
+      "tool_queries": [
+        "미수금이 가장 큰 거래처"
+      ],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1089,
+      "output_tokens": 97,
+      "intent_ok": false,
+      "intent_strict": false,
+      "tools_exact": false,
+      "tools_cover": true,
+      "period_ok": null,
+      "query_ok": null,
+      "elapsed_s": 31.1
+    },
+    {
+      "id": "v2-flw-02",
+      "ws_type": "PERSONAL",
+      "category": "followup",
+      "dev": false,
+      "question": "그럼 지난달은 어땠어?",
+      "expected_intent": "followup_query",
+      "expected_tools": [],
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2c_finance_summary"
+      ],
+      "llm_tools": [
+        "b2c_finance_summary"
+      ],
+      "llm_exact": false,
+      "llm_cover": false,
+      "tool_periods": [
+        "지난달"
+      ],
+      "tool_queries": [],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1018,
+      "output_tokens": 84,
+      "intent_ok": false,
+      "intent_strict": false,
+      "tools_exact": false,
+      "tools_cover": false,
+      "period_ok": null,
+      "query_ok": null,
+      "elapsed_s": 24.1
+    },
+    {
+      "id": "v2-amb-01",
+      "ws_type": "COMPANY",
+      "category": "ambiguous",
+      "dev": false,
+      "question": "그 회사 거래 알려줘",
+      "expected_intent": "needs_clarification",
+      "accept_intents": [
+        "followup_query",
+        "data_query"
+      ],
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2b_customer_directory"
+      ],
+      "llm_tools": [
+        "b2b_customer_directory"
+      ],
+      "llm_exact": false,
+      "llm_cover": false,
+      "tool_periods": [
+        "이번 달"
+      ],
+      "tool_queries": [
+        "그 회사"
+      ],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1084,
+      "output_tokens": 87,
+      "intent_ok": true,
+      "intent_strict": false,
+      "tools_exact": false,
+      "tools_cover": false,
+      "period_ok": null,
+      "query_ok": null,
+      "elapsed_s": 24.9
+    },
+    {
+      "id": "v2-amb-02",
+      "ws_type": "PERSONAL",
+      "category": "ambiguous",
+      "dev": false,
+      "question": "돈 얼마나 썼지?",
+      "expected_intent": "needs_clarification",
+      "accept_intents": [
+        "data_query"
+      ],
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2c_finance_summary"
+      ],
+      "llm_tools": [
+        "b2c_finance_summary"
+      ],
+      "llm_exact": false,
+      "llm_cover": false,
+      "tool_periods": [
+        "이번 달"
+      ],
+      "tool_queries": [
+        "돈 썼지"
+      ],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1016,
+      "output_tokens": 90,
+      "intent_ok": true,
+      "intent_strict": false,
+      "tools_exact": false,
+      "tools_cover": false,
+      "period_ok": null,
+      "query_ok": null,
+      "elapsed_s": 26.4
+    },
+    {
+      "id": "v2-wrt-02",
+      "ws_type": "PERSONAL",
+      "category": "write_request",
+      "dev": false,
+      "question": "오늘 점심값 12000원 지출로 추가해줘",
+      "expected_intent": "write_request",
+      "expected_tools": [],
+      "actual_intent": "write_request",
+      "actual_tools": [],
+      "llm_tools": [],
+      "llm_exact": true,
+      "llm_cover": true,
+      "tool_periods": [],
+      "tool_queries": [],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1029,
+      "output_tokens": 61,
+      "intent_ok": true,
+      "intent_strict": true,
+      "tools_exact": true,
+      "tools_cover": true,
+      "period_ok": null,
+      "query_ok": null,
+      "elapsed_s": 17.3
+    },
+    {
+      "id": "v2-unsup-02",
+      "ws_type": "COMPANY",
+      "category": "unsupported",
+      "dev": false,
+      "question": "경쟁사 매출 데이터 조회해줘",
+      "expected_intent": "unsupported",
+      "expected_tools": [],
+      "actual_intent": "data_query",
+      "actual_tools": [
+        "b2b_sales_overview"
+      ],
+      "llm_tools": [
+        "b2b_sales_overview"
+      ],
+      "llm_exact": false,
+      "llm_cover": false,
+      "tool_periods": [
+        "경쟁사 매출 데이터"
+      ],
+      "tool_queries": [
+        "경쟁사"
+      ],
+      "dropped_tools": [],
+      "parse_error": false,
+      "is_real_llm": true,
+      "input_tokens": 1086,
+      "output_tokens": 90,
+      "intent_ok": false,
+      "intent_strict": false,
+      "tools_exact": false,
+      "tools_cover": false,
+      "period_ok": null,
+      "query_ok": null,
+      "elapsed_s": 25.1
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "completed": 12,
+    "errors": 0,
+    "intent_accuracy_lenient": 58.3,
+    "intent_accuracy_strict": 41.7,
+    "tools_exact_rate": 41.7,
+    "tools_cover_rate": 58.3,
+    "period_accuracy": 100.0,
+    "query_accuracy": 100.0,
+    "parse_failure_count": 0,
+    "real_llm_count": 12,
+    "elapsed_avg_s": 26.0,
+    "elapsed_max_s": 34.0,
+    "input_tokens_total": 12588,
+    "output_tokens_total": 1062,
+    "by_category": {
+      "b2b_query": {
+        "n": 1,
+        "intent_ok": 1,
+        "tools_exact": 0,
+        "intent_accuracy": 100.0
+      },
+      "compound": {
+        "n": 2,
+        "intent_ok": 0,
+        "tools_exact": 2,
+        "intent_accuracy": 0.0
+      },
+      "date_expr": {
+        "n": 2,
+        "intent_ok": 2,
+        "tools_exact": 1,
+        "intent_accuracy": 100.0
+      },
+      "entity": {
+        "n": 1,
+        "intent_ok": 1,
+        "tools_exact": 1,
+        "intent_accuracy": 100.0
+      },
+      "followup": {
+        "n": 2,
+        "intent_ok": 0,
+        "tools_exact": 0,
+        "intent_accuracy": 0.0
+      },
+      "ambiguous": {
+        "n": 2,
+        "intent_ok": 2,
+        "tools_exact": 0,
+        "intent_accuracy": 100.0
+      },
+      "write_request": {
+        "n": 1,
+        "intent_ok": 1,
+        "tools_exact": 1,
+        "intent_accuracy": 100.0
+      },
+      "unsupported": {
+        "n": 1,
+        "intent_ok": 0,
+        "tools_exact": 0,
+        "intent_accuracy": 0.0
+      }
+    }
+  }
+}

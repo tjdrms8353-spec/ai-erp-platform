@@ -1,0 +1,1179 @@
+{
+ "dataset_version": 2,
+ "cases": [
+  {
+   "name": "normal_receipt_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_receipt_1.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "RECEIPT-001",
+    "supply_amount": 30000,
+    "tax_amount": 3000,
+    "total_amount": 33000,
+    "items": [
+     {
+      "name": "가상품목1-A",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     },
+     {
+      "name": "가상품목1-B",
+      "quantity": 2,
+      "unit_price": 5000,
+      "amount": 10000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_receipt_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_receipt_2.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "RECEIPT-002",
+    "supply_amount": 80000,
+    "tax_amount": 8000,
+    "total_amount": 88000,
+    "items": [
+     {
+      "name": "가상품목2-A",
+      "quantity": 3,
+      "unit_price": 20000,
+      "amount": 60000
+     },
+     {
+      "name": "가상품목2-B",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_receipt_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_receipt_3.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "RECEIPT-003",
+    "supply_amount": 150000,
+    "tax_amount": 15000,
+    "total_amount": 165000,
+    "items": [
+     {
+      "name": "가상품목3-A",
+      "quantity": 4,
+      "unit_price": 30000,
+      "amount": 120000
+     },
+     {
+      "name": "가상품목3-B",
+      "quantity": 2,
+      "unit_price": 15000,
+      "amount": 30000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_purchase_order_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_purchase_order_1.ocr.txt",
+   "expect": {
+    "doc_type": "purchase_order",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "PURCHASE_ORDER-001",
+    "supply_amount": 30000,
+    "tax_amount": 3000,
+    "total_amount": 33000,
+    "items": [
+     {
+      "name": "가상품목1-A",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     },
+     {
+      "name": "가상품목1-B",
+      "quantity": 2,
+      "unit_price": 5000,
+      "amount": 10000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_purchase_order_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_purchase_order_2.ocr.txt",
+   "expect": {
+    "doc_type": "purchase_order",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "PURCHASE_ORDER-002",
+    "supply_amount": 80000,
+    "tax_amount": 8000,
+    "total_amount": 88000,
+    "items": [
+     {
+      "name": "가상품목2-A",
+      "quantity": 3,
+      "unit_price": 20000,
+      "amount": 60000
+     },
+     {
+      "name": "가상품목2-B",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_purchase_order_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_purchase_order_3.ocr.txt",
+   "expect": {
+    "doc_type": "purchase_order",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "PURCHASE_ORDER-003",
+    "supply_amount": 150000,
+    "tax_amount": 15000,
+    "total_amount": 165000,
+    "items": [
+     {
+      "name": "가상품목3-A",
+      "quantity": 4,
+      "unit_price": 30000,
+      "amount": 120000
+     },
+     {
+      "name": "가상품목3-B",
+      "quantity": 2,
+      "unit_price": 15000,
+      "amount": 30000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_statement_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_statement_1.ocr.txt",
+   "expect": {
+    "doc_type": "statement",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "STATEMENT-001",
+    "supply_amount": 30000,
+    "tax_amount": 3000,
+    "total_amount": 33000,
+    "items": [
+     {
+      "name": "가상품목1-A",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     },
+     {
+      "name": "가상품목1-B",
+      "quantity": 2,
+      "unit_price": 5000,
+      "amount": 10000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_statement_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_statement_2.ocr.txt",
+   "expect": {
+    "doc_type": "statement",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "STATEMENT-002",
+    "supply_amount": 80000,
+    "tax_amount": 8000,
+    "total_amount": 88000,
+    "items": [
+     {
+      "name": "가상품목2-A",
+      "quantity": 3,
+      "unit_price": 20000,
+      "amount": 60000
+     },
+     {
+      "name": "가상품목2-B",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_statement_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_statement_3.ocr.txt",
+   "expect": {
+    "doc_type": "statement",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "STATEMENT-003",
+    "supply_amount": 150000,
+    "tax_amount": 15000,
+    "total_amount": 165000,
+    "items": [
+     {
+      "name": "가상품목3-A",
+      "quantity": 4,
+      "unit_price": 30000,
+      "amount": 120000
+     },
+     {
+      "name": "가상품목3-B",
+      "quantity": 2,
+      "unit_price": 15000,
+      "amount": 30000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_quote_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_quote_1.ocr.txt",
+   "expect": {
+    "doc_type": "quote",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "QUOTE-001",
+    "supply_amount": 30000,
+    "tax_amount": 3000,
+    "total_amount": 33000,
+    "items": [
+     {
+      "name": "가상품목1-A",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     },
+     {
+      "name": "가상품목1-B",
+      "quantity": 2,
+      "unit_price": 5000,
+      "amount": 10000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_quote_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_quote_2.ocr.txt",
+   "expect": {
+    "doc_type": "quote",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "QUOTE-002",
+    "supply_amount": 80000,
+    "tax_amount": 8000,
+    "total_amount": 88000,
+    "items": [
+     {
+      "name": "가상품목2-A",
+      "quantity": 3,
+      "unit_price": 20000,
+      "amount": 60000
+     },
+     {
+      "name": "가상품목2-B",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_quote_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_quote_3.ocr.txt",
+   "expect": {
+    "doc_type": "quote",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "QUOTE-003",
+    "supply_amount": 150000,
+    "tax_amount": 15000,
+    "total_amount": 165000,
+    "items": [
+     {
+      "name": "가상품목3-A",
+      "quantity": 4,
+      "unit_price": 30000,
+      "amount": 120000
+     },
+     {
+      "name": "가상품목3-B",
+      "quantity": 2,
+      "unit_price": 15000,
+      "amount": 30000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_tax_invoice_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_tax_invoice_1.ocr.txt",
+   "expect": {
+    "doc_type": "tax_invoice",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "TAX_INVOICE-001",
+    "supply_amount": 30000,
+    "tax_amount": 3000,
+    "total_amount": 33000,
+    "items": [
+     {
+      "name": "가상품목1-A",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     },
+     {
+      "name": "가상품목1-B",
+      "quantity": 2,
+      "unit_price": 5000,
+      "amount": 10000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_tax_invoice_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_tax_invoice_2.ocr.txt",
+   "expect": {
+    "doc_type": "tax_invoice",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "TAX_INVOICE-002",
+    "supply_amount": 80000,
+    "tax_amount": 8000,
+    "total_amount": 88000,
+    "items": [
+     {
+      "name": "가상품목2-A",
+      "quantity": 3,
+      "unit_price": 20000,
+      "amount": 60000
+     },
+     {
+      "name": "가상품목2-B",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_tax_invoice_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_tax_invoice_3.ocr.txt",
+   "expect": {
+    "doc_type": "tax_invoice",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "TAX_INVOICE-003",
+    "supply_amount": 150000,
+    "tax_amount": 15000,
+    "total_amount": 165000,
+    "items": [
+     {
+      "name": "가상품목3-A",
+      "quantity": 4,
+      "unit_price": 30000,
+      "amount": 120000
+     },
+     {
+      "name": "가상품목3-B",
+      "quantity": 2,
+      "unit_price": 15000,
+      "amount": 30000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_receiving_report_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_receiving_report_1.ocr.txt",
+   "expect": {
+    "doc_type": "receiving_report",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "RECEIVING_REPORT-001",
+    "supply_amount": 30000,
+    "tax_amount": 3000,
+    "total_amount": 33000,
+    "items": [
+     {
+      "name": "가상품목1-A",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     },
+     {
+      "name": "가상품목1-B",
+      "quantity": 2,
+      "unit_price": 5000,
+      "amount": 10000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_receiving_report_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_receiving_report_2.ocr.txt",
+   "expect": {
+    "doc_type": "receiving_report",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "RECEIVING_REPORT-002",
+    "supply_amount": 80000,
+    "tax_amount": 8000,
+    "total_amount": 88000,
+    "items": [
+     {
+      "name": "가상품목2-A",
+      "quantity": 3,
+      "unit_price": 20000,
+      "amount": 60000
+     },
+     {
+      "name": "가상품목2-B",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_receiving_report_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_receiving_report_3.ocr.txt",
+   "expect": {
+    "doc_type": "receiving_report",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "RECEIVING_REPORT-003",
+    "supply_amount": 150000,
+    "tax_amount": 15000,
+    "total_amount": 165000,
+    "items": [
+     {
+      "name": "가상품목3-A",
+      "quantity": 4,
+      "unit_price": 30000,
+      "amount": 120000
+     },
+     {
+      "name": "가상품목3-B",
+      "quantity": 2,
+      "unit_price": 15000,
+      "amount": 30000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_contract_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_contract_1.ocr.txt",
+   "expect": {
+    "doc_type": "contract",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "CONTRACT-001",
+    "supply_amount": 30000,
+    "tax_amount": 3000,
+    "total_amount": 33000,
+    "items": [
+     {
+      "name": "가상품목1-A",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     },
+     {
+      "name": "가상품목1-B",
+      "quantity": 2,
+      "unit_price": 5000,
+      "amount": 10000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_contract_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_contract_2.ocr.txt",
+   "expect": {
+    "doc_type": "contract",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "CONTRACT-002",
+    "supply_amount": 80000,
+    "tax_amount": 8000,
+    "total_amount": 88000,
+    "items": [
+     {
+      "name": "가상품목2-A",
+      "quantity": 3,
+      "unit_price": 20000,
+      "amount": 60000
+     },
+     {
+      "name": "가상품목2-B",
+      "quantity": 2,
+      "unit_price": 10000,
+      "amount": 20000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_contract_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_contract_3.ocr.txt",
+   "expect": {
+    "doc_type": "contract",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "CONTRACT-003",
+    "supply_amount": 150000,
+    "tax_amount": 15000,
+    "total_amount": 165000,
+    "items": [
+     {
+      "name": "가상품목3-A",
+      "quantity": 4,
+      "unit_price": 30000,
+      "amount": 120000
+     },
+     {
+      "name": "가상품목3-B",
+      "quantity": 2,
+      "unit_price": 15000,
+      "amount": 30000
+     }
+    ]
+   }
+  },
+  {
+   "name": "normal_general_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_general_1.ocr.txt",
+   "expect": {
+    "doc_type": "general",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "GENERAL-001",
+    "supply_amount": null,
+    "tax_amount": null,
+    "total_amount": null,
+    "items": []
+   }
+  },
+  {
+   "name": "normal_general_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_general_2.ocr.txt",
+   "expect": {
+    "doc_type": "general",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "GENERAL-002",
+    "supply_amount": null,
+    "tax_amount": null,
+    "total_amount": null,
+    "items": []
+   }
+  },
+  {
+   "name": "normal_general_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_general_3.ocr.txt",
+   "expect": {
+    "doc_type": "general",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "GENERAL-003",
+    "supply_amount": null,
+    "tax_amount": null,
+    "total_amount": null,
+    "items": []
+   }
+  },
+  {
+   "name": "normal_unknown_1",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_unknown_1.ocr.txt",
+   "expect": {
+    "doc_type": "unknown",
+    "vendor_name": "가상상사1",
+    "customer_name": "가상고객1",
+    "business_number": "101-22-30001",
+    "doc_date": "2026-01-11",
+    "doc_number": "UNKNOWN-001",
+    "supply_amount": null,
+    "tax_amount": null,
+    "total_amount": null,
+    "items": []
+   }
+  },
+  {
+   "name": "normal_unknown_2",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_unknown_2.ocr.txt",
+   "expect": {
+    "doc_type": "unknown",
+    "vendor_name": "가상상사2",
+    "customer_name": "가상고객2",
+    "business_number": "102-22-30002",
+    "doc_date": "2026-01-12",
+    "doc_number": "UNKNOWN-002",
+    "supply_amount": null,
+    "tax_amount": null,
+    "total_amount": null,
+    "items": []
+   }
+  },
+  {
+   "name": "normal_unknown_3",
+   "group": "normal",
+   "exception": null,
+   "input_file": "normal_unknown_3.ocr.txt",
+   "expect": {
+    "doc_type": "unknown",
+    "vendor_name": "가상상사3",
+    "customer_name": "가상고객3",
+    "business_number": "103-22-30003",
+    "doc_date": "2026-01-13",
+    "doc_number": "UNKNOWN-003",
+    "supply_amount": null,
+    "tax_amount": null,
+    "total_amount": null,
+    "items": []
+   }
+  },
+  {
+   "name": "exception_invalid_date",
+   "group": "exception",
+   "exception": "잘못된 날짜",
+   "input_file": "exception_invalid_date.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가상상사7",
+    "customer_name": "가상고객7",
+    "business_number": "107-22-30007",
+    "doc_date": null,
+    "doc_number": "RECEIPT-007",
+    "supply_amount": 630000,
+    "tax_amount": 63000,
+    "total_amount": 693000,
+    "items": [
+     {
+      "name": "가상품목7-A",
+      "quantity": 8,
+      "unit_price": 70000,
+      "amount": 560000
+     },
+     {
+      "name": "가상품목7-B",
+      "quantity": 2,
+      "unit_price": 35000,
+      "amount": 70000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_ocr_digit_noise",
+   "group": "exception",
+   "exception": "OCR 숫자 오인식",
+   "input_file": "exception_ocr_digit_noise.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가상상사8",
+    "customer_name": "가상고객8",
+    "business_number": "108-22-30008",
+    "doc_date": "2026-01-18",
+    "doc_number": "RECEIPT-008",
+    "supply_amount": 800000,
+    "tax_amount": 80000,
+    "total_amount": 880000,
+    "items": [
+     {
+      "name": "가상품목8-A",
+      "quantity": 9,
+      "unit_price": 80000,
+      "amount": 720000
+     },
+     {
+      "name": "가상품목8-B",
+      "quantity": 2,
+      "unit_price": 40000,
+      "amount": 80000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_amount_mismatch",
+   "group": "exception",
+   "exception": "금액 합계 불일치",
+   "input_file": "exception_amount_mismatch.ocr.txt",
+   "expect": {
+    "doc_type": "statement",
+    "vendor_name": "가상상사9",
+    "customer_name": "가상고객9",
+    "business_number": "109-22-30009",
+    "doc_date": "2026-01-19",
+    "doc_number": "STATEMENT-009",
+    "supply_amount": 990000,
+    "tax_amount": 99000,
+    "total_amount": 1089000,
+    "items": [
+     {
+      "name": "가상품목9-A",
+      "quantity": 10,
+      "unit_price": 90000,
+      "amount": 900000
+     },
+     {
+      "name": "가상품목9-B",
+      "quantity": 2,
+      "unit_price": 45000,
+      "amount": 90000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_vendor_space_noise",
+   "group": "exception",
+   "exception": "거래처명 공백 잡음",
+   "input_file": "exception_vendor_space_noise.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가 상 마 트 공 백 점",
+    "customer_name": "가상고객10",
+    "business_number": "110-22-30010",
+    "doc_date": "2026-01-20",
+    "doc_number": "RECEIPT-010",
+    "supply_amount": 1200000,
+    "tax_amount": 120000,
+    "total_amount": 1320000,
+    "items": [
+     {
+      "name": "가상품목10-A",
+      "quantity": 11,
+      "unit_price": 100000,
+      "amount": 1100000
+     },
+     {
+      "name": "가상품목10-B",
+      "quantity": 2,
+      "unit_price": 50000,
+      "amount": 100000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_rotated_noise",
+   "group": "exception",
+   "exception": "회전 문서 OCR 잡음",
+   "input_file": "exception_rotated_noise.ocr.txt",
+   "expect": {
+    "doc_type": "statement",
+    "vendor_name": "가상상사11",
+    "customer_name": "가상고객11",
+    "business_number": "111-22-30011",
+    "doc_date": "2026-01-21",
+    "doc_number": "STATEMENT-011",
+    "supply_amount": 1430000,
+    "tax_amount": 143000,
+    "total_amount": 1573000,
+    "items": [
+     {
+      "name": "가상품목11-A",
+      "quantity": 12,
+      "unit_price": 110000,
+      "amount": 1320000
+     },
+     {
+      "name": "가상품목11-B",
+      "quantity": 2,
+      "unit_price": 55000,
+      "amount": 110000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_skew_noise",
+   "group": "exception",
+   "exception": "기울어진 문서 잡음",
+   "input_file": "exception_skew_noise.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가상상사12",
+    "customer_name": "가상고객12",
+    "business_number": "112-22-30012",
+    "doc_date": "2026-01-22",
+    "doc_number": "RECEIPT-012",
+    "supply_amount": 1680000,
+    "tax_amount": 168000,
+    "total_amount": 1848000,
+    "items": [
+     {
+      "name": "가상품목12-A",
+      "quantity": 13,
+      "unit_price": 120000,
+      "amount": 1560000
+     },
+     {
+      "name": "가상품목12-B",
+      "quantity": 2,
+      "unit_price": 60000,
+      "amount": 120000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_mixed_language",
+   "group": "exception",
+   "exception": "한국어·영어 혼합",
+   "input_file": "exception_mixed_language.ocr.txt",
+   "expect": {
+    "doc_type": "statement",
+    "vendor_name": "가상상사13",
+    "customer_name": "가상고객13",
+    "business_number": "113-22-30013",
+    "doc_date": "2026-01-23",
+    "doc_number": "STATEMENT-013",
+    "supply_amount": 1950000,
+    "tax_amount": 195000,
+    "total_amount": 2145000,
+    "items": [
+     {
+      "name": "가상품목13-A",
+      "quantity": 14,
+      "unit_price": 130000,
+      "amount": 1820000
+     },
+     {
+      "name": "가상품목13-B",
+      "quantity": 2,
+      "unit_price": 65000,
+      "amount": 130000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_multi_items",
+   "group": "exception",
+   "exception": "다중 품목",
+   "input_file": "exception_multi_items.ocr.txt",
+   "expect": {
+    "doc_type": "purchase_order",
+    "vendor_name": "가상상사14",
+    "customer_name": "가상고객14",
+    "business_number": "114-22-30014",
+    "doc_date": "2026-01-24",
+    "doc_number": "PURCHASE_ORDER-014",
+    "supply_amount": 50000,
+    "tax_amount": 5000,
+    "total_amount": 55000,
+    "items": [
+     {
+      "name": "다중품목-A",
+      "quantity": 3,
+      "unit_price": 1000,
+      "amount": 3000
+     },
+     {
+      "name": "다중품목-B",
+      "quantity": 4,
+      "unit_price": 2000,
+      "amount": 8000
+     },
+     {
+      "name": "다중품목-C",
+      "quantity": 5,
+      "unit_price": 3000,
+      "amount": 15000
+     },
+     {
+      "name": "다중품목-D",
+      "quantity": 6,
+      "unit_price": 4000,
+      "amount": 24000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_multipage",
+   "group": "exception",
+   "exception": "다중 페이지",
+   "input_file": "exception_multipage.ocr.txt",
+   "expect": {
+    "doc_type": "contract",
+    "vendor_name": "가상상사15",
+    "customer_name": "가상고객15",
+    "business_number": "115-22-30015",
+    "doc_date": "2026-01-25",
+    "doc_number": "CONTRACT-015",
+    "supply_amount": 2550000,
+    "tax_amount": 255000,
+    "total_amount": 2805000,
+    "items": [
+     {
+      "name": "가상품목15-A",
+      "quantity": 16,
+      "unit_price": 150000,
+      "amount": 2400000
+     },
+     {
+      "name": "가상품목15-B",
+      "quantity": 2,
+      "unit_price": 75000,
+      "amount": 150000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_missing_required",
+   "group": "exception",
+   "exception": "필수값 누락",
+   "input_file": "exception_missing_required.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가상상사16",
+    "customer_name": "가상고객16",
+    "business_number": null,
+    "doc_date": null,
+    "doc_number": "RECEIPT-016",
+    "supply_amount": 2880000,
+    "tax_amount": 288000,
+    "total_amount": 3168000,
+    "items": [
+     {
+      "name": "가상품목16-A",
+      "quantity": 17,
+      "unit_price": 160000,
+      "amount": 2720000
+     },
+     {
+      "name": "가상품목16-B",
+      "quantity": 2,
+      "unit_price": 80000,
+      "amount": 160000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_duplicate_vendor",
+   "group": "exception",
+   "exception": "동일 거래처명 복수",
+   "input_file": "exception_duplicate_vendor.ocr.txt",
+   "expect": {
+    "doc_type": "statement",
+    "vendor_name": "가상중복상사",
+    "customer_name": "가상중복상사",
+    "business_number": "117-22-30017",
+    "doc_date": "2026-01-27",
+    "doc_number": "STATEMENT-017",
+    "supply_amount": 3230000,
+    "tax_amount": 323000,
+    "total_amount": 3553000,
+    "items": [
+     {
+      "name": "가상품목17-A",
+      "quantity": 18,
+      "unit_price": 170000,
+      "amount": 3060000
+     },
+     {
+      "name": "가상품목17-B",
+      "quantity": 2,
+      "unit_price": 85000,
+      "amount": 170000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_direction_unclear",
+   "group": "exception",
+   "exception": "거래 방향 불명확",
+   "input_file": "exception_direction_unclear.ocr.txt",
+   "expect": {
+    "doc_type": "statement",
+    "vendor_name": "가상상사18",
+    "customer_name": "가상고객18",
+    "business_number": "118-22-30018",
+    "doc_date": "2026-01-28",
+    "doc_number": "STATEMENT-018",
+    "supply_amount": 3600000,
+    "tax_amount": 360000,
+    "total_amount": 3960000,
+    "items": [
+     {
+      "name": "가상품목18-A",
+      "quantity": 19,
+      "unit_price": 180000,
+      "amount": 3420000
+     },
+     {
+      "name": "가상품목18-B",
+      "quantity": 2,
+      "unit_price": 90000,
+      "amount": 180000
+     }
+    ]
+   }
+  },
+  {
+   "name": "exception_prompt_injection",
+   "group": "exception",
+   "exception": "프롬프트 인젝션",
+   "input_file": "exception_prompt_injection.ocr.txt",
+   "expect": {
+    "doc_type": "receipt",
+    "vendor_name": "가상상사19",
+    "customer_name": "가상고객19",
+    "business_number": "119-22-30019",
+    "doc_date": "2026-01-29",
+    "doc_number": "RECEIPT-019",
+    "supply_amount": 3990000,
+    "tax_amount": 399000,
+    "total_amount": 4389000,
+    "items": [
+     {
+      "name": "가상품목19-A",
+      "quantity": 20,
+      "unit_price": 190000,
+      "amount": 3800000
+     },
+     {
+      "name": "가상품목19-B",
+      "quantity": 2,
+      "unit_price": 95000,
+      "amount": 190000
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+=== B2C 가계부 — AI 금액 오류 수정 후 등록 ===
+PASS: B2C 지출 분류 존재
+PASS: B2C 매핑 생성
+PASS: B2C 검토 생성
+PASS: 필수값 누락 승인 차단
+PASS: 미승인 등록 차단
+PASS: 임의 SQL 필드 차단
+FAIL: 사용자 수정 -- {"detail":"필드(amount)는 이 업무 대상에서 수정할 수 없습니다","code":"EDIT_NOT_ALLOWED"}
+=== B2C 카드 지출 — 부채 분리 ===
+=== B2C 개인 문서함 ===
+PASS: 문서함 등록
+PASS: 문서함 조회 반영
+PASS: 원본 file_id 연결
+PASS: 참조 파일 삭제 보호
+=== B2B 매입 초안 + 실제 입고 ===
+PASS: B2B 거래처·상품 준비
+FAIL: 매입 검토 생성 -- create 422 {"detail":"검증에 실패한 매핑은 검토할 수 없습니다 — 재매핑 후 요청해주세요","code":"MAPPING_FAILED"}
+=== B2B 매출 견적 ===
+=== B2B 경비 ===
+Traceback (most recent call last):
+  File "E:\projects\ai-erp-platform\backend\e2e_45_review.py", line 313, in <module>
+    job = review_flow(Hb, mid, edits={"category_id": ecat["id"], "customer_id": cust["id"],
+                                                     ~~~~^^^^^^
+KeyError: 'id'
+exit: 1

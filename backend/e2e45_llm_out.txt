@@ -1,0 +1,16 @@
+OCR 대기 중...
+PASS: 실제 Tesseract OCR 완료
+실제 LLM(qwen3:4b) 추론 중 — 수 분 소요...
+PASS: 실제 LLM 분석 완료
+PASS: 실제 LLM 사용 확인
+PASS: 매핑 생성
+PASS: 검토 생성
+PASS: 대상=b2c_transaction
+PASS: 사용자 수정
+PASS: 승인
+PASS: 실제 등록
+PASS: 잔액 993,500(실제 LLM 흐름)
+PASS: 증빙 추적(파일·분석·매핑)
+
+=== 실제 LLM 전체 흐름: 11/11 PASS ===
+exit=0

@@ -1,0 +1,110 @@
+{
+  "rotated90_cw": {
+    "rotation_applied": 270,
+    "rotation_method": "osd",
+    "before": {
+      "cer": 1.0,
+      "confidence": 51.1,
+      "elapsed_ms": 1906,
+      "fields": {
+        "business_number": false,
+        "amount_6500": false,
+        "date_2026_12_15": false
+      }
+    },
+    "after": {
+      "cer": 0.0238,
+      "confidence": 89.0,
+      "elapsed_ms": 3140,
+      "fields": {
+        "business_number": true,
+        "amount_6500": true,
+        "date_2026_12_15": false
+      },
+      "warning": null
+    },
+    "time_increase_ms": 1234,
+    "time_increase_ratio": 1.65
+  },
+  "rotated180": {
+    "rotation_applied": 180,
+    "rotation_method": "osd",
+    "before": {
+      "cer": 1.0,
+      "confidence": 43.4,
+      "elapsed_ms": 952,
+      "fields": {
+        "business_number": false,
+        "amount_6500": false,
+        "date_2026_12_15": false
+      }
+    },
+    "after": {
+      "cer": 0.0238,
+      "confidence": 89.0,
+      "elapsed_ms": 2327,
+      "fields": {
+        "business_number": true,
+        "amount_6500": true,
+        "date_2026_12_15": false
+      },
+      "warning": null
+    },
+    "time_increase_ms": 1375,
+    "time_increase_ratio": 2.44
+  },
+  "rotated270": {
+    "rotation_applied": 90,
+    "rotation_method": "osd",
+    "before": {
+      "cer": 1.0595,
+      "confidence": 47.7,
+      "elapsed_ms": 1187,
+      "fields": {
+        "business_number": false,
+        "amount_6500": false,
+        "date_2026_12_15": false
+      }
+    },
+    "after": {
+      "cer": 0.0238,
+      "confidence": 89.0,
+      "elapsed_ms": 3563,
+      "fields": {
+        "business_number": true,
+        "amount_6500": true,
+        "date_2026_12_15": false
+      },
+      "warning": null
+    },
+    "time_increase_ms": 2376,
+    "time_increase_ratio": 3.0
+  },
+  "rotated90": {
+    "rotation_applied": 90,
+    "rotation_method": "osd",
+    "before": {
+      "cer": 0.9167,
+      "confidence": 58.6,
+      "elapsed_ms": 781,
+      "fields": {
+        "business_number": false,
+        "amount_6500": false,
+        "date_2026_12_15": false
+      }
+    },
+    "after": {
+      "cer": 0.4524,
+      "confidence": 89.8,
+      "elapsed_ms": 1765,
+      "fields": {
+        "business_number": true,
+        "amount_6500": false,
+        "date_2026_12_15": false
+      },
+      "warning": null
+    },
+    "time_increase_ms": 984,
+    "time_increase_ratio": 2.26
+  }
+}

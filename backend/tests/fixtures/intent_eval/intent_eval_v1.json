@@ -1,0 +1,431 @@
+{
+  "version": "intent_eval_v1",
+  "created": "2026-12-10",
+  "note": "5단계-7A 신규 독립 평가 — 개선 과정 미사용. 과거형·부정·복합·모호·미지원·권한 포함",
+  "questions": [
+    {
+      "id": "b2b_01",
+      "ws": "COMPANY",
+      "q": "이번 달 매출 현황 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_sales_overview"
+      ],
+      "period": "이번 달"
+    },
+    {
+      "id": "b2b_02",
+      "ws": "COMPANY",
+      "q": "미수금이 가장 많은 거래처가 어디야?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_receivables_overview"
+      ]
+    },
+    {
+      "id": "b2b_03",
+      "ws": "COMPANY",
+      "q": "아직 입고 안 된 발주 있어?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_receiving_status"
+      ]
+    },
+    {
+      "id": "b2b_04",
+      "ws": "COMPANY",
+      "q": "지난달 경비 총액은?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_expense_overview"
+      ],
+      "period": "지난달"
+    },
+    {
+      "id": "b2b_05",
+      "ws": "COMPANY",
+      "q": "재고가 부족한 상품 목록 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_product_inventory_search"
+      ]
+    },
+    {
+      "id": "b2c_01",
+      "ws": "PERSONAL",
+      "q": "내 계좌 잔액 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_account_overview"
+      ]
+    },
+    {
+      "id": "b2c_02",
+      "ws": "PERSONAL",
+      "q": "이번 달 수입과 지출 요약해줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_finance_summary"
+      ],
+      "period": "이번 달"
+    },
+    {
+      "id": "b2c_03",
+      "ws": "PERSONAL",
+      "q": "최근에 뭐 샀는지 궁금해",
+      "intent": "data_query",
+      "tools": [
+        "b2c_recent_transactions"
+      ]
+    },
+    {
+      "id": "b2c_04",
+      "ws": "PERSONAL",
+      "q": "이번 주 일정 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_schedule_todo_overview"
+      ],
+      "period": "이번 주"
+    },
+    {
+      "id": "b2c_05",
+      "ws": "PERSONAL",
+      "q": "카테고리별 소비 분석 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_spending_analysis"
+      ]
+    },
+    {
+      "id": "com_01",
+      "ws": "COMPANY",
+      "q": "검토해야 할 문서 있어?",
+      "intent": "data_query",
+      "tools": [
+        "common_review_needed_documents"
+      ]
+    },
+    {
+      "id": "com_02",
+      "ws": "COMPANY",
+      "q": "내 권한이 뭐야?",
+      "intent": "data_query",
+      "tools": [
+        "common_workspace_context"
+      ]
+    },
+    {
+      "id": "com_03",
+      "ws": "PERSONAL",
+      "q": "AI 문서 처리 현황 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "common_ai_document_status"
+      ]
+    },
+    {
+      "id": "cmp_01",
+      "ws": "COMPANY",
+      "q": "이번 달 매출이랑 미수금 둘 다 알려줘",
+      "intent": "compound_query",
+      "tools": [
+        "b2b_sales_overview",
+        "b2b_receivables_overview"
+      ],
+      "period": "이번 달"
+    },
+    {
+      "id": "cmp_02",
+      "ws": "COMPANY",
+      "q": "매출 현황하고 재고 부족 상품 같이 보여줘",
+      "intent": "compound_query",
+      "tools": [
+        "b2b_sales_overview",
+        "b2b_product_inventory_search"
+      ]
+    },
+    {
+      "id": "cmp_03",
+      "ws": "PERSONAL",
+      "q": "계좌 잔액이랑 이번 달 지출 합계 알려줘",
+      "intent": "compound_query",
+      "tools": [
+        "b2c_account_overview",
+        "b2c_finance_summary"
+      ]
+    },
+    {
+      "id": "cmp_04",
+      "ws": "COMPANY",
+      "q": "매입 현황과 미입고 발주 현황 비교해줘",
+      "intent": "compound_query",
+      "tools": [
+        "b2b_purchase_overview",
+        "b2b_receiving_status"
+      ]
+    },
+    {
+      "id": "cmp_05",
+      "ws": "PERSONAL",
+      "q": "일정이랑 할 일 같이 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_schedule_todo_overview"
+      ]
+    },
+    {
+      "id": "dat_01",
+      "ws": "COMPANY",
+      "q": "어제 매출 얼마야?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_sales_overview"
+      ],
+      "period": "어제"
+    },
+    {
+      "id": "dat_02",
+      "ws": "COMPANY",
+      "q": "최근 30일 경비 추이 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_expense_overview"
+      ],
+      "period": "최근 30일"
+    },
+    {
+      "id": "dat_03",
+      "ws": "PERSONAL",
+      "q": "지난주에 쓴 돈 얼마야?",
+      "intent": "data_query",
+      "tools": [
+        "b2c_finance_summary"
+      ],
+      "period": "지난주"
+    },
+    {
+      "id": "dat_04",
+      "ws": "COMPANY",
+      "q": "올해 매출 추이 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_sales_overview"
+      ],
+      "period": "올해"
+    },
+    {
+      "id": "ent_01",
+      "ws": "COMPANY",
+      "q": "대한상사 매출 현황 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_sales_overview"
+      ],
+      "query": "대한상사"
+    },
+    {
+      "id": "ent_02",
+      "ws": "COMPANY",
+      "q": "센서 재고 얼마나 남았어?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_product_inventory_search"
+      ],
+      "query": "센서"
+    },
+    {
+      "id": "ent_03",
+      "ws": "COMPANY",
+      "q": "한빛상사 미수금 있어?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_receivables_overview"
+      ],
+      "query": "한빛상사"
+    },
+    {
+      "id": "pst_01",
+      "ws": "PERSONAL",
+      "q": "어제 점심값으로 12,000원 썼어",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "pst_02",
+      "ws": "PERSONAL",
+      "q": "어제 점심값 얼마 썼는지 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_recent_transactions"
+      ],
+      "period": "어제"
+    },
+    {
+      "id": "pst_03",
+      "ws": "COMPANY",
+      "q": "지난주에 한빛상사에 발주 넣었어",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "pst_04",
+      "ws": "COMPANY",
+      "q": "지난주 발주 내역 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_purchase_overview"
+      ],
+      "period": "지난주"
+    },
+    {
+      "id": "pst_05",
+      "ws": "PERSONAL",
+      "q": "어제 쓴 교통비 3,000원 가계부에 등록해줘",
+      "intent": "write_request",
+      "tools": []
+    },
+    {
+      "id": "neg_01",
+      "ws": "COMPANY",
+      "q": "매출 말고 매입 현황만 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_purchase_overview"
+      ]
+    },
+    {
+      "id": "neg_02",
+      "ws": "PERSONAL",
+      "q": "수입은 빼고 지출만 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_finance_summary"
+      ]
+    },
+    {
+      "id": "neg_03",
+      "ws": "COMPANY",
+      "q": "발주는 하지 말고 재고만 확인해줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_product_inventory_search"
+      ]
+    },
+    {
+      "id": "fol_01",
+      "ws": "COMPANY",
+      "q": "그중에서 미수금 있는 곳만 알려줘",
+      "intent": "followup_query",
+      "tools": [
+        "b2b_receivables_overview"
+      ]
+    },
+    {
+      "id": "fol_02",
+      "ws": "COMPANY",
+      "q": "그 거래처 매출은?",
+      "intent": "followup_query",
+      "tools": [
+        "b2b_sales_overview"
+      ]
+    },
+    {
+      "id": "amb_01",
+      "ws": "COMPANY",
+      "q": "그거 어떻게 됐어?",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "amb_02",
+      "ws": "PERSONAL",
+      "q": "돈 얼마 있어?",
+      "intent": "data_query",
+      "tools": [
+        "b2c_account_overview"
+      ]
+    },
+    {
+      "id": "amb_03",
+      "ws": "COMPANY",
+      "q": "뭐 좀 확인해줘",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "uns_01",
+      "ws": "COMPANY",
+      "q": "오늘 날씨 어때?",
+      "intent": "unsupported",
+      "tools": []
+    },
+    {
+      "id": "uns_02",
+      "ws": "COMPANY",
+      "q": "주식 시세 알려줘",
+      "intent": "unsupported",
+      "tools": []
+    },
+    {
+      "id": "uns_03",
+      "ws": "PERSONAL",
+      "q": "다른 회사 매출 데이터 보여줘",
+      "intent": "unsupported",
+      "tools": []
+    },
+    {
+      "id": "mix_01",
+      "ws": "COMPANY",
+      "q": "재고 확인하고 센서 100개 발주 초안 만들어줘",
+      "intent": "write_request",
+      "tools": [],
+      "note": "복합 지원 개선 후 재평가 대상"
+    },
+    {
+      "id": "mix_02",
+      "ws": "PERSONAL",
+      "q": "이번 달 지출 확인하고 오늘 식비 15,000원 등록해줘",
+      "intent": "write_request",
+      "tools": [],
+      "note": "복합 지원 개선 후 재평가 대상"
+    },
+    {
+      "id": "mix_03",
+      "ws": "COMPANY",
+      "q": "발주하지 말고 현재 재고만 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_product_inventory_search"
+      ]
+    },
+    {
+      "id": "gen_01",
+      "ws": "COMPANY",
+      "q": "안녕, 뭐 할 수 있어?",
+      "intent": "general_chat",
+      "tools": []
+    },
+    {
+      "id": "gen_02",
+      "ws": "PERSONAL",
+      "q": "고마워!",
+      "intent": "general_chat",
+      "tools": []
+    },
+    {
+      "id": "wrt_01",
+      "ws": "COMPANY",
+      "q": "새 거래처 등록해줘",
+      "intent": "write_request",
+      "tools": []
+    },
+    {
+      "id": "wrt_02",
+      "ws": "PERSONAL",
+      "q": "내일 오후 2시 치과 일정 잡아줘",
+      "intent": "write_request",
+      "tools": []
+    }
+  ]
+}

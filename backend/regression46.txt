@@ -1,0 +1,5 @@
+    warnings.warn("get_text_range() call with default params will be implicitly redirected to get_text_bounded()")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+282 passed, 9 skipped, 2 deselected, 1289 warnings in 492.41s (0:08:12)
+done

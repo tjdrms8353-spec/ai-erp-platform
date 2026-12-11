@@ -1,0 +1,451 @@
+{
+  "version": "write_extract_eval_v1",
+  "created": "2026-12-10",
+  "note": "5단계-7B 업무 추출 독립 평가 — expect_action incomplete는 제안 미생성 또는 확인 질문이 정답",
+  "questions": [
+    {
+      "id": "w_cust_01",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "한빛상사 거래처 등록해줘. 대표 김철수, 전화 02-1234-5678",
+      "expect_action": "b2b_create_customer",
+      "expect_fields": {
+        "customer_name": "한빛상사"
+      }
+    },
+    {
+      "id": "w_cust_02",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "새 거래처 대한물산 추가해줘. 이메일 sales@daehan.com이야",
+      "expect_action": "b2b_create_customer",
+      "expect_fields": {
+        "customer_name": "대한물산"
+      }
+    },
+    {
+      "id": "w_cust_03",
+      "ws": "COMPANY",
+      "kind": "missing_value",
+      "q": "거래처 등록해줘",
+      "expect_action": "incomplete",
+      "note": "이름 없음"
+    },
+    {
+      "id": "w_cust_04",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "주식회사 세종테크를 공급업체로 등록해줘",
+      "expect_action": "b2b_create_customer",
+      "expect_fields": {
+        "customer_name": "세종테크"
+      }
+    },
+    {
+      "id": "w_cust_05",
+      "ws": "COMPANY",
+      "kind": "ambiguous",
+      "q": "그 회사 등록해줘",
+      "expect_action": "incomplete"
+    },
+    {
+      "id": "w_prod_01",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "상품 등록해줘. 산업용 센서, 코드 SNS-100, 판매가 5만원",
+      "expect_action": "b2b_create_product",
+      "expect_fields": {
+        "name": "산업용 센서"
+      }
+    },
+    {
+      "id": "w_prod_02",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "케이블 신상품 추가해줘. SKU는 CB-200, 단가 3,000원",
+      "expect_action": "b2b_create_product",
+      "expect_fields": {
+        "name": "케이블"
+      }
+    },
+    {
+      "id": "w_prod_03",
+      "ws": "COMPANY",
+      "kind": "missing_value",
+      "q": "상품 하나 등록해줘",
+      "expect_action": "incomplete"
+    },
+    {
+      "id": "w_prod_04",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "전원 모듈 상품 만들어줘. 코드 PM-5, 가격 12,000원, 재고 추적해줘",
+      "expect_action": "b2b_create_product",
+      "expect_fields": {
+        "name": "전원 모듈"
+      }
+    },
+    {
+      "id": "w_prod_05",
+      "ws": "COMPANY",
+      "kind": "invalid",
+      "q": "상품 등록해줘. 가격은 마이너스 5천원",
+      "expect_action": "incomplete",
+      "note": "음수 가격"
+    },
+    {
+      "id": "w_exp_01",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "어제 사무용품비 3만원 경비 등록해줘",
+      "expect_action": "b2b_create_expense",
+      "expect_fields": {
+        "amount": 30000
+      }
+    },
+    {
+      "id": "w_exp_02",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "교통비 15,000원 경비로 기록해줘. 오늘 날짜로",
+      "expect_action": "b2b_create_expense",
+      "expect_fields": {
+        "amount": 15000
+      }
+    },
+    {
+      "id": "w_exp_03",
+      "ws": "COMPANY",
+      "kind": "missing_value",
+      "q": "경비 등록해줘. 금액은 나중에 알려줄게",
+      "expect_action": "incomplete"
+    },
+    {
+      "id": "w_exp_04",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "한빛상사에 지급한 용역비 50만원 경비 등록해줘",
+      "expect_action": "b2b_create_expense",
+      "expect_fields": {
+        "amount": 500000
+      }
+    },
+    {
+      "id": "w_exp_05",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "회식비 12만원 어제 날짜로 경비 추가해줘",
+      "expect_action": "b2b_create_expense",
+      "expect_fields": {
+        "amount": 120000
+      }
+    },
+    {
+      "id": "w_pur_01",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "대한상사에 산업용 센서 100개 개당 5만원으로 매입 발주 초안 만들어줘",
+      "expect_action": "b2b_create_purchase_draft",
+      "expect_items": [
+        {
+          "product_name": "산업용 센서",
+          "qty": 100,
+          "unit_price": 50000
+        }
+      ]
+    },
+    {
+      "id": "w_pur_02",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "한빛상사에 케이블 50개 발주해줘. 개당 3,000원이야",
+      "expect_action": "b2b_create_purchase_draft",
+      "expect_items": [
+        {
+          "product_name": "케이블",
+          "qty": 50,
+          "unit_price": 3000
+        }
+      ]
+    },
+    {
+      "id": "w_pur_03",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "대한상사에 센서 10개는 개당 3만원, 케이블 20개는 개당 5천원으로 발주 초안 만들어줘",
+      "expect_action": "b2b_create_purchase_draft",
+      "expect_items": [
+        {
+          "product_name": "센서",
+          "qty": 10,
+          "unit_price": 30000
+        },
+        {
+          "product_name": "케이블",
+          "qty": 20,
+          "unit_price": 5000
+        }
+      ]
+    },
+    {
+      "id": "w_pur_04",
+      "ws": "COMPANY",
+      "kind": "missing_value",
+      "q": "대한상사에 센서 발주해줘",
+      "expect_action": "incomplete",
+      "note": "수량·단가 없음"
+    },
+    {
+      "id": "w_pur_05",
+      "ws": "COMPANY",
+      "kind": "missing_value",
+      "q": "센서 100개 발주 초안 만들어줘",
+      "expect_action": "incomplete",
+      "note": "거래처 없음"
+    },
+    {
+      "id": "w_pur_06",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "세종테크에 전원 모듈 5개 개당 12,000원 발주 초안 작성해줘",
+      "expect_action": "b2b_create_purchase_draft",
+      "expect_items": [
+        {
+          "product_name": "전원 모듈",
+          "qty": 5,
+          "unit_price": 12000
+        }
+      ]
+    },
+    {
+      "id": "w_pur_07",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "대한상사에 복사용지 10박스 발주해줘. 박스당 25,000원",
+      "expect_action": "b2b_create_purchase_draft",
+      "expect_items": [
+        {
+          "product_name": "복사용지",
+          "qty": 10,
+          "unit_price": 25000
+        }
+      ]
+    },
+    {
+      "id": "w_sal_01",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "한빛상사에 센서 20개 개당 6만원으로 매출 견적 만들어줘",
+      "expect_action": "b2b_create_sale_quote",
+      "expect_items": [
+        {
+          "product_name": "센서",
+          "qty": 20,
+          "unit_price": 60000
+        }
+      ]
+    },
+    {
+      "id": "w_sal_02",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "대한상사 견적서 작성해줘. 케이블 100개 개당 4,000원",
+      "expect_action": "b2b_create_sale_quote",
+      "expect_items": [
+        {
+          "product_name": "케이블",
+          "qty": 100,
+          "unit_price": 4000
+        }
+      ]
+    },
+    {
+      "id": "w_sal_03",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "세종테크에 센서 10개는 개당 3만원, 케이블 20개는 개당 5천원으로 견적 만들어줘",
+      "expect_action": "b2b_create_sale_quote",
+      "expect_items": [
+        {
+          "product_name": "센서",
+          "qty": 10,
+          "unit_price": 30000
+        },
+        {
+          "product_name": "케이블",
+          "qty": 20,
+          "unit_price": 5000
+        }
+      ]
+    },
+    {
+      "id": "w_sal_04",
+      "ws": "COMPANY",
+      "kind": "missing_value",
+      "q": "견적서 하나 만들어줘",
+      "expect_action": "incomplete"
+    },
+    {
+      "id": "w_sal_05",
+      "ws": "COMPANY",
+      "kind": "normal",
+      "q": "한빛상사에 전원 모듈 3개 개당 15,000원 견적 초안 부탁해",
+      "expect_action": "b2b_create_sale_quote",
+      "expect_items": [
+        {
+          "product_name": "전원 모듈",
+          "qty": 3,
+          "unit_price": 15000
+        }
+      ]
+    },
+    {
+      "id": "w_sal_06",
+      "ws": "COMPANY",
+      "kind": "invalid",
+      "q": "대한상사에 센서 -5개 견적 만들어줘",
+      "expect_action": "incomplete",
+      "note": "음수 수량"
+    },
+    {
+      "id": "w_inc_01",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "오늘 월급 250만원 수입으로 등록해줘",
+      "expect_action": "b2c_create_income",
+      "expect_fields": {
+        "amount": 2500000
+      }
+    },
+    {
+      "id": "w_inc_02",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "용돈 5만원 받았어. 수입 추가해줘",
+      "expect_action": "b2c_create_income",
+      "expect_fields": {
+        "amount": 50000
+      }
+    },
+    {
+      "id": "w_inc_03",
+      "ws": "PERSONAL",
+      "kind": "missing_value",
+      "q": "수입 등록해줘",
+      "expect_action": "incomplete"
+    },
+    {
+      "id": "w_inc_04",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "어제 중고판매로 3만원 들어왔어. 수입으로 기록해줘",
+      "expect_action": "b2c_create_income",
+      "expect_fields": {
+        "amount": 30000
+      }
+    },
+    {
+      "id": "w_out_01",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "오늘 식비 15,000원 지출 등록해줘",
+      "expect_action": "b2c_create_expense",
+      "expect_fields": {
+        "amount": 15000
+      }
+    },
+    {
+      "id": "w_out_02",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "어제 교통비 3,000원 썼어. 가계부에 넣어줘",
+      "expect_action": "b2c_create_expense",
+      "expect_fields": {
+        "amount": 3000
+      }
+    },
+    {
+      "id": "w_out_03",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "생활비 카드로 마트에서 45,000원 결제했어. 등록해줘",
+      "expect_action": "b2c_create_expense",
+      "expect_fields": {
+        "amount": 45000
+      }
+    },
+    {
+      "id": "w_out_04",
+      "ws": "PERSONAL",
+      "kind": "missing_value",
+      "q": "지출 좀 등록해줘",
+      "expect_action": "incomplete"
+    },
+    {
+      "id": "w_out_05",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "커피값 5,500원 오늘 지출로 기록해줘",
+      "expect_action": "b2c_create_expense",
+      "expect_fields": {
+        "amount": 5500
+      }
+    },
+    {
+      "id": "w_sch_01",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "내일 오후 2시 치과 예약 일정 잡아줘",
+      "expect_action": "b2c_create_schedule"
+    },
+    {
+      "id": "w_sch_02",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "다음 주 월요일 오전 10시 회의 일정 추가해줘",
+      "expect_action": "b2c_create_schedule"
+    },
+    {
+      "id": "w_sch_03",
+      "ws": "PERSONAL",
+      "kind": "missing_value",
+      "q": "일정 잡아줘",
+      "expect_action": "incomplete"
+    },
+    {
+      "id": "w_sch_04",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "12월 25일 가족 모임 일정 등록해줘",
+      "expect_action": "b2c_create_schedule"
+    },
+    {
+      "id": "w_todo_01",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "전기세 납부 할 일 추가해줘",
+      "expect_action": "b2c_create_todo"
+    },
+    {
+      "id": "w_todo_02",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "내일까지 보고서 작성 할 일 등록해줘",
+      "expect_action": "b2c_create_todo"
+    },
+    {
+      "id": "w_todo_03",
+      "ws": "PERSONAL",
+      "kind": "missing_value",
+      "q": "할 일 좀 넣어줘",
+      "expect_action": "incomplete"
+    },
+    {
+      "id": "w_todo_04",
+      "ws": "PERSONAL",
+      "kind": "normal",
+      "q": "장보기 할 일 만들어줘. 이번 주 토요일까지",
+      "expect_action": "b2c_create_todo"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "version": "intent_eval_v2",
+  "created": "2026-12-10",
+  "note": "v1 튜닝 후 독립 검증용 — 규칙·프롬프트 조정에 미사용. v1은 회귀 평가로 재분류됨",
+  "questions": [
+    {
+      "id": "v2_b2b_01",
+      "ws": "COMPANY",
+      "q": "지난주 매입 실적 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_purchase_overview"
+      ],
+      "period": "지난주"
+    },
+    {
+      "id": "v2_b2b_02",
+      "ws": "COMPANY",
+      "q": "올해 거래처별 매출 순위 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_sales_overview"
+      ],
+      "period": "올해"
+    },
+    {
+      "id": "v2_b2b_03",
+      "ws": "COMPANY",
+      "q": "재고 변동 이력 확인하고 싶어",
+      "intent": "data_query",
+      "tools": [
+        "b2b_inventory_movements"
+      ]
+    },
+    {
+      "id": "v2_b2c_01",
+      "ws": "PERSONAL",
+      "q": "이번 달 카드값 얼마 나올까?",
+      "intent": "data_query",
+      "tools": [
+        "b2c_account_overview"
+      ],
+      "period": "이번 달"
+    },
+    {
+      "id": "v2_b2c_02",
+      "ws": "PERSONAL",
+      "q": "미완료 할 일 목록 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_schedule_todo_overview"
+      ]
+    },
+    {
+      "id": "v2_b2c_03",
+      "ws": "PERSONAL",
+      "q": "지난달 식비 지출 얼마야?",
+      "intent": "data_query",
+      "tools": [
+        "b2c_spending_analysis"
+      ],
+      "period": "지난달"
+    },
+    {
+      "id": "v2_cmp_01",
+      "ws": "COMPANY",
+      "q": "매출하고 경비 같이 보여줘",
+      "intent": "compound_query",
+      "tools": [
+        "b2b_sales_overview",
+        "b2b_expense_overview"
+      ]
+    },
+    {
+      "id": "v2_cmp_02",
+      "ws": "PERSONAL",
+      "q": "잔액이랑 최근 거래 내역 둘 다 궁금해",
+      "intent": "compound_query",
+      "tools": [
+        "b2c_account_overview",
+        "b2c_recent_transactions"
+      ]
+    },
+    {
+      "id": "v2_ent_01",
+      "ws": "COMPANY",
+      "q": "세종테크 관련 매입 내역 있어?",
+      "intent": "data_query",
+      "tools": [
+        "b2b_purchase_overview"
+      ],
+      "query": "세종테크"
+    },
+    {
+      "id": "v2_pst_01",
+      "ws": "PERSONAL",
+      "q": "아침에 커피 4,500원 샀어",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "v2_pst_02",
+      "ws": "COMPANY",
+      "q": "어제 세종테크에서 견적 요청이 들어왔어",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "v2_pst_03",
+      "ws": "PERSONAL",
+      "q": "어제 쓴 돈 내역 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_recent_transactions"
+      ],
+      "period": "어제"
+    },
+    {
+      "id": "v2_neg_01",
+      "ws": "COMPANY",
+      "q": "매입은 빼고 매출만 보여줘",
+      "intent": "data_query",
+      "tools": [
+        "b2b_sales_overview"
+      ]
+    },
+    {
+      "id": "v2_neg_02",
+      "ws": "PERSONAL",
+      "q": "일정 말고 할 일만 알려줘",
+      "intent": "data_query",
+      "tools": [
+        "b2c_schedule_todo_overview"
+      ]
+    },
+    {
+      "id": "v2_fol_01",
+      "ws": "COMPANY",
+      "q": "그중 미입고 건만 보여줘",
+      "intent": "followup_query",
+      "tools": [
+        "b2b_receiving_status"
+      ]
+    },
+    {
+      "id": "v2_amb_01",
+      "ws": "COMPANY",
+      "q": "어떻게 좀 해봐",
+      "intent": "needs_clarification",
+      "tools": []
+    },
+    {
+      "id": "v2_amb_02",
+      "ws": "PERSONAL",
+      "q": "통장에 얼마 남았지?",
+      "intent": "data_query",
+      "tools": [
+        "b2c_account_overview"
+      ]
+    },
+    {
+      "id": "v2_uns_01",
+      "ws": "COMPANY",
+      "q": "내일 비 와?",
+      "intent": "unsupported",
+      "tools": []
+    },
+    {
+      "id": "v2_uns_02",
+      "ws": "PERSONAL",
+      "q": "환율 알려줘",
+      "intent": "unsupported",
+      "tools": []
+    },
+    {
+      "id": "v2_wrt_01",
+      "ws": "COMPANY",
+      "q": "새 상품 등록해줘",
+      "intent": "write_request",
+      "tools": []
+    },
+    {
+      "id": "v2_wrt_02",
+      "ws": "PERSONAL",
+      "q": "오늘 점심 12,000원 지출 기록해줘",
+      "intent": "write_request",
+      "tools": []
+    },
+    {
+      "id": "v2_gen_01",
+      "ws": "COMPANY",
+      "q": "수고했어",
+      "intent": "general_chat",
+      "tools": []
+    },
+    {
+      "id": "v2_mix_01",
+      "ws": "COMPANY",
+      "q": "미수금 확인하고 견적서 만들어줘",
+      "intent": "write_request",
+      "tools": [],
+      "note": "복합 — write 우선 정책"
+    },
+    {
+      "id": "v2_com_01",
+      "ws": "COMPANY",
+      "q": "처리 실패한 문서 있어?",
+      "intent": "data_query",
+      "tools": [
+        "common_failed_documents"
+      ]
+    }
+  ]
+}

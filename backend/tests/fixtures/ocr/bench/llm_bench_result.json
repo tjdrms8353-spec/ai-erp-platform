@@ -1,0 +1,48 @@
+{
+ "model": "qwen3:4b",
+ "results": [
+  {
+   "name": "receipt_kr",
+   "elapsed_ms": 16297,
+   "input_tokens": 583,
+   "output_tokens": 477,
+   "doc_type": "receipt",
+   "checks": {
+    "doc_type_exact": true,
+    "total_amount": true,
+    "business_number": true,
+    "doc_date": false,
+    "vendor_name": false
+   },
+   "total_amount_extracted": 6500,
+   "business_number_extracted": "123-45-67890",
+   "doc_date_extracted": "202:226-12-15",
+   "vendor_name_extracted": "가 상 마 트 테 스 트 점",
+   "score": "3/5"
+  },
+  {
+   "name": "receipt_en",
+   "elapsed_ms": 5483,
+   "input_tokens": 519,
+   "output_tokens": 211,
+   "doc_type": "receipt",
+   "checks": {
+    "doc_type_exact": true
+   },
+   "score": "1/1"
+  },
+  {
+   "name": "mixed_kr_en",
+   "elapsed_ms": 4733,
+   "input_tokens": 583,
+   "output_tokens": 186,
+   "doc_type": "statement",
+   "checks": {
+    "doc_type_in": true,
+    "total_amount": true
+   },
+   "total_amount_extracted": 137505,
+   "score": "2/2"
+  }
+ ]
+}

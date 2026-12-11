@@ -1,0 +1,1124 @@
+{
+  "notice": "원본 조사 문서의 시연 레코드 1건씩을 담은 형태 예시. 서로 완전한 참조·잔액·예약 대사가 성립하는 분석용 스냅샷이 아님. 실제 HTTP 캡처 아님. 운영 응답에서는 실제 원천만 source=erp/generated_data=false. 상태의 demo 접미사는 계약서대로 정규화. 아래 날짜·ID·행 수는 고정값 아님.",
+  "capabilities": {
+    "request": {
+      "method": "GET",
+      "path": "/api/erp/v1/capabilities",
+      "query": {
+        "company_id": "ERP-SAMPLE"
+      }
+    },
+    "response": {
+      "schema_version": "1.0",
+      "company_id": "ERP-SAMPLE",
+      "source": "erp_sample",
+      "generated_data": true,
+      "latest_as_of": "2026-12-02",
+      "snapshot_supported": true,
+      "datasets": {
+        "products": {
+          "area_key": "orders",
+          "priority": "P2",
+          "status": "available"
+        },
+        "customers": {
+          "area_key": "orders",
+          "priority": "P2",
+          "status": "available"
+        },
+        "orders": {
+          "area_key": "orders",
+          "priority": "P0",
+          "status": "available"
+        },
+        "order_lines": {
+          "area_key": "orders",
+          "priority": "P0",
+          "status": "available"
+        },
+        "deliveries": {
+          "area_key": "orders",
+          "priority": "P0",
+          "status": "available"
+        },
+        "suppliers": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P0",
+          "status": "available"
+        },
+        "materials": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P0",
+          "status": "available"
+        },
+        "inventory": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P0",
+          "status": "available"
+        },
+        "bom": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P0",
+          "status": "available"
+        },
+        "purchase_orders": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P0",
+          "status": "available"
+        },
+        "receipts": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P0",
+          "status": "available"
+        },
+        "inventory_opening": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P1",
+          "status": "available"
+        },
+        "inventory_movements": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P2",
+          "status": "available"
+        },
+        "production_material_requirements": {
+          "area_key": "purchasing_inventory_bom",
+          "priority": "P0",
+          "status": "available"
+        },
+        "production_history": {
+          "area_key": "production_quality_delivery",
+          "priority": "P0",
+          "status": "available"
+        },
+        "production_plans": {
+          "area_key": "production_quality_delivery",
+          "priority": "P0",
+          "status": "available"
+        },
+        "work_orders": {
+          "area_key": "production_quality_delivery",
+          "priority": "P2",
+          "status": "available"
+        },
+        "quality_records": {
+          "area_key": "production_quality_delivery",
+          "priority": "P1",
+          "status": "available"
+        },
+        "equipment_utilization": {
+          "area_key": "production_quality_delivery",
+          "priority": "P0",
+          "status": "available"
+        },
+        "cash_accounts": {
+          "area_key": "cash_flow",
+          "priority": "P0",
+          "status": "available"
+        },
+        "cash_flow_events": {
+          "area_key": "cash_flow",
+          "priority": "P0",
+          "status": "available"
+        },
+        "scheduled_obligations": {
+          "area_key": "cash_flow",
+          "priority": "P1",
+          "status": "available"
+        },
+        "balance_sheet_supplement": {
+          "area_key": "cash_flow",
+          "priority": "P1",
+          "status": "available"
+        },
+        "income_statement_supplement": {
+          "area_key": "cash_flow",
+          "priority": "P1",
+          "status": "available"
+        },
+        "loan_contracts": {
+          "area_key": "lending_receivables_payables",
+          "priority": "P0",
+          "status": "available"
+        },
+        "debt_schedules": {
+          "area_key": "lending_receivables_payables",
+          "priority": "P0",
+          "status": "available"
+        },
+        "receivables": {
+          "area_key": "lending_receivables_payables",
+          "priority": "P0",
+          "status": "available"
+        },
+        "payables": {
+          "area_key": "lending_receivables_payables",
+          "priority": "P0",
+          "status": "available"
+        },
+        "foreign_exposures": {
+          "area_key": "lending_receivables_payables",
+          "priority": "P0",
+          "status": "available"
+        },
+        "departments": {
+          "area_key": "workforce_equipment",
+          "priority": "P2",
+          "status": "available"
+        },
+        "labor_summaries": {
+          "area_key": "workforce_equipment",
+          "priority": "P2",
+          "status": "available"
+        },
+        "capex_plans": {
+          "area_key": "workforce_equipment",
+          "priority": "P2",
+          "status": "available"
+        }
+      }
+    }
+  },
+  "latest_snapshot": {
+    "request": {
+      "method": "GET",
+      "path": "/api/erp/v1/snapshots/latest",
+      "query": {
+        "company_id": "ERP-SAMPLE"
+      }
+    },
+    "response": {
+      "schema_version": "1.0",
+      "company_id": "ERP-SAMPLE",
+      "snapshot_id": "sample-20261202",
+      "as_of_date": "2026-12-02",
+      "version": "sample-v1",
+      "observed_from": "2026-06-01",
+      "observed_to": "2026-11-30",
+      "forecast_from": "2026-12-03",
+      "forecast_to": "2027-03-03",
+      "generated_at": "2026-12-02T23:59:59+09:00",
+      "source": "erp_sample",
+      "generated_data": true
+    }
+  },
+  "areas": {
+    "cash_flow": {
+      "request": {
+        "method": "GET",
+        "path": "/api/erp/v1/areas/cash_flow",
+        "query": {
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "response": {
+        "area_key": "cash_flow",
+        "records": [
+          {
+            "dataset_id": "cash_accounts",
+            "account_id": "CASH-KRW-001",
+            "account_name": "시연 운영 계좌",
+            "as_of": "2026-12-02",
+            "available_balance": 3200000000,
+            "book_balance": 3200000000,
+            "currency": "KRW",
+            "generated_data": true,
+            "restricted_balance": 0
+          },
+          {
+            "dataset_id": "cash_flow_events",
+            "aggregation_key": "CF-AP-D01",
+            "amount": 600000000,
+            "amount_krw": 600000000,
+            "cash_event_id": "CF-AP-D01",
+            "confirmed": false,
+            "currency": "KRW",
+            "date": "2026-12-10",
+            "direction": "outflow",
+            "forecast_included": true,
+            "note": "해당 매입채무 지급 1회 반영",
+            "scenario_status": "scheduled_demo",
+            "source_id": "AP-D01",
+            "source_type": "payable",
+            "transaction_type": "supplier_payment"
+          },
+          {
+            "dataset_id": "scheduled_obligations",
+            "amount": 1180000000,
+            "currency": "KRW",
+            "due_date": "2026-12-25",
+            "exclude_from_expense_sum": true,
+            "obligation_id": "OB-PAY-01",
+            "obligation_type": "payroll",
+            "overlap_group": "financial_monthly.labor_cost"
+          },
+          {
+            "dataset_id": "balance_sheet_supplement",
+            "accounts_payable_krw": 2734000000,
+            "accounts_receivable_krw": 3600000000,
+            "accrued_payroll_krw": 250000000,
+            "as_of": "2026-12-02",
+            "cash_krw": 3200000000,
+            "equity_krw": 14494600000,
+            "fixed_assets_net_krw": 12000000000,
+            "generated_data": true,
+            "inventory_value_krw": 578600000,
+            "loan_principal_krw": 1800000000,
+            "other_accruals_krw": 100000000,
+            "total_assets_krw": 19378600000,
+            "total_liabilities_and_equity_krw": 19378600000
+          },
+          {
+            "dataset_id": "income_statement_supplement",
+            "calculation_basis": "내부 영업이익 + 비영업수익 - 금융비용 - 법인세",
+            "exclude_internal_revenue_and_operating_profit_from_reaggregation": true,
+            "generated_data": true,
+            "income_tax_demo_krw": 102000000,
+            "interest_expense_demo_krw": 48000000,
+            "internal_financial_record_id": 23,
+            "internal_operating_profit_reference_krw": 599458797,
+            "internal_revenue_reference_krw": 9991019699,
+            "net_income_calculated_krw": 455458797,
+            "other_nonoperating_income_demo_krw": 6000000,
+            "period": "2026-11",
+            "source_categories": [
+              "INTERNAL",
+              "ERP"
+            ]
+          }
+        ],
+        "pagination": {
+          "offset": 0,
+          "limit": 100,
+          "total_filtered": 5,
+          "has_more": false,
+          "next_offset": null
+        },
+        "metadata": {
+          "schema_version": "1.0",
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "as_of_date": "2026-12-02",
+          "version": "sample-v1",
+          "observed_from": "2026-06-01",
+          "observed_to": "2026-11-30",
+          "forecast_from": "2026-12-03",
+          "forecast_to": "2027-03-03",
+          "generated_at": "2026-12-02T23:59:59+09:00",
+          "source": "erp_sample",
+          "generated_data": true,
+          "datasets": {
+            "cash_accounts": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "cash_flow_events": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "date"
+            },
+            "scheduled_obligations": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "due_date"
+            },
+            "balance_sheet_supplement": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "income_statement_supplement": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "period"
+            }
+          }
+        }
+      }
+    },
+    "lending_receivables_payables": {
+      "request": {
+        "method": "GET",
+        "path": "/api/erp/v1/areas/lending_receivables_payables",
+        "query": {
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "response": {
+        "area_key": "lending_receivables_payables",
+        "records": [
+          {
+            "dataset_id": "loan_contracts",
+            "annual_rate_pct": 4.2,
+            "currency": "KRW",
+            "demo_only": true,
+            "lender": "시연 은행 A",
+            "loan_id": "LOAN-DEMO-001",
+            "maturity_date": "2027-02-10",
+            "original_principal": 1800000000,
+            "outstanding_principal": 1800000000,
+            "rate_type": "fixed_demo"
+          },
+          {
+            "dataset_id": "debt_schedules",
+            "currency": "KRW",
+            "due_date": "2027-02-10",
+            "interest_due": 18000000,
+            "loan_id": "LOAN-DEMO-001",
+            "principal_after": 0,
+            "principal_before": 1800000000,
+            "principal_due": 1800000000,
+            "scenario_status": "scheduled_demo",
+            "schedule_id": "DEBT-2027-02-001"
+          },
+          {
+            "dataset_id": "receivables",
+            "confirmed": true,
+            "currency": "KRW",
+            "customer_id": "C05",
+            "customer_name": "국내 가전 부품 E사",
+            "due_date": "2026-12-14",
+            "invoice_amount": 550000000,
+            "invoice_date": "2026-11-10",
+            "invoice_id": "AR-D01",
+            "remaining_amount": 550000000,
+            "source_order_id": "SO-HIST-202611-C05",
+            "status": "open_demo"
+          },
+          {
+            "dataset_id": "payables",
+            "bill_amount": 600000000,
+            "bill_id": "AP-D01",
+            "confirmed": true,
+            "currency": "KRW",
+            "due_date": "2026-12-10",
+            "invoice_date": "2026-11-15",
+            "overlap_group": "demo_erp_payables_only",
+            "remaining_amount": 600000000,
+            "status": "open_demo",
+            "supplier_id": "S01"
+          },
+          {
+            "dataset_id": "foreign_exposures",
+            "amount_contract_currency": 1425500,
+            "applied_fx_rate": null,
+            "contract_currency": "USD",
+            "counterparty": "해외 디스플레이 모듈 C사",
+            "customer_id": "C03",
+            "expected_invoice_date": "2027-01-04",
+            "expected_settlement_date": "2027-02-18",
+            "exposure_id": "FX-AR-DEMO-001",
+            "exposure_type": "contracted_receivable",
+            "hedge_status": "unknown",
+            "included_in_krw_cash_forecast": false,
+            "source_order_id": "SO-FUT-04",
+            "status": "planned_future_demo",
+            "valuation_krw": null
+          }
+        ],
+        "pagination": {
+          "offset": 0,
+          "limit": 100,
+          "total_filtered": 5,
+          "has_more": false,
+          "next_offset": null
+        },
+        "metadata": {
+          "schema_version": "1.0",
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "as_of_date": "2026-12-02",
+          "version": "sample-v1",
+          "observed_from": "2026-06-01",
+          "observed_to": "2026-11-30",
+          "forecast_from": "2026-12-03",
+          "forecast_to": "2027-03-03",
+          "generated_at": "2026-12-02T23:59:59+09:00",
+          "source": "erp_sample",
+          "generated_data": true,
+          "datasets": {
+            "loan_contracts": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "debt_schedules": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "due_date"
+            },
+            "receivables": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "기준일 미결제 전체 (due_date는 표시)"
+            },
+            "payables": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "기준일 미결제 전체"
+            },
+            "foreign_exposures": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "기준일 미결제/미정산 전체"
+            }
+          }
+        }
+      }
+    },
+    "orders": {
+      "request": {
+        "method": "GET",
+        "path": "/api/erp/v1/areas/orders",
+        "query": {
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "response": {
+        "area_key": "orders",
+        "records": [
+          {
+            "dataset_id": "products",
+            "product_id": "P01",
+            "product_name": "파워 반도체 패키지",
+            "reference_only": true,
+            "unit": "ea"
+          },
+          {
+            "dataset_id": "customers",
+            "country_code": "KR",
+            "customer_id": "C01",
+            "customer_name": "국내 전장부품 A사",
+            "reference_only": true
+          },
+          {
+            "dataset_id": "orders",
+            "confirmation_date": "2026-06-04",
+            "confirmed": true,
+            "country_code": "KR",
+            "currency": "KRW",
+            "customer_id": "C01",
+            "customer_name": "국내 전장부품 A사",
+            "order_date": "2026-06-04",
+            "order_id": "SO-HIST-202606-C01",
+            "payment_terms_days": 45,
+            "promised_delivery_date": "2026-06-24",
+            "scenario_status": "historical_demo",
+            "status": "completed",
+            "total_amount": 3094000000
+          },
+          {
+            "dataset_id": "order_lines",
+            "currency": "KRW",
+            "delivered_qty": 7735,
+            "line_amount": 3094000000,
+            "order_id": "SO-HIST-202606-C01",
+            "order_line_id": "SO-HIST-202606-C01-L01",
+            "ordered_qty": 7735,
+            "product_id": "P01",
+            "product_name": "파워 반도체 패키지",
+            "remaining_qty": 0,
+            "unit": "ea",
+            "unit_price": 400000
+          },
+          {
+            "dataset_id": "deliveries",
+            "delivered_qty": 7735,
+            "delivery_date": "2026-06-24",
+            "delivery_id": "DLV-SO-HIST-202606-C01",
+            "order_id": "SO-HIST-202606-C01",
+            "order_line_id": "SO-HIST-202606-C01-L01",
+            "status": "delivered_demo"
+          }
+        ],
+        "pagination": {
+          "offset": 0,
+          "limit": 100,
+          "total_filtered": 5,
+          "has_more": false,
+          "next_offset": null
+        },
+        "metadata": {
+          "schema_version": "1.0",
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "as_of_date": "2026-12-02",
+          "version": "sample-v1",
+          "observed_from": "2026-06-01",
+          "observed_to": "2026-11-30",
+          "forecast_from": "2026-12-03",
+          "forecast_to": "2027-03-03",
+          "generated_at": "2026-12-02T23:59:59+09:00",
+          "source": "erp_sample",
+          "generated_data": true,
+          "datasets": {
+            "products": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "customers": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "orders": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "confirmation_date (미확정 order_date)"
+            },
+            "order_lines": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "부모 주문 기준"
+            },
+            "deliveries": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "delivery_date"
+            }
+          }
+        }
+      }
+    },
+    "production_quality_delivery": {
+      "request": {
+        "method": "GET",
+        "path": "/api/erp/v1/areas/production_quality_delivery",
+        "query": {
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "response": {
+        "area_key": "production_quality_delivery",
+        "records": [
+          {
+            "dataset_id": "production_history",
+            "defect_qty": 100,
+            "good_qty": 11147,
+            "period": "2026-06",
+            "planned_qty": 12259,
+            "produced_qty": 11247,
+            "product_id": "P01",
+            "product_name": "파워 반도체 패키지",
+            "production_record_id": "PR-2026-06-P01",
+            "scenario_status": "historical_demo",
+            "unit": "ea",
+            "work_order_id": "WO-HIST-202606-P01"
+          },
+          {
+            "dataset_id": "production_plans",
+            "linked_order_line_id": "SO-FUT-01-P01",
+            "plan_id": "PLAN-20261207-P01",
+            "planned_completion_date": "2026-12-11",
+            "planned_qty": 2000,
+            "product_id": "P01",
+            "product_name": "파워 반도체 패키지",
+            "scenario_status": "planned_future_demo",
+            "unit": "ea",
+            "week_start": "2026-12-07",
+            "work_order_id": "WO-FUT-20261207-P01"
+          },
+          {
+            "dataset_id": "work_orders",
+            "bom_id": "BOM-P01-v1",
+            "order_line_ids": [
+              "SO-HIST-202606-C01-L01",
+              "SO-HIST-202606-C04-L01"
+            ],
+            "period": "2026-06",
+            "planned_qty": 12259,
+            "produced_qty": 11247,
+            "product_id": "P01",
+            "scenario_status": "historical_demo",
+            "work_order_id": "WO-HIST-202606-P01"
+          },
+          {
+            "dataset_id": "quality_records",
+            "defect_qty": 100,
+            "good_qty": 11147,
+            "period": "2026-06",
+            "produced_qty": 11247,
+            "product_id": "P01",
+            "quality_record_id": "QA-2026-06-P01",
+            "rework_qty": 40,
+            "scenario_status": "historical_demo",
+            "scrap_qty": 60
+          },
+          {
+            "dataset_id": "equipment_utilization",
+            "downtime_hours": 30.0,
+            "equipment_group": "시연 생산라인 1",
+            "equipment_record_id": "EQ-2026-06-P01",
+            "period": "2026-06",
+            "planned_hours": 176,
+            "product_id": "P01",
+            "run_hours": 146.0,
+            "scenario_status": "historical_demo"
+          }
+        ],
+        "pagination": {
+          "offset": 0,
+          "limit": 100,
+          "total_filtered": 5,
+          "has_more": false,
+          "next_offset": null
+        },
+        "metadata": {
+          "schema_version": "1.0",
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "as_of_date": "2026-12-02",
+          "version": "sample-v1",
+          "observed_from": "2026-06-01",
+          "observed_to": "2026-11-30",
+          "forecast_from": "2026-12-03",
+          "forecast_to": "2027-03-03",
+          "generated_at": "2026-12-02T23:59:59+09:00",
+          "source": "erp_sample",
+          "generated_data": true,
+          "datasets": {
+            "production_history": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "period (월 범위 교차)"
+            },
+            "production_plans": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "week_start"
+            },
+            "work_orders": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "period 또는 week_start"
+            },
+            "quality_records": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "period"
+            },
+            "equipment_utilization": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "period"
+            }
+          }
+        }
+      }
+    },
+    "purchasing_inventory_bom": {
+      "request": {
+        "method": "GET",
+        "path": "/api/erp/v1/areas/purchasing_inventory_bom",
+        "query": {
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "response": {
+        "area_key": "purchasing_inventory_bom",
+        "records": [
+          {
+            "dataset_id": "suppliers",
+            "country": "KR",
+            "demo_only": true,
+            "supplier_id": "S01",
+            "supplier_name": "시연 공급사 실리콘 웨이퍼"
+          },
+          {
+            "dataset_id": "materials",
+            "assumption_note": "시연용 단위·단가이며 실공정 원가 아님.",
+            "consumption_unit": "lot",
+            "demo_standard_unit_cost_krw": 30000000,
+            "material_id": "M01",
+            "material_name": "실리콘 웨이퍼",
+            "purchase_pack_size": 1,
+            "purchase_pack_unit": "lot",
+            "supplier_id": "S01",
+            "supplier_lead_days": 42,
+            "unit": "lot",
+            "unit_conversion_note": "시연 가정: 소비량은 소수 허용, 발주 시 1 lot 또는 1 kg 단위로 올림"
+          },
+          {
+            "dataset_id": "inventory",
+            "as_of": "2026-12-02",
+            "available_qty": 4,
+            "current_shortage_qty": 2,
+            "material_id": "M01",
+            "material_name": "실리콘 웨이퍼",
+            "on_hand_qty": 18,
+            "reorder_lead_days": 42,
+            "reserved_qty": 14,
+            "safety_stock_qty": 6,
+            "unit": "lot",
+            "valuation_unit_cost_krw": 30000000
+          },
+          {
+            "dataset_id": "bom",
+            "assumption_note": "시연용 환산 BOM. 실제 반도체 제품 공정 사양이 아님.",
+            "bom_id": "BOM-P01-v1",
+            "effective_from": "2026-06-01",
+            "material_id": "M01",
+            "material_name": "실리콘 웨이퍼",
+            "material_unit": "lot",
+            "product_id": "P01",
+            "product_name": "파워 반도체 패키지",
+            "usage_per_1000_products": 0.5
+          },
+          {
+            "dataset_id": "purchase_orders",
+            "amount_krw": 750000000,
+            "currency": "KRW",
+            "material_id": "M01",
+            "material_name": "실리콘 웨이퍼",
+            "order_date": "2026-06-04",
+            "ordered_qty": 25,
+            "purchase_order_id": "PO-HIST-202606-M01",
+            "scenario_status": "historical_demo",
+            "status": "received",
+            "supplier_id": "S01",
+            "unit": "lot",
+            "unit_price": 30000000
+          },
+          {
+            "dataset_id": "receipts",
+            "material_id": "M01",
+            "purchase_order_id": "PO-HIST-202606-M01",
+            "receipt_id": "GRN-PO-HIST-202606-M01",
+            "received_date": "2026-06-18",
+            "received_qty": 25,
+            "status": "received_demo",
+            "unit": "lot"
+          },
+          {
+            "dataset_id": "inventory_opening",
+            "as_of": "2026-06-01",
+            "material_id": "M01",
+            "opening_qty": -71.20935,
+            "scenario_status": "historical_demo",
+            "unit": "lot"
+          },
+          {
+            "dataset_id": "inventory_movements",
+            "date": "2026-06-01",
+            "material_id": "M03",
+            "movement_id": "IM-OPEN-M03",
+            "movement_type": "opening_balance",
+            "quantity": 1721.346,
+            "scenario_status": "historical_demo",
+            "source_id": "OPEN-M03",
+            "source_type": "demo_opening_stock",
+            "unit": "kg"
+          },
+          {
+            "dataset_id": "production_material_requirements",
+            "material_id": "M01",
+            "observation_type": "calculated",
+            "plan_id": "PLAN-20261207-P01",
+            "product_id": "P01",
+            "required_qty": 1.0,
+            "requirement_id": "REQ-PLAN-20261207-P01-M01",
+            "reservation_basis": "demo_assumption_plan_order",
+            "reserved_qty": 1.0,
+            "scenario_status": "planned_future_demo",
+            "unit": "lot",
+            "work_order_id": "WO-FUT-20261207-P01"
+          }
+        ],
+        "pagination": {
+          "offset": 0,
+          "limit": 100,
+          "total_filtered": 9,
+          "has_more": false,
+          "next_offset": null
+        },
+        "metadata": {
+          "schema_version": "1.0",
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "as_of_date": "2026-12-02",
+          "version": "sample-v1",
+          "observed_from": "2026-06-01",
+          "observed_to": "2026-11-30",
+          "forecast_from": "2026-12-03",
+          "forecast_to": "2027-03-03",
+          "generated_at": "2026-12-02T23:59:59+09:00",
+          "source": "erp_sample",
+          "generated_data": true,
+          "datasets": {
+            "suppliers": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "materials": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "inventory": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "bom": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "purchase_orders": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "order_date"
+            },
+            "receipts": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "received_date 또는 expected_date (상태별)"
+            },
+            "inventory_opening": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "as_of"
+            },
+            "inventory_movements": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "date"
+            },
+            "production_material_requirements": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "부모 계획 week_start"
+            }
+          }
+        }
+      }
+    },
+    "workforce_equipment": {
+      "request": {
+        "method": "GET",
+        "path": "/api/erp/v1/areas/workforce_equipment",
+        "query": {
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "response": {
+        "area_key": "workforce_equipment",
+        "records": [
+          {
+            "dataset_id": "departments",
+            "department_id": "D01",
+            "department_name": "생산",
+            "headcount": 78
+          },
+          {
+            "dataset_id": "labor_summaries",
+            "accounting_scope": "unknown_detail_only",
+            "department_id": "D01",
+            "department_name": "생산",
+            "exclude_from_internal_financial_sum": true,
+            "exclude_from_total_cost": true,
+            "headcount": 78,
+            "labor_cost_krw": 649600000,
+            "overlap_group": "financial_monthly.labor_cost",
+            "overtime_hours": 458,
+            "period": "2026-06",
+            "regular_hours": 13104
+          },
+          {
+            "dataset_id": "capex_plans",
+            "amount_krw": 450000000,
+            "capex_id": "CAPEX-DEMO-001",
+            "decision_required": true,
+            "description": "검사장비 교체 시연안",
+            "planned_date": "2027-01-15",
+            "scenario_status": "planned_demo",
+            "status": "proposed"
+          }
+        ],
+        "pagination": {
+          "offset": 0,
+          "limit": 100,
+          "total_filtered": 3,
+          "has_more": false,
+          "next_offset": null
+        },
+        "metadata": {
+          "schema_version": "1.0",
+          "company_id": "ERP-SAMPLE",
+          "snapshot_id": "sample-20261202",
+          "as_of_date": "2026-12-02",
+          "version": "sample-v1",
+          "observed_from": "2026-06-01",
+          "observed_to": "2026-11-30",
+          "forecast_from": "2026-12-03",
+          "forecast_to": "2027-03-03",
+          "generated_at": "2026-12-02T23:59:59+09:00",
+          "source": "erp_sample",
+          "generated_data": true,
+          "datasets": {
+            "departments": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "snapshot/master"
+            },
+            "labor_summaries": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "period"
+            },
+            "capex_plans": {
+              "status": "available",
+              "total_filtered": 1,
+              "unit": "mixed",
+              "currency": "mixed",
+              "observation_type": "sample",
+              "date_basis": "planned_date"
+            }
+          }
+        }
+      }
+    }
+  },
+  "state_examples": {
+    "available_empty": {
+      "status": "available",
+      "total_filtered": 0
+    },
+    "unsupported": {
+      "status": "unsupported",
+      "total_filtered": null
+    },
+    "partial": {
+      "status": "partial",
+      "total_filtered": null
+    },
+    "error": {
+      "status": "error",
+      "total_filtered": null
+    }
+  },
+  "error_example": {
+    "http_status": 403,
+    "response": {
+      "error": {
+        "code": "company_access_denied",
+        "message": "Company access denied"
+      },
+      "request_id": "sample-request"
+    }
+  }
+}

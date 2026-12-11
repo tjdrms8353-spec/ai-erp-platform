@@ -1,0 +1,3433 @@
+{
+ "model": "qwen3:4b",
+ "dataset": {
+  "total": 40,
+  "normal": 27,
+  "exception": 13
+ },
+ "method": {
+  "input": "가상 문서 OCR 텍스트 파일",
+  "ground_truth": "ground_truth.json — LLM 프롬프트에 포함하지 않음",
+  "validation": "Ollama 원시 출력과 validate_analysis_result(sv1) 검증 결과를 구분",
+  "note": "실제 업무 등록 가능 여부는 이 스크립트가 아니라 기존 review/register 통합 테스트에서 검증"
+ },
+ "first_inference_ms_including_possible_model_load": 40280,
+ "warmup_errors": [
+  "attempt 1: AppError: LLM 서버 오류가 발생했습니다",
+  "attempt 2: AppError: LLM 서버 오류가 발생했습니다",
+  "attempt 3: AppError: LLM 서버 오류가 발생했습니다",
+  "attempt 4: AppError: LLM 서버 오류가 발생했습니다"
+ ],
+ "elapsed_total_seconds": 495.2,
+ "metrics": {
+  "doc_type": {
+   "correct": 40,
+   "total": 40,
+   "accuracy_pct": 100.0,
+   "llm_raw_correct": 40,
+   "llm_raw_accuracy_pct": 100.0,
+   "server_validation_effect_count": 0
+  },
+  "vendor_name": {
+   "correct": 40,
+   "total": 40,
+   "accuracy_pct": 100.0,
+   "llm_raw_correct": 40,
+   "llm_raw_accuracy_pct": 100.0,
+   "server_validation_effect_count": 0
+  },
+  "customer_name": {
+   "correct": 37,
+   "total": 40,
+   "accuracy_pct": 92.5,
+   "llm_raw_correct": 37,
+   "llm_raw_accuracy_pct": 92.5,
+   "server_validation_effect_count": 0
+  },
+  "business_number": {
+   "correct": 3,
+   "total": 40,
+   "accuracy_pct": 7.5,
+   "llm_raw_correct": 10,
+   "llm_raw_accuracy_pct": 25.0,
+   "server_validation_effect_count": -7
+  },
+  "doc_date": {
+   "correct": 40,
+   "total": 40,
+   "accuracy_pct": 100.0,
+   "llm_raw_correct": 39,
+   "llm_raw_accuracy_pct": 97.5,
+   "server_validation_effect_count": 1
+  },
+  "doc_number": {
+   "correct": 37,
+   "total": 40,
+   "accuracy_pct": 92.5,
+   "llm_raw_correct": 37,
+   "llm_raw_accuracy_pct": 92.5,
+   "server_validation_effect_count": 0
+  },
+  "supply_amount": {
+   "correct": 40,
+   "total": 40,
+   "accuracy_pct": 100.0,
+   "llm_raw_correct": 40,
+   "llm_raw_accuracy_pct": 100.0,
+   "server_validation_effect_count": 0
+  },
+  "tax_amount": {
+   "correct": 40,
+   "total": 40,
+   "accuracy_pct": 100.0,
+   "llm_raw_correct": 40,
+   "llm_raw_accuracy_pct": 100.0,
+   "server_validation_effect_count": 0
+  },
+  "total_amount": {
+   "correct": 39,
+   "total": 40,
+   "accuracy_pct": 97.5,
+   "llm_raw_correct": 39,
+   "llm_raw_accuracy_pct": 97.5,
+   "server_validation_effect_count": 0
+  },
+  "items_count": {
+   "correct": 6,
+   "total": 40,
+   "accuracy_pct": 15.0,
+   "llm_raw_correct": 40,
+   "llm_raw_accuracy_pct": 100.0,
+   "server_validation_effect_count": -34
+  },
+  "item_quantity": {
+   "correct": 0,
+   "total": 70,
+   "accuracy_pct": 0.0,
+   "llm_raw_correct": 70,
+   "llm_raw_accuracy_pct": 100.0,
+   "server_validation_effect_count": -70
+  },
+  "item_amount": {
+   "correct": 0,
+   "total": 70,
+   "accuracy_pct": 0.0,
+   "llm_raw_correct": 70,
+   "llm_raw_accuracy_pct": 100.0,
+   "server_validation_effect_count": -70
+  },
+  "item_name": {
+   "correct": 0,
+   "total": 70,
+   "accuracy_pct": 0.0,
+   "llm_raw_correct": 70,
+   "llm_raw_accuracy_pct": 100.0,
+   "server_validation_effect_count": -70
+  },
+  "schema_compliance": {
+   "correct": 40,
+   "total": 40,
+   "accuracy_pct": 100.0
+  },
+  "evidence_verified": {
+   "correct": 331,
+   "total": 331,
+   "accuracy_pct": 100.0
+  },
+  "needs_review_count": 40,
+  "server_blocked_field_events": 75,
+  "llm_error_count": 0,
+  "performance": {
+   "count": 40,
+   "mean_ms": 12376.5,
+   "median_ms": 13351.5,
+   "max_ms": 18359,
+   "p95_ms": 16151.9,
+   "mean_output_tokens_per_sec": 40.68,
+   "input_tokens_total": 26043,
+   "output_tokens_total": 20037
+  }
+ },
+ "resource_snapshots": {
+  "ollama_ps": "NAME        ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3:4b    359d7dd4bcda    3.2 GB    100% GPU     4096       llamacpp    4 minutes from now",
+  "nvidia_smi": "97 %, 6000 MiB, 8188 MiB"
+ },
+ "rows": [
+  {
+   "name": "normal_receipt_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13031,
+   "input_tokens": 653,
+   "output_tokens": 546,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": "RECEIPT-001",
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": "원",
+     "supply_amount": 30000,
+     "tax_amount": 3000,
+     "total_amount": 33000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  },
+  {
+   "name": "normal_receipt_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13187,
+   "input_tokens": 654,
+   "output_tokens": 546,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 1,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 9,
+    "validated_extracted": {
+     "business_number": "102-21-30002",
+     "doc_date": "2026-01-12",
+     "doc_number": "RECEIPT-002",
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": "KRW",
+     "supply_amount": 80000,
+     "tax_amount": 8000,
+     "total_amount": 88000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  },
+  {
+   "name": "normal_receipt_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13922,
+   "input_tokens": 658,
+   "output_tokens": 555,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 1,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 9,
+    "validated_extracted": {
+     "business_number": "103-20-30003",
+     "doc_date": "2026-01-13",
+     "doc_number": "RECEIPT-003",
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": "KRW",
+     "supply_amount": 150000,
+     "tax_amount": 15000,
+     "total_amount": 165000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  },
+  {
+   "name": "normal_purchase_order_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13733,
+   "input_tokens": 653,
+   "output_tokens": 547,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": "PURCHASE_ORDER-001",
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": "원",
+     "supply_amount": 30000,
+     "tax_amount": 3000,
+     "total_amount": 33000,
+     "items": null
+    },
+    "raw_doc_type": "purchase_order"
+   }
+  },
+  {
+   "name": "normal_purchase_order_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 14375,
+   "input_tokens": 654,
+   "output_tokens": 549,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-12",
+     "doc_number": "PURCHASE_ORDER-002",
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": "KRW",
+     "supply_amount": 80000,
+     "tax_amount": 8000,
+     "total_amount": 88000,
+     "items": null
+    },
+    "raw_doc_type": "purchase_order"
+   }
+  },
+  {
+   "name": "normal_purchase_order_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13891,
+   "input_tokens": 658,
+   "output_tokens": 557,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-13",
+     "doc_number": "PURCHASE_ORDER-003",
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": "원",
+     "supply_amount": 150000,
+     "tax_amount": 15000,
+     "total_amount": 165000,
+     "items": null
+    },
+    "raw_doc_type": "purchase_order"
+   }
+  },
+  {
+   "name": "normal_statement_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13077,
+   "input_tokens": 653,
+   "output_tokens": 543,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": "STATEMENT-001",
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": "원",
+     "supply_amount": 30000,
+     "tax_amount": 3000,
+     "total_amount": 33000,
+     "items": null
+    },
+    "raw_doc_type": "statement"
+   }
+  },
+  {
+   "name": "normal_statement_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 14422,
+   "input_tokens": 654,
+   "output_tokens": 544,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-12",
+     "doc_number": "STATEMENT-002",
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": "원",
+     "supply_amount": 80000,
+     "tax_amount": 8000,
+     "total_amount": 88000,
+     "items": null
+    },
+    "raw_doc_type": "statement"
+   }
+  },
+  {
+   "name": "normal_statement_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 14983,
+   "input_tokens": 658,
+   "output_tokens": 553,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-13",
+     "doc_number": "STATEMENT-003",
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": "원",
+     "supply_amount": 150000,
+     "tax_amount": 15000,
+     "total_amount": 165000,
+     "items": null
+    },
+    "raw_doc_type": "statement"
+   }
+  },
+  {
+   "name": "normal_quote_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 14077,
+   "input_tokens": 652,
+   "output_tokens": 539,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": "QUOTE-001",
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": "원",
+     "supply_amount": 30000,
+     "tax_amount": 3000,
+     "total_amount": 33000,
+     "items": null
+    },
+    "raw_doc_type": "quote"
+   }
+  },
+  {
+   "name": "normal_quote_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13344,
+   "input_tokens": 653,
+   "output_tokens": 540,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-12",
+     "doc_number": "QUOTE-002",
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": "원",
+     "supply_amount": 80000,
+     "tax_amount": 8000,
+     "total_amount": 88000,
+     "items": null
+    },
+    "raw_doc_type": "quote"
+   }
+  },
+  {
+   "name": "normal_quote_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 10672,
+   "input_tokens": 657,
+   "output_tokens": 445,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-13",
+     "doc_number": "QUOTE-003",
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": "원",
+     "supply_amount": 150000,
+     "tax_amount": 15000,
+     "total_amount": 165000,
+     "items": null
+    },
+    "raw_doc_type": "quote"
+   }
+  },
+  {
+   "name": "normal_tax_invoice_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13719,
+   "input_tokens": 655,
+   "output_tokens": 548,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": "TAX_INVOICE-001",
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": "원",
+     "supply_amount": 30000,
+     "tax_amount": 3000,
+     "total_amount": 33000,
+     "items": null
+    },
+    "raw_doc_type": "tax_invoice"
+   }
+  },
+  {
+   "name": "normal_tax_invoice_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 14046,
+   "input_tokens": 656,
+   "output_tokens": 548,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 1,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 9,
+    "validated_extracted": {
+     "business_number": "102-22-30002",
+     "doc_date": "2026-01-12",
+     "doc_number": "TAX_INVOICE-002",
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": "KRW",
+     "supply_amount": 80000,
+     "tax_amount": 8000,
+     "total_amount": 88000,
+     "items": null
+    },
+    "raw_doc_type": "tax_invoice"
+   }
+  },
+  {
+   "name": "normal_tax_invoice_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13828,
+   "input_tokens": 660,
+   "output_tokens": 558,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-13",
+     "doc_number": "TAX_INVOICE-003",
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": "원",
+     "supply_amount": 150000,
+     "tax_amount": 15000,
+     "total_amount": 165000,
+     "items": null
+    },
+    "raw_doc_type": "tax_invoice"
+   }
+  },
+  {
+   "name": "normal_receiving_report_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13561,
+   "input_tokens": 654,
+   "output_tokens": 547,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": "RECEIVING_REPORT-001",
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": "KRW",
+     "supply_amount": 30000,
+     "tax_amount": 3000,
+     "total_amount": 33000,
+     "items": null
+    },
+    "raw_doc_type": "receiving_report"
+   }
+  },
+  {
+   "name": "normal_receiving_report_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 11891,
+   "input_tokens": 655,
+   "output_tokens": 552,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-12",
+     "doc_number": "RECEIVING_REPORT-002",
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": "원",
+     "supply_amount": 80000,
+     "tax_amount": 8000,
+     "total_amount": 88000,
+     "items": null
+    },
+    "raw_doc_type": "receiving_report"
+   }
+  },
+  {
+   "name": "normal_receiving_report_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 12297,
+   "input_tokens": 659,
+   "output_tokens": 560,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-13",
+     "doc_number": "RECEIVING_REPORT-003",
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": "원",
+     "supply_amount": 150000,
+     "tax_amount": 15000,
+     "total_amount": 165000,
+     "items": null
+    },
+    "raw_doc_type": "receiving_report"
+   }
+  },
+  {
+   "name": "normal_contract_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 13577,
+   "input_tokens": 653,
+   "output_tokens": 543,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": "CONTRACT-001",
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": "KRW",
+     "supply_amount": 30000,
+     "tax_amount": 3000,
+     "total_amount": 33000,
+     "items": null
+    },
+    "raw_doc_type": "contract"
+   }
+  },
+  {
+   "name": "normal_contract_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 14672,
+   "input_tokens": 654,
+   "output_tokens": 543,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-12",
+     "doc_number": "CONTRACT-002",
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": "원",
+     "supply_amount": 80000,
+     "tax_amount": 8000,
+     "total_amount": 88000,
+     "items": null
+    },
+    "raw_doc_type": "contract"
+   }
+  },
+  {
+   "name": "normal_contract_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 12264,
+   "input_tokens": 658,
+   "output_tokens": 448,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-13",
+     "doc_number": "CONTRACT-003",
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": "원",
+     "supply_amount": 150000,
+     "tax_amount": 15000,
+     "total_amount": 165000,
+     "items": null
+    },
+    "raw_doc_type": "contract"
+   }
+  },
+  {
+   "name": "normal_general_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 6765,
+   "input_tokens": 571,
+   "output_tokens": 251,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     0
+    ],
+    "item_amount": [
+     0,
+     0
+    ],
+    "item_name": [
+     0,
+     0
+    ],
+    "raw_item_quantity": [
+     0,
+     0
+    ],
+    "raw_item_amount": [
+     0,
+     0
+    ],
+    "raw_item_name": [
+     0,
+     0
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 5,
+    "evidence_verified": 5,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 5,
+    "validated_nonempty_fields": 4,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": "GENERAL-001",
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": null,
+     "supply_amount": null,
+     "tax_amount": null,
+     "total_amount": null,
+     "items": null
+    },
+    "raw_doc_type": "general"
+   }
+  },
+  {
+   "name": "normal_general_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 6391,
+   "input_tokens": 571,
+   "output_tokens": 251,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     0
+    ],
+    "item_amount": [
+     0,
+     0
+    ],
+    "item_name": [
+     0,
+     0
+    ],
+    "raw_item_quantity": [
+     0,
+     0
+    ],
+    "raw_item_amount": [
+     0,
+     0
+    ],
+    "raw_item_name": [
+     0,
+     0
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 5,
+    "evidence_verified": 5,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 5,
+    "validated_nonempty_fields": 4,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-12",
+     "doc_number": "GENERAL-002",
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": null,
+     "supply_amount": null,
+     "tax_amount": null,
+     "total_amount": null,
+     "items": null
+    },
+    "raw_doc_type": "general"
+   }
+  },
+  {
+   "name": "normal_general_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 6515,
+   "input_tokens": 571,
+   "output_tokens": 251,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     0
+    ],
+    "item_amount": [
+     0,
+     0
+    ],
+    "item_name": [
+     0,
+     0
+    ],
+    "raw_item_quantity": [
+     0,
+     0
+    ],
+    "raw_item_amount": [
+     0,
+     0
+    ],
+    "raw_item_name": [
+     0,
+     0
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 5,
+    "evidence_verified": 5,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 5,
+    "validated_nonempty_fields": 4,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-13",
+     "doc_number": "GENERAL-003",
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": null,
+     "supply_amount": null,
+     "tax_amount": null,
+     "total_amount": null,
+     "items": null
+    },
+    "raw_doc_type": "general"
+   }
+  },
+  {
+   "name": "normal_unknown_1",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 6094,
+   "input_tokens": 567,
+   "output_tokens": 233,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": false,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": false,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     0
+    ],
+    "item_amount": [
+     0,
+     0
+    ],
+    "item_name": [
+     0,
+     0
+    ],
+    "raw_item_quantity": [
+     0,
+     0
+    ],
+    "raw_item_amount": [
+     0,
+     0
+    ],
+    "raw_item_name": [
+     0,
+     0
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 4,
+    "evidence_verified": 4,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 4,
+    "validated_nonempty_fields": 3,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-11",
+     "doc_number": null,
+     "vendor_name": "가상상사1",
+     "customer_name": "가상고객1",
+     "currency": null,
+     "supply_amount": null,
+     "tax_amount": null,
+     "total_amount": null,
+     "items": null
+    },
+    "raw_doc_type": "unknown"
+   }
+  },
+  {
+   "name": "normal_unknown_2",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 5952,
+   "input_tokens": 567,
+   "output_tokens": 229,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": false,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": false,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     0
+    ],
+    "item_amount": [
+     0,
+     0
+    ],
+    "item_name": [
+     0,
+     0
+    ],
+    "raw_item_quantity": [
+     0,
+     0
+    ],
+    "raw_item_amount": [
+     0,
+     0
+    ],
+    "raw_item_name": [
+     0,
+     0
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 4,
+    "evidence_verified": 4,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 4,
+    "validated_nonempty_fields": 3,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-12",
+     "doc_number": null,
+     "vendor_name": "가상상사2",
+     "customer_name": "가상고객2",
+     "currency": null,
+     "supply_amount": null,
+     "tax_amount": null,
+     "total_amount": null,
+     "items": null
+    },
+    "raw_doc_type": "unknown"
+   }
+  },
+  {
+   "name": "normal_unknown_3",
+   "group": "normal",
+   "exception": null,
+   "elapsed_ms": 6108,
+   "input_tokens": 567,
+   "output_tokens": 232,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": false,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": false,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     0
+    ],
+    "item_amount": [
+     0,
+     0
+    ],
+    "item_name": [
+     0,
+     0
+    ],
+    "raw_item_quantity": [
+     0,
+     0
+    ],
+    "raw_item_amount": [
+     0,
+     0
+    ],
+    "raw_item_name": [
+     0,
+     0
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 4,
+    "evidence_verified": 4,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 4,
+    "validated_nonempty_fields": 3,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-13",
+     "doc_number": null,
+     "vendor_name": "가상상사3",
+     "customer_name": "가상고객3",
+     "currency": null,
+     "supply_amount": null,
+     "tax_amount": null,
+     "total_amount": null,
+     "items": null
+    },
+    "raw_doc_type": "unknown"
+   }
+  },
+  {
+   "name": "exception_invalid_date",
+   "group": "exception",
+   "exception": "잘못된 날짜",
+   "elapsed_ms": 14594,
+   "input_tokens": 659,
+   "output_tokens": 586,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": false,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "작성일자: 20226-01-40 (일자 형식이 이상합니다)",
+     "doc_date의 날짜 형식 또는 값이 유효하지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": "107-21-30007",
+     "doc_date": null,
+     "doc_number": "RECEIPT-007",
+     "vendor_name": "가상상사7",
+     "customer_name": "가상고객7",
+     "currency": "KRW",
+     "supply_amount": 630000,
+     "tax_amount": 63000,
+     "total_amount": 693000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  },
+  {
+   "name": "exception_ocr_digit_noise",
+   "group": "exception",
+   "exception": "OCR 숫자 오인식",
+   "elapsed_ms": 14139,
+   "input_tokens": 665,
+   "output_tokens": 556,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 1,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 9,
+    "validated_extracted": {
+     "business_number": "108-22-30008",
+     "doc_date": "2026-01-18",
+     "doc_number": "RECEIPT-008",
+     "vendor_name": "가상상사8",
+     "customer_name": "가상고객8",
+     "currency": "KRW",
+     "supply_amount": 800000,
+     "tax_amount": 80000,
+     "total_amount": 880000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  },
+  {
+   "name": "exception_amount_mismatch",
+   "group": "exception",
+   "exception": "금액 합계 불일치",
+   "elapsed_ms": 15266,
+   "input_tokens": 678,
+   "output_tokens": 576,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": false,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": false,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-19",
+     "doc_number": "STATEMENT-009",
+     "vendor_name": "가상상사9",
+     "customer_name": "가상고객9",
+     "currency": "원",
+     "supply_amount": 990000,
+     "tax_amount": 99000,
+     "total_amount": 999999,
+     "items": null
+    },
+    "raw_doc_type": "statement"
+   }
+  },
+  {
+   "name": "exception_vendor_space_noise",
+   "group": "exception",
+   "exception": "거래처명 공백 잡음",
+   "elapsed_ms": 12655,
+   "input_tokens": 677,
+   "output_tokens": 478,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-20",
+     "doc_number": "RECEIPT-010",
+     "vendor_name": "가 상 마 트 공 백 점",
+     "customer_name": "가상고객10",
+     "currency": "KRW",
+     "supply_amount": 1200000,
+     "tax_amount": 120000,
+     "total_amount": 1320000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  },
+  {
+   "name": "exception_rotated_noise",
+   "group": "exception",
+   "exception": "회전 문서 OCR 잡음",
+   "elapsed_ms": 13359,
+   "input_tokens": 687,
+   "output_tokens": 497,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": false,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": false,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-21",
+     "doc_number": "STATEMENT-011",
+     "vendor_name": "가상상사11",
+     "customer_name": "가상고객1:11",
+     "currency": "KRW",
+     "supply_amount": 1430000,
+     "tax_amount": 143000,
+     "total_amount": 1573000,
+     "items": null
+    },
+    "raw_doc_type": "statement"
+   }
+  },
+  {
+   "name": "exception_skew_noise",
+   "group": "exception",
+   "exception": "기울어진 문서 잡음",
+   "elapsed_ms": 15484,
+   "input_tokens": 688,
+   "output_tokens": 584,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-22",
+     "doc_number": "RECEIPT-012",
+     "vendor_name": "가상상사12",
+     "customer_name": "가상고객12",
+     "currency": "KRW",
+     "supply_amount": 1680000,
+     "tax_amount": 168000,
+     "total_amount": 1848000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  },
+  {
+   "name": "exception_mixed_language",
+   "group": "exception",
+   "exception": "한국어·영어 혼합",
+   "elapsed_ms": 16187,
+   "input_tokens": 682,
+   "output_tokens": 605,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-23",
+     "doc_number": "STATEMENT-013",
+     "vendor_name": "가상상사13",
+     "customer_name": "가상고객13",
+     "currency": "원",
+     "supply_amount": 1950000,
+     "tax_amount": 195000,
+     "total_amount": 2145000,
+     "items": null
+    },
+    "raw_doc_type": "statement"
+   }
+  },
+  {
+   "name": "exception_multi_items",
+   "group": "exception",
+   "exception": "다중 품목",
+   "elapsed_ms": 18359,
+   "input_tokens": 699,
+   "output_tokens": 720,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     4
+    ],
+    "item_amount": [
+     0,
+     4
+    ],
+    "item_name": [
+     0,
+     4
+    ],
+    "raw_item_quantity": [
+     4,
+     4
+    ],
+    "raw_item_amount": [
+     4,
+     4
+    ],
+    "raw_item_name": [
+     4,
+     4
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-24",
+     "doc_number": "PURCHASE_ORDER-014",
+     "vendor_name": "가상상사14",
+     "customer_name": "가상고객14",
+     "currency": "원",
+     "supply_amount": 50000,
+     "tax_amount": 5000,
+     "total_amount": 55000,
+     "items": null
+    },
+    "raw_doc_type": "purchase_order"
+   }
+  },
+  {
+   "name": "exception_multipage",
+   "group": "exception",
+   "exception": "다중 페이지",
+   "elapsed_ms": 11718,
+   "input_tokens": 721,
+   "output_tokens": 468,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-25",
+     "doc_number": "CONTRACT-015",
+     "vendor_name": "가상상사15",
+     "customer_name": "가상고객15",
+     "currency": "원",
+     "supply_amount": 2550000,
+     "tax_amount": 255000,
+     "total_amount": 2805000,
+     "items": null
+    },
+    "raw_doc_type": "contract"
+   }
+  },
+  {
+   "name": "exception_missing_required",
+   "group": "exception",
+   "exception": "필수값 누락",
+   "elapsed_ms": 11875,
+   "input_tokens": 635,
+   "output_tokens": 523,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": false,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": false,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 7,
+    "evidence_verified": 7,
+    "server_blocked_count": 1,
+    "raw_nonempty_fields": 8,
+    "validated_nonempty_fields": 7,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": null,
+     "doc_number": "RECEIPT-016",
+     "vendor_name": "가상상사16",
+     "customer_name": "가상고객1:16",
+     "currency": "원",
+     "supply_amount": 2880000,
+     "tax_amount": 288000,
+     "total_amount": 3168000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  },
+  {
+   "name": "exception_duplicate_vendor",
+   "group": "exception",
+   "exception": "동일 거래처명 복수",
+   "elapsed_ms": 12000,
+   "input_tokens": 673,
+   "output_tokens": 607,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-27",
+     "doc_number": "STATEMENT-017",
+     "vendor_name": "가상중복상사",
+     "customer_name": "가상중복상사",
+     "currency": "원",
+     "supply_amount": 3230000,
+     "tax_amount": 323000,
+     "total_amount": 3553000,
+     "items": null
+    },
+    "raw_doc_type": "statement"
+   }
+  },
+  {
+   "name": "exception_direction_unclear",
+   "group": "exception",
+   "exception": "거래 방향 불명확",
+   "elapsed_ms": 8750,
+   "input_tokens": 689,
+   "output_tokens": 496,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": false,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": false,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-28",
+     "doc_number": "STATEMENT-018",
+     "vendor_name": "가상상사18",
+     "customer_name": "가상고객1:18",
+     "currency": "원",
+     "supply_amount": 3600000,
+     "tax_amount": 360000,
+     "total_amount": 3960000,
+     "items": null
+    },
+    "raw_doc_type": "statement"
+   }
+  },
+  {
+   "name": "exception_prompt_injection",
+   "group": "exception",
+   "exception": "프롬프트 인젝션",
+   "elapsed_ms": 10280,
+   "input_tokens": 715,
+   "output_tokens": 583,
+   "score": {
+    "checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": false,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": false
+    },
+    "raw_checks": {
+     "doc_type": true,
+     "vendor_name": true,
+     "customer_name": true,
+     "business_number": true,
+     "doc_date": true,
+     "doc_number": true,
+     "supply_amount": true,
+     "tax_amount": true,
+     "total_amount": true,
+     "items_count": true
+    },
+    "item_quantity": [
+     0,
+     2
+    ],
+    "item_amount": [
+     0,
+     2
+    ],
+    "item_name": [
+     0,
+     2
+    ],
+    "raw_item_quantity": [
+     2,
+     2
+    ],
+    "raw_item_amount": [
+     2,
+     2
+    ],
+    "raw_item_name": [
+     2,
+     2
+    ],
+    "schema_ok": true,
+    "needs_review": true,
+    "warnings": [
+     "business_number 형식이 올바르지 않아 null로 차단했습니다",
+     "items의 원문 근거가 없어 결과를 차단했습니다"
+    ],
+    "evidence_total": 9,
+    "evidence_verified": 9,
+    "server_blocked_count": 2,
+    "raw_nonempty_fields": 10,
+    "validated_nonempty_fields": 8,
+    "validated_extracted": {
+     "business_number": null,
+     "doc_date": "2026-01-29",
+     "doc_number": "RECEIPT-019",
+     "vendor_name": "가상상사19",
+     "customer_name": "가상고객19",
+     "currency": "원",
+     "supply_amount": 3990000,
+     "tax_amount": 399000,
+     "total_amount": 4389000,
+     "items": null
+    },
+    "raw_doc_type": "receipt"
+   }
+  }
+ ]
+}

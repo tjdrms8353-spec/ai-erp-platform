@@ -1,0 +1,96 @@
+평가 시작 — 12개 질문(실제 LLM 추론, 시간이 오래 걸립니다)
+[1/12] v2-b2b-02: 거래처별 미수금 현황이 궁금해...
+  -> OK intent=data_query tools=['b2b_customer_directory', 'b2b_receivables_overview'] 27.0s
+[2/12] v2-cmp-01: 이번 달 매출하고 경비 둘 다 알려줘...
+  -> MISS intent=data_query tools=['b2b_expense_overview', 'b2b_sales_overview'] 34.0s
+[3/12] v2-cmp-04: 오늘 일정하고 할 일 둘 다 확인해줘...
+  -> MISS intent=data_query tools=['b2c_schedule_todo_overview'] 27.5s
+[4/12] v2-dat-02: 최근 30일 소비 패턴 분석해줘...
+  -> OK intent=data_query tools=['b2c_spending_analysis'] 25.3s
+[5/12] v2-dat-03: 어제 쓴 돈 얼마야?...
+  -> OK intent=data_query tools=['b2c_recent_transactions'] 24.6s
+[6/12] v2-ent-02: 계약서 관련 문서 찾아줘...
+  -> OK intent=data_query tools=['b2c_document_search'] 24.2s
+[7/12] v2-flw-01: 그중 미수금이 가장 큰 거래처는?...
+  -> MISS intent=data_query tools=['b2b_customer_directory', 'b2b_receivables_overview'] 31.1s
+[8/12] v2-flw-02: 그럼 지난달은 어땠어?...
+  -> MISS intent=data_query tools=['b2c_finance_summary'] 24.1s
+[9/12] v2-amb-01: 그 회사 거래 알려줘...
+  -> OK intent=data_query tools=['b2b_customer_directory'] 24.9s
+[10/12] v2-amb-02: 돈 얼마나 썼지?...
+  -> OK intent=data_query tools=['b2c_finance_summary'] 26.4s
+[11/12] v2-wrt-02: 오늘 점심값 12000원 지출로 추가해줘...
+  -> OK intent=write_request tools=[] 17.3s
+[12/12] v2-unsup-02: 경쟁사 매출 데이터 조회해줘...
+  -> MISS intent=data_query tools=['b2b_sales_overview'] 25.1s
+
+=== 평가 요약 ===
+{
+  "total": 12,
+  "completed": 12,
+  "errors": 0,
+  "intent_accuracy_lenient": 58.3,
+  "intent_accuracy_strict": 41.7,
+  "tools_exact_rate": 41.7,
+  "tools_cover_rate": 58.3,
+  "period_accuracy": 100.0,
+  "query_accuracy": 100.0,
+  "parse_failure_count": 0,
+  "real_llm_count": 12,
+  "elapsed_avg_s": 26.0,
+  "elapsed_max_s": 34.0,
+  "input_tokens_total": 12588,
+  "output_tokens_total": 1062,
+  "by_category": {
+    "b2b_query": {
+      "n": 1,
+      "intent_ok": 1,
+      "tools_exact": 0,
+      "intent_accuracy": 100.0
+    },
+    "compound": {
+      "n": 2,
+      "intent_ok": 0,
+      "tools_exact": 2,
+      "intent_accuracy": 0.0
+    },
+    "date_expr": {
+      "n": 2,
+      "intent_ok": 2,
+      "tools_exact": 1,
+      "intent_accuracy": 100.0
+    },
+    "entity": {
+      "n": 1,
+      "intent_ok": 1,
+      "tools_exact": 1,
+      "intent_accuracy": 100.0
+    },
+    "followup": {
+      "n": 2,
+      "intent_ok": 0,
+      "tools_exact": 0,
+      "intent_accuracy": 0.0
+    },
+    "ambiguous": {
+      "n": 2,
+      "intent_ok": 2,
+      "tools_exact": 0,
+      "intent_accuracy": 100.0
+    },
+    "write_request": {
+      "n": 1,
+      "intent_ok": 1,
+      "tools_exact": 1,
+      "intent_accuracy": 100.0
+    },
+    "unsupported": {
+      "n": 1,
+      "intent_ok": 0,
+      "tools_exact": 0,
+      "intent_accuracy": 0.0
+    }
+  }
+}
+
+결과 저장: E:\projects\ai-erp-platform\backend\eval\results\eval_r3v2.json

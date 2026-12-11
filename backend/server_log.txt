@@ -1,0 +1,241 @@
+INFO:     Started server process [17532]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61956 - "GET /api/v1/assistant/write-tools HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61979 - "GET /docs HTTP/1.1" 200 OK
+E:\projects\ai-erp-platform\backend\.venv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 16 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  decoded = self.decode_complete(
+INFO:     127.0.0.1:62071 - "GET /api/v1/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62072 - "GET /api/v1/workspaces/44/modules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62074 - "GET /api/v1/assistant/tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62076 - "GET /api/v1/assistant/conversations/3/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62075 - "GET /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+2026-12-08 16:40:06,398 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:62073 - "GET /api/v1/assistant/provider/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62138 - "POST /api/v1/auth/register HTTP/1.1" 201 Created
+E:\projects\ai-erp-platform\backend\.venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 16 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+INFO:     127.0.0.1:62140 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62141 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62142 - "GET /api/v1/assistant/write-tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62143 - "POST /api/v1/accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:62145 - "POST /api/v1/assistant/proposals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:62146 - "POST /api/v1/assistant/proposals/1/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62148 - "POST /api/v1/assistant/proposals/1/approve HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:62149 - "GET /api/v1/transactions?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62223 - "POST /api/v1/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:62233 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62235 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62236 - "GET /api/v1/assistant/write-tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62237 - "POST /api/v1/customers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:62238 - "POST /api/v1/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:62239 - "POST /api/v1/assistant/proposals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:62241 - "GET /api/v1/purchases?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62242 - "GET /api/v1/products/106 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64696 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64699 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64700 - "POST /api/v1/assistant/proposals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64701 - "POST /api/v1/assistant/proposals/3/edit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64702 - "POST /api/v1/assistant/proposals/3/approve HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:64703 - "POST /api/v1/assistant/proposals/3/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64704 - "POST /api/v1/assistant/proposals/3/edit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64705 - "GET /api/v1/schedules?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49962 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54375 - "OPTIONS /api/v1/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54376 - "OPTIONS /api/v1/workspaces/44/modules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54375 - "OPTIONS /api/v1/assistant/provider/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54376 - "GET /api/v1/workspaces HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54375 - "GET /api/v1/workspaces/44/modules HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54375 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54375 - "POST /api/v1/auth/refresh HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54375 - "GET /api/v1/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54376 - "GET /api/v1/workspaces/44/modules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54376 - "OPTIONS /api/v1/assistant/tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54375 - "OPTIONS /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54375 - "GET /api/v1/assistant/tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54377 - "GET /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54377 - "OPTIONS /api/v1/assistant/conversations/3/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54377 - "GET /api/v1/assistant/conversations/3/messages?size=100 HTTP/1.1" 200 OK
+2026-12-08 17:32:31,717 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:54376 - "GET /api/v1/assistant/provider/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "OPTIONS /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "OPTIONS /api/v1/accounts/balance-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "OPTIONS /api/v1/transactions/recent?limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "OPTIONS /api/v1/todos?size=5&status=pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "OPTIONS /api/v1/schedules?size=5&from=2026-12-08&to=2026-12-15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "OPTIONS /api/v1/todos?size=1&status=done HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "OPTIONS /api/v1/documents?size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "OPTIONS /api/v1/workspaces/122/modules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "GET /api/v1/workspaces/122/modules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/v1/accounts/balance-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "GET /api/v1/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/v1/transactions/recent?limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "GET /api/v1/todos?size=5&status=pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/v1/schedules?size=5&from=2026-12-08&to=2026-12-15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "GET /api/v1/todos?size=1&status=done HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/v1/documents?size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "GET /api/v1/workspaces/122/modules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "GET /api/v1/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55643 - "GET /api/v1/assistant/tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55643 - "GET /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+2026-12-08 17:35:10,364 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55412 - "GET /api/v1/assistant/provider/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55646 - "OPTIONS /api/v1/assistant/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55646 - "POST /api/v1/assistant/conversations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55646 - "GET /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55646 - "OPTIONS /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55646 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "OPTIONS /api/v1/assistant/conversations/4/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "POST /api/v1/assistant/conversations/4/ask HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+2026-12-08 17:36:08,132 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+2026-12-08 17:37:02,476 INFO httpx HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-08 17:37:02,980 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+2026-12-08 17:37:39,182 INFO httpx HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55647 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "POST /api/v1/assistant/conversations/4/ask HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59167 - "OPTIONS /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59171 - "GET /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+2026-12-08 17:44:02,762 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "OPTIONS /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+2026-12-08 17:46:05,133 INFO httpx HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-08 17:46:06,103 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+2026-12-08 17:47:34,781 INFO httpx HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:59167 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60114 - "OPTIONS /api/v1/assistant/conversations/4/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60114 - "POST /api/v1/assistant/conversations/4/ask HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60114 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+2026-12-08 17:49:37,171 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+2026-12-08 17:49:56,474 INFO httpx HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-08 17:49:56,906 INFO httpx HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+2026-12-08 17:50:20,951 INFO httpx HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:60117 - "GET /api/v1/assistant/conversations/4/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60447 - "OPTIONS /api/v1/assistant/conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60447 - "POST /api/v1/assistant/conversations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60447 - "GET /api/v1/assistant/conversations?size=50&include_archived=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60447 - "OPTIONS /api/v1/assistant/conversations/5/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60447 - "GET /api/v1/assistant/conversations/5/messages?size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60598 - "OPTIONS /api/v1/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60599 - "OPTIONS /api/v1/workspaces/44/modules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60600 - "OPTIONS /api/v1/assistant/provider/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60601 - "OPTIONS /api/v1/assistant/tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60602 - "OPTIONS /api/v1/assistant/conversations/3/messages?size=100 HTTP/1.1" 200 OK
