@@ -114,3 +114,8 @@ TiDB 접속 정보가 없으므로 아래 절차로 무료 테스트 클러스�
 
 ## 운영 전용 계정(2026-12-11)
 - 런타임: `<클러스터접두사>.ai_erp_app`(ai_erp DML 전용, .env.tidb.prod에 기록). 스키마 변경·마이그레이션: root(.env.tidb). Serverless 계정명은 클러스터 접두사 필수.
+
+
+## GitHub 저장소(2026-12-11 연결)
+- 저장소: https://github.com/tjdrms8353-spec/ai-erp-platform (Private)
+- 다른 PC 시작: `git clone <저장소주소>` 후 develop 브랜치 체크아웃 — .env·tessdata·가상환경은 미포함이므로 이 가이드 절차로 로컬 재구성 필요

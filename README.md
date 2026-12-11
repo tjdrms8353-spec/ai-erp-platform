@@ -1,5 +1,7 @@
 # AI ERP Platform
 
+저장소: https://github.com/tjdrms8353-spec/ai-erp-platform (Private) — 운영 브랜치 main / 개발 브랜치 develop
+
 B2B·B2C 통합 AI 업무 자동화 플랫폼 (설계 문서는 `docs/` 참조).
 
 ## 구조

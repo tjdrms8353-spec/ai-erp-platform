@@ -2161,3 +2161,14 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - CA 인증서 isrgrootx1.pem은 공개 루트 CA — 커밋 안전, 비밀키 아님
 - README 현재 상태를 실제(1~7단계 완료·TiDB)로 갱신, tessdata 미포함 안내 추가
 - Render 배포 설정 파일 없음 — 배포 미수행, 생성도 아직 안 함
+
+
+---
+
+## GitHub 저장소 연결(2026-12-11)
+
+- 계정 tjdrms8353-spec, 동명 저장소 부재 확인 후 신규 생성 — **Private**, 기본 브랜치 main
+- 최초 커밋 558개 파일(30dd799) — 스테이징 전 최종 검사: .env 계열·dev.db·백업·storage·venv·node_modules·traineddata 전부 미포함 확인, 콘텐츠 스캔 잔여는 테스트 더미 비밀번호뿐
+- PC별 개인 파일(레지스트리 스크립트·.devin 로컬 설정)은 제외 분류 후 언스테이징 — 로컬 파일은 보존
+- main push → develop 생성·push → 로컬 작업 브랜치 develop 전환 — 세 참조 동일 커밋 확인
+- git safe.directory는 환경변수로만 우회(글로벌 설정 미변경)
