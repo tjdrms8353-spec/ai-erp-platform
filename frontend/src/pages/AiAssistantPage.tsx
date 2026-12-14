@@ -1,8 +1,8 @@
 /** AI 업무 비서 — 자연어 질의와 실제 LLM 답변(5단계-3).
  *
- * 사용자가 자연어로 질문하면 서버가 실제 Ollama로 의도를 분류하고 허용된 읽기 전용
- * 도구를 자동 선택해 실제 데이터를 조회한 뒤 답변을 생성한다. 업무 변경 요청은
- * 이 단계에서 실행되지 않는다. 수동 도구 실행은 개발 검증용으로 접이식 유지한다.
+ * 사용자가 자연어로 질문하면 서버가 설정된 AI Provider(로컬 Ollama/외부 Gemini/규칙)로 의도를 분류하고
+ * 허용된 조회 도구를 자동 선택해 실제 데이터를 조회한 뒤 답변을 생성한다. 업무 변경은
+ * AI 제안→사용자 승인→실행의 분리 구조를 따른다. 수동 도구 실행은 관리자 전용 개발 검증용이다.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -171,14 +171,21 @@ export default function AiAssistantPage() {
     <div className="space-y-4">
       <PageHeader
         title="AI 업무 비서"
-        description="현재 워크스페이스 범위의 데이터를 읽기 전용 도구로 조회합니다. 이 단계에서는 업무 데이터 변경이나 삭제를 수행하지 않습니다."
+        description="현재 워크스페이스 범위의 데이터를 자연어로 조회하고, 업무 등록은 AI 제안→사용자 승인 후에만 실행됩니다."
       />
 
       <ProviderStatusCard query={providerQuery} />
 
+      {providerQuery.data && !['ollama', 'rules', 'mock'].includes(providerQuery.data.provider) && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          외부 AI({providerQuery.data.provider})가 활성화되어 있습니다. 대화 내용과 조회 결과 일부가 외부 AI 서비스로 전송될 수 있으며,
+          민감 패턴은 서버에서 마스킹합니다. 무료 이용 시 전송 데이터가 제공사의 제품 개선에 사용될 수 있으므로 기밀 정보는 입력하지 마세요.
+        </div>
+      )}
+
       <div className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">
-        자연어로 업무 데이터를 질문할 수 있습니다. 모든 수치는 서버가 실제 데이터에서 계산하며,
-        이 단계에서는 업무 생성·수정·삭제를 실행하지 않습니다. 로컬 LLM 특성상 답변에 수십 초가 걸릴 수 있습니다.
+        자연어로 업무 데이터를 조회하거나 등록을 요청할 수 있습니다. 모든 수치는 서버가 실제 데이터에서 계산하며,
+        업무 생성·수정·삭제는 AI가 제안만 생성하고 사용자가 직접 승인해야 실행됩니다.
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
@@ -236,9 +243,10 @@ export default function AiAssistantPage() {
         </Card>
 
         <div className="space-y-4 min-w-0">
+          {(current?.role === 'owner' || current?.role === 'admin') && (
           <details className="rounded-xl border border-slate-200 bg-white">
             <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-600">
-              조회 도구 직접 실행(개발 검증용) — 자연어 질의는 아래 대화에서 바로 사용할 수 있습니다
+              조회 도구 직접 실행(관리자 개발 검증용) — 자연어 질의는 아래 대화에서 바로 사용할 수 있습니다
             </summary>
             <div className="border-t border-slate-100 p-4">
               {toolsQuery.isLoading && <Spinner />}
@@ -251,6 +259,7 @@ export default function AiAssistantPage() {
               )}
             </div>
           </details>
+          )}
 
           <Card title="AI 비서 대화" className="min-w-0" actions={
             <Button variant="secondary" className="px-2 py-1 text-xs xl:hidden" onClick={() => setConvListOpen(true)} aria-label="대화 목록 열기">
@@ -336,7 +345,7 @@ export default function AiAssistantPage() {
                   </>
                 )}
                 <p className="mt-2 text-xs text-slate-400">
-                  질문은 실제 로컬 LLM이 처리합니다. 처리 중에는 페이지를 이동해도 서버 작업이 유지되며, 돌아오면 상태가 복원됩니다.
+                  질문은 서버에 설정된 AI Provider가 처리합니다. 처리 중에는 페이지를 이동해도 서버 작업이 유지되며, 돌아오면 상태가 복원됩니다.
                 </p>
               </>
             )}
@@ -598,7 +607,7 @@ function ProviderStatusCard({ query }: { query: ReturnType<typeof useQuery> }) {
   return (
     <div className="grid gap-3 md:grid-cols-4">
       <Card>
-        <p className="text-xs text-slate-500">로컬 Provider</p>
+        <p className="text-xs text-slate-500">AI Provider</p>
         <p className="mt-1 text-sm font-semibold text-slate-800">{data.provider} · {data.model}</p>
       </Card>
       <Card>

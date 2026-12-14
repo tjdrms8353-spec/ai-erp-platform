@@ -12,6 +12,7 @@ def _gemini_settings(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "gemini")
     monkeypatch.setenv("LLM_EXTERNAL_ENABLED", "true")
     monkeypatch.setenv("LLM_API_KEY", "test-key-dummy")
+    monkeypatch.setenv("AI_VERIFICATION_ENV", "true")
     cfg.get_settings.cache_clear()
     yield
     cfg.get_settings.cache_clear()
@@ -144,3 +145,23 @@ def test_redact_unit():
     r = redact_sensitive("사업자 123-45-67890 주민 900101-1234567 카드 1234-5678-9012-3456")
     assert "[사업자번호]" in r and "[주민번호]" in r and "[카드번호]" in r
     assert redact_sensitive("") == ""
+
+
+def test_external_blocked_outside_verification_env(monkeypatch):
+    """AI_VERIFICATION_ENV 미설정 환경에서는 gemini 설정도 rules로 강제 대체."""
+    import app.core.config as cfg
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_EXTERNAL_ENABLED", "true")
+    monkeypatch.setenv("LLM_API_KEY", "test-key-dummy")
+    monkeypatch.setenv("AI_VERIFICATION_ENV", "false")
+    cfg.get_settings.cache_clear()
+    from app.services.llm.base import get_provider
+    provider = get_provider()
+    assert provider.name == "rules"  # 운영 등 일반 환경은 rules 강제
+    cfg.get_settings.cache_clear()
+
+
+def test_external_allowed_in_verification_env(gemini_env):
+    from app.services.llm.base import get_provider
+    provider = get_provider()
+    assert provider.name == "gemini"

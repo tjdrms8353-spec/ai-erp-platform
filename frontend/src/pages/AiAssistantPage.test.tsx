@@ -97,12 +97,12 @@ describe('AiAssistantPage', () => {
     useWorkspaceStore.setState({ currentWorkspaceId: null })
   })
 
-  it('Provider 상태와 읽기 전용 안내를 표시한다', async () => {
+  it('Provider 상태와 승인 기반 안내를 표시한다', async () => {
     renderPage()
     expect(await screen.findByText('AI 업무 비서')).toBeInTheDocument()
     expect(await screen.findByText('ollama · qwen3:4b')).toBeInTheDocument()
-    expect(screen.getByText(/업무 데이터 변경이나 삭제를 수행하지 않습니다/)).toBeInTheDocument()
-    expect(screen.getByText(/자연어로 업무 데이터를 질문할 수 있습니다/)).toBeInTheDocument()
+    expect(screen.getByText(/업무 등록은 AI 제안/)).toBeInTheDocument()
+    expect(screen.getByText(/자연어로 업무 데이터를 조회하거나 등록을 요청할 수 있습니다/)).toBeInTheDocument()
     expect(await screen.findByText('매출 현황 조회')).toBeInTheDocument()
   })
 

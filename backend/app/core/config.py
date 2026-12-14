@@ -76,6 +76,10 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.1-flash-lite"  # GA lite — 2.5 계열 신규 키 폐기
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
     gemini_max_input_chars: int = 12000  # 입력 최소화 — 업무 데이터 외부 전송 범위 축소
+    # 외부 AI는 격리된 가상 데이터 검증 환경에서만 허용 — 비정형 민감정보(이름·금액)를
+    # 완전히 보호할 수 없으므로, 이 플래그가 없는 환경(운영 포함)에서는 외부 AI 호출을
+    # 서버가 강제 차단하고 rules로 처리한다. UI 경고·사용자 승인으로 우회할 수 없다.
+    ai_verification_env: bool = False
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:4b"  # 로컬 개발 인메모리 워커 동시 실행 수
     ocr_engine: str = "tesseract"

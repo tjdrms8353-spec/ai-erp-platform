@@ -47,7 +47,7 @@ def list_conversations(db: Session, workspace_id: int, user_id: int, page: int, 
     if not include_archived:
         stmt = stmt.where(AssistantConversation.status == "active")
     total = db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
-    items = db.scalars(stmt.order_by(AssistantConversation.last_message_at.desc().nullslast(), AssistantConversation.id.desc())
+    items = db.scalars(stmt.order_by(AssistantConversation.last_message_at.is_(None).asc(), AssistantConversation.last_message_at.desc(), AssistantConversation.id.desc())
                        .offset((page - 1) * size).limit(size)).all()
     return items, total
 

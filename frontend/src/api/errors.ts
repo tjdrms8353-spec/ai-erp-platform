@@ -41,7 +41,11 @@ const CODE_MESSAGES: Record<string, string> = {
   CATEGORY_TYPE_MISMATCH: '분류 유형이 거래 유형과 일치하지 않습니다.',
   SYSTEM_CATEGORY: '기본 분류는 변경할 수 없습니다.',
   NETWORK_ERROR: '서버에 연결할 수 없습니다. 네트워크 상태를 확인해주세요.',
-  TIMEOUT: '요청 시간이 초과되었습니다. 잠시 후 다시 시도해주세요.',
+  TIMEOUT: '요청 시간이 초과되었습니다. 무료 서버는 첫 요청 시 깨어나는 데 최대 1분이 걸릴 수 있습니다. 잠시 후 다시 시도해주세요.',
+  INTERNAL_ERROR: '서버 내부 오류가 발생했습니다. 문제가 반복되면 관리자에게 문의해주세요.',
+  LLM_RATE_LIMITED: 'AI 무료 사용량이 일시적으로 초과되었습니다. 잠시 후 다시 시도해주세요.',
+  LLM_SERVER_UNAVAILABLE: 'AI 서버에 연결할 수 없습니다. Provider 설정을 확인해주세요.',
+  LLM_API_KEY_INVALID: 'AI API 키가 유효하지 않습니다. 관리자에게 문의해주세요.',
 }
 
 export function apiErrorMessage(status: number, code: string, detail: string): string {

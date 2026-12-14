@@ -2238,3 +2238,17 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - analyze() 구현 및 실검증 — 가상 세금계산서 doc_type=tax_invoice·공급자·합계 77000 정확, 마스킹 적용
 - 무료 제한 실측: 버스트 시 429 발생(11건 관측) — 간격 두면 정상. 운영 시 사용자 간 다수 동시 사용 시 큐잉 고려 필요
 - 회귀: gemini 10 + execution/proposals 44 passed 유지. 임시 검증 데이터 전량 삭제
+
+## 2026-12-14 운영 AI 비서 오류 수정 — TiDB NULLS LAST 미지원
+
+- 실측 재현: 운영에서 GET /assistant/conversations 500 INTERNAL_ERROR(POST·provider 정상) — 원인은 TiDB가 `NULLS LAST` 구문 미지원(오류 1064, ai_erp_test에서 직접 확인)
+- 동일 결함 4곳 수정: conversations 목록, sales/purchase 조회 도구, todo 정렬 — `col IS NULL ASC + col 정렬` 호환 패턴으로 교체(SQLite/TiDB 공통 동작, TiDB 실쿼리 검증 PASS)
+- UI 정합 수정: AI Provider 라벨·제공자 중립 안내·승인 기반 자동화 설명·조회 도구 직접 실행 owner/admin 전용·오류 코드 구분(TIMEOUT 콜드스타트 안내·INTERNAL_ERROR·LLM 계열)·외부 AI 전송 경고 배너(ollama/rules 외 provider 시)
+- 검증: backend assistant 38 passed, frontend 11 passed·build PASS
+
+## 2026-12-14 외부 AI 서버 강제 차단 정책 구현
+
+- 요구사항 반영: 비정형 민감정보 보호 불가 → 외부 AI는 격리 검증 환경(AI_VERIFICATION_ENV=true)에서만 허용
+- get_provider 강제 정책: gemini 설정이어도 검증 환경 플래그 없으면 rules로 대체(경고 로그 — 은폐 아닌 명시 정책). UI 승인·환경변수(LLM_PROVIDER)만으로 우회 불가
+- 운영 Render는 rules로 동작 — Gemini 실사용은 로컬 격리 검증 환경 전용
+- 테스트: 차단·허용 양방향 12 passed

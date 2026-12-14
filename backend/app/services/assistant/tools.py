@@ -115,7 +115,7 @@ def _sales(ctx, inp):
     ws = ctx.membership.workspace_id
     stmt = select(Sale).where(Sale.workspace_id == ws, Sale.deleted_at.is_(None))
     stmt = apply_period(stmt, Sale.issue_date, inp)
-    rows = db_rows = ctx.db.scalars(stmt.order_by(Sale.issue_date.desc().nullslast(), Sale.id.desc())).all()
+    rows = db_rows = ctx.db.scalars(stmt.order_by(Sale.issue_date.is_(None).asc(), Sale.issue_date.desc(), Sale.id.desc())).all()
     confirmed = [r for r in rows if r.status in ("issued", "partially_paid", "paid")]
     quotes = [r for r in rows if r.status == "quote"]
     cancelled = [r for r in rows if r.status == "cancelled"]
@@ -170,7 +170,7 @@ def _purchase_overview(ctx, inp):
     ws = ctx.membership.workspace_id
     stmt = select(Purchase).where(Purchase.workspace_id == ws, Purchase.deleted_at.is_(None))
     stmt = apply_period(stmt, Purchase.order_date, inp)
-    rows = ctx.db.scalars(stmt.order_by(Purchase.order_date.desc().nullslast(), Purchase.id.desc())).all()
+    rows = ctx.db.scalars(stmt.order_by(Purchase.order_date.is_(None).asc(), Purchase.order_date.desc(), Purchase.id.desc())).all()
     by_status = {}
     by_supplier = {}
     for r in rows:
@@ -379,7 +379,7 @@ def _schedule_todos(ctx, inp):
     today_rows = [s for s in schedules if s.start_at.date() == today][:inp.limit]
     upcoming = [s for s in schedules if s.start_at.date() >= today][:inp.limit]
     tstmt = select(PersonalTodo).where(PersonalTodo.workspace_id == ws, PersonalTodo.deleted_at.is_(None))
-    todos = ctx.db.scalars(tstmt.order_by(PersonalTodo.due_date.asc().nullslast(), PersonalTodo.id)).all()
+    todos = ctx.db.scalars(tstmt.order_by(PersonalTodo.due_date.is_(None).asc(), PersonalTodo.due_date.asc(), PersonalTodo.id)).all()
     pending = [t for t in todos if t.status == "pending"]
     overdue = [t for t in pending if t.due_date and t.due_date < today]
     done = [t for t in todos if t.status == "done"]
