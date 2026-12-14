@@ -2182,3 +2182,13 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - backend/.dockerignore: .env 계열·dev.db·backups·storage·venv·tests·tessdata 이중 방어 제외(certs 공개 CA는 포함)
 - 검증: 정적 검사(PORT·kor팩·CA 포함) 통과, 회귀 17 passed — docker 미설치로 로컬 빌드는 미검증
 - Render 필요 환경변수: DB_HOST/DB_PORT/DB_NAME/DB_USER(최소권한)/DB_PASSWORD/DB_SSL_CA(./certs/isrgrootx1.pem)/DB_SSL_VERIFY·JWT_SECRET·APP_ENV=production·CORS_ORIGINS·LLM_PROVIDER(rules 또는 외부)·ERP_INTEGRATION_TOKEN·ERP_INTEGRATION_ALLOWED_COMPANY_IDS
+
+
+---
+
+## Render 배포 오류 수정(2026-12-14)
+
+- 원인: .gitignore의 (경로 무제한 패턴)이 업로드 폴더뿐 아니라 **소스코드 backend/app/services/storage/ 모듈까지 제외** — git 미추적 상태로 GitHub·Docker 이미지에 누락돼 ModuleNotFoundError 발생. backend/.dockerignore도 동일 결함
+- 수정: gitignore ·dockerignore 로 실제 업로드 폴더만 제외하도록 앵커링 — storage 모듈 3개 파일(__init__·base·local) 추적 복구
+- 전수 점검: backend/app·alembic·frontend/src의 로컬 소스와 git 추적 비교 — 다른 누락 모듈 없음 확인, backend/storage(실제 업로드 데이터)는 여전히 미추적 유지
+- 검증: 모듈 import·앱 로드 PASS, 파일/연동 테스트 38 passed — Linux 실제 Docker 빌드는 미검증(로컬 docker 미설치)

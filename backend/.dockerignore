@@ -5,7 +5,7 @@
 dev.db*
 dev_backup*
 backups/
-storage/
+/storage/
 .pytest_tmp/
 .pytest_cache/
 .venv/
