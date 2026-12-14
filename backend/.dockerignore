@@ -1,0 +1,23 @@
+# 빌드 컨텍스트 축소 — 민감정보·로컬 데이터 제외(git과 별개로 이중 방어)
+.env
+.env.*
+!.env.example
+dev.db*
+dev_backup*
+backups/
+storage/
+.pytest_tmp/
+.pytest_cache/
+.venv/
+.venv2/
+venv/
+__pycache__/
+*.pyc
+*.log
+tessdata/
+tests/
+analyze_*.py
+bench_*.py
+_*.txt
+Dockerfile
+.dockerignore

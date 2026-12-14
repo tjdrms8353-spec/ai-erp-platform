@@ -2172,3 +2172,13 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - PC별 개인 파일(레지스트리 스크립트·.devin 로컬 설정)은 제외 분류 후 언스테이징 — 로컬 파일은 보존
 - main push → develop 생성·push → 로컬 작업 브랜치 develop 전환 — 세 참조 동일 커밋 확인
 - git safe.directory는 환경변수로만 우회(글로벌 설정 미변경)
+
+
+---
+
+## Render Docker 배포 설정(2026-12-14)
+
+- backend/Dockerfile: python:3.12-slim + tesseract-ocr-kor/eng 시스템 패키지(kor traineddata git 미포함 대체), TESSDATA_DIR 시스템 경로 지정, Render ${PORT} 확장 uvicorn — 자동 마이그레이션 의도적 미포함(최소권한 계정 DDL 불가, 권한 분리 원칙 — 배포 후 root로 alembic upgrade head 별도 실행)
+- backend/.dockerignore: .env 계열·dev.db·backups·storage·venv·tests·tessdata 이중 방어 제외(certs 공개 CA는 포함)
+- 검증: 정적 검사(PORT·kor팩·CA 포함) 통과, 회귀 17 passed — docker 미설치로 로컬 빌드는 미검증
+- Render 필요 환경변수: DB_HOST/DB_PORT/DB_NAME/DB_USER(최소권한)/DB_PASSWORD/DB_SSL_CA(./certs/isrgrootx1.pem)/DB_SSL_VERIFY·JWT_SECRET·APP_ENV=production·CORS_ORIGINS·LLM_PROVIDER(rules 또는 외부)·ERP_INTEGRATION_TOKEN·ERP_INTEGRATION_ALLOWED_COMPANY_IDS
