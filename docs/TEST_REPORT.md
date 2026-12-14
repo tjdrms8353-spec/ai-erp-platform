@@ -1169,3 +1169,8 @@ PO-00001은 BRW-P2 5개가 미입고로 남아 전체 상태는 `partially_recei
 
 ## 운영 전용 계정(2026-12-11)
 - 최소권한 계정: TLS 연결·SELECT·DML 왕복 통과, DDL/타 DB/권한관리 거부 확인. health/db(production·mysql) 정상. ERP areas 실데이터 정합(records 키) 확인.
+
+## 2026-12-14 Render 통합 수정 검증
+- backend 회귀: 423 passed / 14 deselected
+- frontend build: PASS
+- production 기동 시뮬레이션 3종(DB 장애 생존·TiDB 연결·sqlite 가드) PASS

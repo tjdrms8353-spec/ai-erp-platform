@@ -307,14 +307,21 @@ def _worker_loop() -> None:
     from app.db.session import SessionLocal
     while not _stop.is_set():
         analysis_id = None
-        db = SessionLocal()
         try:
-            row = db.scalar(select(AiAnalysis).where(
-                AiAnalysis.status == "pending").order_by(AiAnalysis.id).limit(1))
-            if row is not None:
-                analysis_id = row.id
-        finally:
-            db.close()
+            db = SessionLocal()
+            try:
+                row = db.scalar(select(AiAnalysis).where(
+                    AiAnalysis.status == "pending").order_by(AiAnalysis.id).limit(1))
+                if row is not None:
+                    analysis_id = row.id
+            finally:
+                db.close()
+        except Exception:
+            # DB 일시 장애 시 스레드가 죽지 않고 대기 후 재시도 — 로그만 남기고 폴링 유지
+            import logging
+            logging.getLogger("app.analysis.worker").exception("analysis worker poll failed — DB 상태 확인 필요")
+            _stop.wait(5.0)
+            continue
         if analysis_id is None:
             _stop.wait(0.5)
             continue

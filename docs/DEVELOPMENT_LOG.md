@@ -2192,3 +2192,9 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 수정: gitignore /backend/storage/ ·dockerignore /storage/ 로 실제 업로드 폴더만 제외하도록 앵커링 — storage 모듈 3개 파일(__init__·base·local) 추적 복구
 - 전수 점검: backend/app·alembic·frontend/src의 로컬 소스와 git 추적 비교 — 다른 누락 모듈 없음 확인, backend/storage(실제 업로드 데이터)는 여전히 미추적 유지
 - 검증: 모듈 import·앱 로드 PASS, 파일/연동 테스트 38 passed — Linux 실제 Docker 빌드는 미검증(로컬 docker 미설치)
+
+## 2026-12-14 Render 배포 오류 통합 수정
+
+- 반복 배포 실패(80c9875/a085470/4614e4b) 통합 분석 — 실제 Render 로그 접근 불가로 로컬 운영 재현 검증
+- 발견·수정: ① startup의 중단작업 복구/워커 시작이 DB 예외 시 서버 기동 전체 실패 → 예외 로깅으로 감싸 기동 유지(/health/db는 disconnected를 정직 보고) ② OCR·analysis 워커 polling DB 예외 미처리로 조용히 사망 → 예외 처리·재시도 대기 ③ production에서 DB_HOST 미설정 시 sqlite 자동 전환 위험 → fail-fast 가드(명확한 로그 후 기동 실패) ④ requirements에 dev/test 패키지 혼재 → requirements-dev.txt 분리(7개 이동)
+- 검증: unreachable DB에서 /health 200·/health/db disconnected·오류 로그 명확, TiDB test 기동 connected, DB_HOST 없는 production 기동 실패+원인 로그, 클린 체크아웃 전체 import PASS, 회귀 423 passed, 프론트 build PASS
