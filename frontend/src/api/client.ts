@@ -13,7 +13,8 @@ import { ApiError, apiErrorMessage } from './errors'
  * - 공통 오류 형식 { detail, code }를 ApiError로 변환
  */
 
-const TIMEOUT_MS = 15_000
+// Render 무료 서버 콜드 스타트(최대 50초대)를 고려한 여유 있는 타임아웃
+const TIMEOUT_MS = 60_000
 
 let refreshPromise: Promise<boolean> | null = null
 

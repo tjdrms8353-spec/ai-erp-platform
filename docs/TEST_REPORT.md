@@ -1174,3 +1174,7 @@ PO-00001은 BRW-P2 5개가 미입고로 남아 전체 상태는 `partially_recei
 - backend 회귀: 423 passed / 14 deselected
 - frontend build: PASS
 - production 기동 시뮬레이션 3종(DB 장애 생존·TiDB 연결·sqlite 가드) PASS
+
+## 2026-12-14 운영 통신 오류 수정 검증
+- 실측 preflight 400 Disallowed CORS origin → 원인 확정 후 정규화 수정
+- backend 31 passed / frontend 120 passed / build PASS

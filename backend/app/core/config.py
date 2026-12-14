@@ -104,7 +104,9 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        # 후행 슬래시 제거 — 브라우저 Origin 헤더에는 슬래시가 없으므로
+        # "https://example.com/" 형태로 등록된 값도 정상 매칭되도록 정규화한다.
+        return [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
 
 
 def validate_jwt_secret(settings: Settings) -> None:

@@ -2198,3 +2198,10 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 반복 배포 실패(80c9875/a085470/4614e4b) 통합 분석 — 실제 Render 로그 접근 불가로 로컬 운영 재현 검증
 - 발견·수정: ① startup의 중단작업 복구/워커 시작이 DB 예외 시 서버 기동 전체 실패 → 예외 로깅으로 감싸 기동 유지(/health/db는 disconnected를 정직 보고) ② OCR·analysis 워커 polling DB 예외 미처리로 조용히 사망 → 예외 처리·재시도 대기 ③ production에서 DB_HOST 미설정 시 sqlite 자동 전환 위험 → fail-fast 가드(명확한 로그 후 기동 실패) ④ requirements에 dev/test 패키지 혼재 → requirements-dev.txt 분리(7개 이동)
 - 검증: unreachable DB에서 /health 200·/health/db disconnected·오류 로그 명확, TiDB test 기동 connected, DB_HOST 없는 production 기동 실패+원인 로그, 클린 체크아웃 전체 import PASS, 회귀 423 passed, 프론트 build PASS
+
+## 2026-12-14 운영 프론트·백엔드 통신 오류 통합 수정
+
+- 실측: 백엔드 health/db connected(TiDB 정상), CORS preflight 400 `Disallowed CORS origin` — 배포 JS의 API 주소·경로는 정확, localhost 잔존 없음
+- 원인: ① CORS_ORIGINS 후행 슬래시 등 형식 불일치 시 origin 매칭 실패(브라우저 Origin은 슬래시 없음) ② 타임아웃 15초 — 무료 콜드스타트(최대 50초+)에서 첫 요청 실패 ③ SPA 리라이트 미설정으로 심층 경로 404(대시보드 설정 필요)
+- 수정: cors_origin_list 후행 슬래시 정규화, 프론트 TIMEOUT 60초
+- 검증: 정규화 단위 확인, 백엔드 31 passed, 프론트 120 passed·build PASS
