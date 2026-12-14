@@ -56,3 +56,4 @@ dev_backup*
 scripts/devin_context_menu_*.reg
 scripts/apply_reg.ps1
 .devin/config.local.json
+.env.gemini

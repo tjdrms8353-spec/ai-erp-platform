@@ -2205,3 +2205,36 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 원인: ① CORS_ORIGINS 후행 슬래시 등 형식 불일치 시 origin 매칭 실패(브라우저 Origin은 슬래시 없음) ② 타임아웃 15초 — 무료 콜드스타트(최대 50초+)에서 첫 요청 실패 ③ SPA 리라이트 미설정으로 심층 경로 404(대시보드 설정 필요)
 - 수정: cors_origin_list 후행 슬래시 정규화, 프론트 TIMEOUT 60초
 - 검증: 정규화 단위 확인, 백엔드 31 passed, 프론트 120 passed·build PASS
+
+## 2026-12-14 Render 운영 환경 통합 검증(실측)
+
+- 실제 운영 사이트·API 대상 검증(격리 테스트 계정 [TEST] 접두사 데이터만 사용)
+- PASS: health/db(TiDB mysql connected), 회원가입·로그인·갱신·로그아웃, 워크스페이스 3종(PERSONAL/SOLE_PROPRIETOR/COMPANY), 거래처·상품·매입 확정·부분 입고 4/10→재고 4.000, 매출 issue→부분 수금→partially_paid·초과 수금 차단(400), 부가세 포함 금액 정합(5500-2000=3500 정확), 기업A↔B 격리(목록 0건·단건 404), 개인 수입·지출·잔액 127000.00 정확, 일정·할일·알림, AI rules 도구 13개·provider available, PNG 업로드→다운로드 바이트 왕복, OCR job 202→completed(워커 정상), ERP 연동 무인증 401, SPA 새로고침 200(리라이트 적용 확인), warm 응답 0.3~0.4s
+- 확인된 환경 특성: 미리보기 엔드포인트는 네트워크 오류 1회(재확인 필요), 한국어 OCR은 파이프라인 정상이나 한글 이미지 미검증, 운영 파일 저장소는 ephemeral(재배포 시 유실 가능)
+
+## 2026-12-14 Gemini 연동 준비(운영 AI 복원)
+
+- 기존 구조: llm/base.py Provider 추상화 + external 게이트(LLM_EXTERNAL_ENABLED+LLM_API_KEY)가 이미 존재 — 해당 게이트 재사용
+- GeminiProvider 추가(llm/gemini.py) + complete() 일반화(ollama/gemini 분기) — REST generateContent, 추가 의존성 없음(httpx 기존)
+- 안전 설계: 입력 gemini_max_input_chars(12000) 절단으로 외부 전송 최소화, 429 무료할당량 초과 시 재시도 없이 LLM_RATE_LIMITED, 키 오류/타임아웃 명확 구분, 유료 전환 경로 없음
+- 도구 영향 없음 확인: 조회 20개·실행 9개는 서버 등록 도구 — LLM은 의도 분류만 담당. rules는 8+5 패턴만 인식하지만 실LLM 시 전체 도구 선택 가능 구조(기존 설계)
+- 승인 보안 불변: proposals/approve/execute 분리·멱등성·격리 회귀 77 passed 유지
+- 검증: test_gemini_provider.py 8 passed(게이트 차단·페이로드·절단·429·타임아웃·rules 유지), 미리보기 실측 200 image/png 정상(이전 오류는 검증 클라이언트 일시 문제)
+- 미지원 명시: Gemini 문서 분석 analyze()는 미구현(비서 경로만) — LLM_ANALYZE_UNSUPPORTED 반환
+- 주의 기록: Gemini 무료 티어는 전송 데이터가 Google 제품 개선에 사용될 수 있음(공식 가격 문서) — 적용 여부는 사용자 승인 필요
+
+## 2026-12-14 Gemini 검증 환경 준비 + 민감정보 마스킹
+
+- 검증 전용 `.env.gemini` 생성(키 미기입) — .gitignore 등록 확인(기존 패턴 `.env.*.local`만으로는 미커버라 명시 추가)
+- 민감정보 마스킹 계층 추가(llm/redact.py): 주민번호·사업자번호·이메일·전화·카드·계좌·토큰 패턴 치환 후 Gemini 전송 — 글자 수 절단과 별도 이중 방어. 금액·이름·거래처명 등 비정형은 마스킹 불가(잔여 위험 문서화)
+- analyze() 구현 방안 확정: 문서 OCR 텍스트도 동일 마스킹 후 Gemini generateContent로 문서유형 분류+필드 추출(JSON 스키마 기존 pv2/sv1 재사용) — 비서 경로 안정 후 단계적 적용 권고
+- 과금 방지 구분: 코드는 무료 호출만 수행(유료 전환 경로 없음)하나 실제 과금 발생 가능성은 Google 프로젝트의 결제 계정 연결 여부가 결정 — 무료만 쓰려면 GCP 프로젝트에 결제 계정을 연결하지 않는 상태 유지 필요(코드 통제 범위 밖)
+
+## 2026-12-14 Gemini 실제 API 연결 및 전체 AI 기능 검증
+
+- 모델 실측: gemini-2.5 계열은 신규 키에 폐기(404) — gemini-3.1-flash-lite 선정(GA lite, 1~2초 응답, JSON 정확). flash-latest 별칭보다 고정 버전 채택(결정적 동작)
+- 조회 도구 20/20 실검증 — 완료된 모든 질의에서 정확한 도구 선택(초기 실패 9건은 무료 RPM 초과로 인한 것, 간격 두고 재검증 전부 통과)
+- 실행 도구 9/9 — 전부 승인 대기 제안으로만 생성(자동 실행 없음). 승인(expected_version 필수 낙관적 잠금)→실행(confirm 필수)→실제 등록 확인(거래처 1→2). 재실행은 동일 실행 ID 반환(멱등), 미승인 실행 409 차단
+- analyze() 구현 및 실검증 — 가상 세금계산서 doc_type=tax_invoice·공급자·합계 77000 정확, 마스킹 적용
+- 무료 제한 실측: 버스트 시 429 발생(11건 관측) — 간격 두면 정상. 운영 시 사용자 간 다수 동시 사용 시 큐잉 고려 필요
+- 회귀: gemini 10 + execution/proposals 44 passed 유지. 임시 검증 데이터 전량 삭제

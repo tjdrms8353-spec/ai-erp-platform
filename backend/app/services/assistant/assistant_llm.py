@@ -33,17 +33,92 @@ def complete(system_prompt: str, user_prompt: str, json_mode: bool = True,
              max_output_tokens: int | None = None) -> CompletionResult:
     """실제 LLM 완성 호출 — 공통 자원 slot 안에서 실행.
 
-    provider가 ollama가 아니거나 사용 불가능하면 AppError — 호출 측에서
+    provider가 실제 LLM(ollama/gemini)이 아니거나 사용 불가능하면 AppError — 호출 측에서
     규칙 기반 폴백 여부를 결정한다(자동 대체하지 않음).
     """
-    settings = get_settings()
     provider = get_provider()
-    if provider.name != "ollama":
+    if provider.name not in ("ollama", "gemini"):
         raise AppError(detail=f"현재 Provider({provider.name})는 실제 LLM 추론이 아닙니다",
                        code="LLM_NOT_REAL", status_code=503)
     ok, reason = provider.available()
     if not ok:
         raise AppError(detail="LLM 서버를 사용할 수 없습니다", code=reason or "LLM_SERVER_UNAVAILABLE", status_code=503)
+    if provider.name == "gemini":
+        return _complete_gemini(system_prompt, user_prompt, json_mode, max_output_tokens)
+    return _complete_ollama(system_prompt, user_prompt, json_mode, max_output_tokens)
+
+
+def _complete_gemini(system_prompt: str, user_prompt: str, json_mode: bool,
+                     max_output_tokens: int | None) -> CompletionResult:
+    """Gemini generateContent 호출 — 무료 티어 전용.
+
+    - 입력은 gemini_max_input_chars로 절단(외부 전송 데이터 최소화)
+    - 429(무료 할당량 초과)는 재시도 없이 명확한 오류 — 유료 전환 경로는 존재하지 않는다
+    - 타임아웃·네트워크 오류도 안전한 AppError로 변환
+    """
+    settings = get_settings()
+    provider = get_provider()
+    max_chars = int(getattr(settings, "gemini_max_input_chars", 12000) or 12000)
+    # 외부 전송 전 민감정보 마스킹 → 길이 절단(이중 최소화). 단, 이름·금액 등 비정형은 잔여 위험
+    from app.services.llm.redact import redact_sensitive_with_count
+    user_prompt, redacted_count = redact_sensitive_with_count(user_prompt)
+    if redacted_count:
+        import logging
+        logging.getLogger("app.llm").info("gemini 전송 전 민감 패턴 %d건 마스킹됨", redacted_count)
+    user_prompt = user_prompt[:max_chars]
+    timeout = getattr(settings, "llm_assistant_timeout_seconds", 300)
+    url = f"{provider.base_url}/models/{provider.model}:generateContent"
+    generation = {
+        "temperature": 0,
+        "maxOutputTokens": max_output_tokens or settings.llm_max_output_tokens,
+    }
+    if json_mode:
+        generation["responseMimeType"] = "application/json"
+    payload = {
+        "system_instruction": {"parts": [{"text": system_prompt}]},
+        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+        "generationConfig": generation,
+    }
+    start = time.monotonic()
+    with llm_resources.inference_slot():
+        try:
+            r = httpx.post(url, json=payload, timeout=timeout,
+                           headers={"x-goog-api-key": provider.api_key})
+        except httpx.TimeoutException as exc:
+            raise AppError(detail="LLM 처리 시간이 초과되었습니다", code="LLM_TIMEOUT", status_code=504) from exc
+        except httpx.HTTPError as exc:
+            raise AppError(detail="외부 LLM 서버에 연결할 수 없습니다", code="LLM_SERVER_UNAVAILABLE", status_code=503) from exc
+    if r.status_code == 429:
+        raise AppError(detail="Gemini 무료 사용량을 초과했습니다. 잠시 후 다시 시도하세요",
+                       code="LLM_RATE_LIMITED", status_code=503)
+    if r.status_code in (400, 401, 403):
+        raise AppError(detail="Gemini API 키가 유효하지 않거나 권한이 없습니다",
+                       code="LLM_API_KEY_INVALID", status_code=503)
+    if r.status_code != 200:
+        raise AppError(detail="외부 LLM 서버 오류가 발생했습니다", code="LLM_SERVER_ERROR", status_code=502)
+
+    data = r.json()
+    elapsed = int((time.monotonic() - start) * 1000)
+    try:
+        content = data["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError, TypeError):
+        raise AppError(detail="외부 LLM 응답 형식이 올바르지 않습니다", code="LLM_BAD_RESPONSE", status_code=502)
+    usage = data.get("usageMetadata") or {}
+    return CompletionResult(
+        content=content,
+        provider="gemini",
+        model=provider.model,
+        input_tokens=usage.get("promptTokenCount"),
+        output_tokens=usage.get("candidatesTokenCount"),
+        elapsed_ms=elapsed,
+        is_real_llm=True,
+    )
+
+
+def _complete_ollama(system_prompt: str, user_prompt: str, json_mode: bool,
+                     max_output_tokens: int | None) -> CompletionResult:
+    settings = get_settings()
+    provider = get_provider()
 
     base_url = getattr(settings, "ollama_base_url", "http://127.0.0.1:11434").rstrip("/")
     timeout = getattr(settings, "llm_assistant_timeout_seconds", 300)

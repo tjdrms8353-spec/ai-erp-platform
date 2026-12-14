@@ -61,6 +61,9 @@ def get_provider_by_name(provider: str) -> BaseLLMProvider:
                        code="LLM_EXTERNAL_DISABLED", status_code=503)
     if not getattr(settings, "llm_api_key", ""):
         raise AppError(detail="외부 LLM API 키가 설정되지 않았습니다", code="LLM_API_KEY_MISSING", status_code=503)
+    if normalized == "gemini":
+        from app.services.llm.gemini import GeminiProvider
+        return GeminiProvider()
     raise AppError(detail=f"지원하지 않는 Provider입니다: {normalized}", code="LLM_PROVIDER_UNKNOWN", status_code=503)
 
 

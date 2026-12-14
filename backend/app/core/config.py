@@ -72,6 +72,10 @@ class Settings(BaseSettings):
     llm_assistant_timeout_seconds: int = 300
     llm_max_concurrent_jobs: int = 1
     # Ollama 로컬 LLM(4단계-3C) — 외부 전송 없음, 비용 0원
+    # Gemini 외부 LLM — 무료 티어 전용. 기본 모델은 무료 할당량이 가장 큰 flash-lite
+    gemini_model: str = "gemini-3.1-flash-lite"  # GA lite — 2.5 계열 신규 키 폐기
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    gemini_max_input_chars: int = 12000  # 입력 최소화 — 업무 데이터 외부 전송 범위 축소
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:4b"  # 로컬 개발 인메모리 워커 동시 실행 수
     ocr_engine: str = "tesseract"

@@ -119,3 +119,21 @@ TiDB 접속 정보가 없으므로 아래 절차로 무료 테스트 클러스�
 ## GitHub 저장소(2026-12-11 연결)
 - 저장소: https://github.com/tjdrms8353-spec/ai-erp-platform (Private)
 - 다른 PC 시작: `git clone <저장소주소>` 후 develop 브랜치 체크아웃 — .env·tessdata·가상환경은 미포함이므로 이 가이드 절차로 로컬 재구성 필요
+
+## 운영 Render 환경변수 — Gemini 연동(2026-12-14 확정)
+
+백엔드 서비스(ai-erp-platform) → Environment에 아래를 추가:
+- LLM_PROVIDER=gemini
+- LLM_EXTERNAL_ENABLED=true
+- LLM_API_KEY=<AI Studio에서 발급한 키 — 저장소·채팅에 기재 금지>
+- GEMINI_MODEL=gemini-3.1-flash-lite
+- GEMINI_MAX_INPUT_CHARS=12000 (선택 — 기본값 동일)
+
+적용 순서: ① 환경변수 입력·저장(자동 재배포) ② Events에서 Live 확인 ③ /api/v1/assistant/provider/status 호출로 provider=gemini·available=true 확인
+
+주의 사항:
+- 무료 티어는 전송 데이터가 Google 제품 개선에 사용됨 — 민감 업무는 rules/로컬 유지 검토
+- 전송 전 민감 패턴(주민·사업자·전화·이메일·카드·계좌·토큰) 자동 마스킹 + 입력 12000자 절단 적용 중
+- 단, 이름·거래처명·금액 등 비정형 정보는 마스킹 불가 — 기밀 워크스페이스는 ai_assistant 모듈 비활성 또는 rules 모드 권고
+- RPM 버스트 제한 있음 — 429 시 LLM_RATE_LIMITED로 명확히 실패(자동 폴백 없음, 재시도는 사용자 판단)
+- rules/ollama 복귀는 LLM_PROVIDER 값만 변경하면 됨
