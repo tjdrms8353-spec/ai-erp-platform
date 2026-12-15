@@ -2315,3 +2315,11 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 확인된 설계 사항: 동일 해시 파일 중복 업로드 시 기존 파일 재사용(의도된 중복 방지), OCR 참조 파일은 삭제 차단(증빙 보호 정책)
 - 애플리케이션 자체 제한(8GB/50만/500만)은 근사치이며 Cloudflare 실제 청구량과 다름 — 정확한 사용량은 R2 대시보드 확인 필요
 - Render 적용 시 필요 환경변수: STORAGE_BACKEND=s3, S3_ENDPOINT, S3_BUCKET=ai-erp-storage, S3_ACCESS_KEY, S3_SECRET_KEY (미적용 — 별도 승인)
+
+## 2026-12-15 R2 최종 운영 반영 (커밋 9f871da)
+
+- TiDB(ai_erp_test) 마이그레이션 적용·롤백·재적용 전부 PASS, 10스레드 동시 증가 정합성 정확(누락 0) — 반환값 중복은 과대측정 방향이라 제한 차단은 보수적으로 안전
+- TiDB 용량 초과 차단 STORAGE_CAPACITY_EXCEEDED 확인
+- 운영 배포 시 마이그레이션은 자동 적용되지 않음 — Dockerfile 주석상 기존 운영 방식은 Render Shell에서 `alembic upgrade head` 수동 실행. 카운터 테이블은 미적용 상태여도 읽기 제한 검사 시 자체 생성되지 않으므로 배포 후 반드시 마이그레이션 실행 필요
+- 운영은 STORAGE_BACKEND 미설정(local 기본) 상태에서 정상 동작 유지 — R2 전환은 사용자가 Render 환경변수 등록 후 이루어짐
+- 운영 파일 유실 위험: Render ephemeral 특성상 재배포/재시작 시 local 업로드 파일은 유실됨(DB 기록만 잔존 가능) — R2 전환의 근거. 전환 후 신규 파일부터 영속화
