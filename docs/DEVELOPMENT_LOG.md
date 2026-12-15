@@ -2330,3 +2330,12 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - storage_usage_counters 생성 확인, 기존 데이터(users 23/workspaces 41/files 5) 무변경, 앱 계정(ai_erp_app) 신규 테이블 읽기·쓰기 권한 정상
 - alembic/env.py 수정: DB 비밀번호의 % 문자가 configparser interpolation에서 오류를 일으키던 문제 — URL을 %%로 이스케이프해 설정하도록 수정(운영 적용의 전제 조건이었던 실제 버그)
 - .env.tidb.prod는 앱 전용 계정(CREATE 권한 없음) — 마이그레이션은 항상 관리 계정으로 실행 필요
+
+## 2026-12-15 운영 R2 최종 통합 검증 완료 (커밋 67d0ef1)
+
+- 운영 실측 전부 PASS: R2 업로드(png/pdf)·다운로드 SHA256·미리보기·타워크스페이스 404·비인증 401·중복 재사용·한국어 OCR completed·R2 객체 생성·DB storage_backend=s3·읽기카운터 증가·공개접근 차단
+- 재배포 영속성: 67d0ef1 push→자동 재배포 후 동일 파일 다운로드+SHA256 일치, 읽기 카운터 유지(4→6 증가) — ephemeral 문제 해결 입증
+- AI 비서 운영 정상: completed + 자연어 템플릿 답변(비동기 pending→completed 폴링 필요 — API 응답 구조 user_message/assistant_message, 질문 필드명 content)
+- PDF 미리보기 422는 보안 설계(다운로드만 지원) — 결함 아님
+- 회원가입 시 기본 워크스페이스 자동 생성 — 파일은 생성 시 지정한 워크스페이스에 귀속(검증 스크립트 혼동 원인이었음)
+- 정리: 테스트 파일 90001/90002·OCR job 1건 DB 삭제, R2 객체 2건 삭제(버킷 잔여 0), 기존 파일 5건·사용자 데이터 무변경
