@@ -146,22 +146,25 @@ def test_redact_unit():
     assert "[사업자번호]" in r and "[주민번호]" in r and "[카드번호]" in r
     assert redact_sensitive("") == ""
 
-
-def test_external_blocked_outside_verification_env(monkeypatch):
-    """AI_VERIFICATION_ENV 미설정 환경에서는 gemini 설정도 rules로 강제 대체."""
-    import app.core.config as cfg
-    monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    monkeypatch.setenv("LLM_EXTERNAL_ENABLED", "true")
-    monkeypatch.setenv("LLM_API_KEY", "test-key-dummy")
-    monkeypatch.setenv("AI_VERIFICATION_ENV", "false")
-    cfg.get_settings.cache_clear()
-    from app.services.llm.base import get_provider
-    provider = get_provider()
-    assert provider.name == "rules"  # 운영 등 일반 환경은 rules 강제
-    cfg.get_settings.cache_clear()
-
-
-def test_external_allowed_in_verification_env(gemini_env):
+def test_provider_selection_gemini(gemini_env):
+    """gemini 선택 시 Provider가 gemini로 생성된다 — 보호는 파이프라인 구조가 담당."""
     from app.services.llm.base import get_provider
     provider = get_provider()
     assert provider.name == "gemini"
+
+
+def test_analysis_uses_rules_not_gemini(gemini_env):
+    """문서 분석은 gemini 모드에서도 내부 rules로 강제 — OCR 원문 외부 전송 차단."""
+    from app.services.analysis import _current_provider
+    provider = _current_provider()
+    assert provider.name == "rules"
+
+
+def test_pseudonymizer_mask_unmap():
+    """비정형 민감정보 가명화 — 금액·이름·거래처명이 구조만 남기고 치환되고 복원된다."""
+    from app.services.llm.pseudonym import Pseudonymizer
+    p = Pseudonymizer(["한빛상사"])
+    masked = p.mask("한빛상사에 50만원 입금, '홍길동' 확인")
+    assert "한빛상사" not in masked and "50만원" not in masked and "홍길동" not in masked
+    restored = p.unmap({"name": "[거래처1]", "amount": "[금액1]"})
+    assert restored["name"] == "한빛상사" and restored["amount"] == "50만원"

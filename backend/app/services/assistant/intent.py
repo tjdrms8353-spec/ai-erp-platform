@@ -168,8 +168,25 @@ def classify_intent(question: str, tool_specs: list[dict], context_lines: list[s
     total_in = total_out = 0
     is_real = False
 
+    from app.core.exceptions import AppError as _AppError
     for attempt in range(1 + max_retries):
-        result = completer(INTENT_SYSTEM_PROMPT, prompt, json_mode=True)
+        try:
+            result = completer(INTENT_SYSTEM_PROMPT, prompt, json_mode=True)
+        except _AppError as exc:
+            # 무료 할당량 초과·타임아웃 등 외부 LLM 장애 — rules 내부 분류로 안전 대체
+            if getattr(exc, "code", "") in ("LLM_RATE_LIMITED", "LLM_TIMEOUT", "LLM_SERVER_UNAVAILABLE",
+                                            "LLM_SERVER_ERROR", "LLM_BAD_RESPONSE"):
+                from app.services.assistant.rules import match_tools
+                matched = match_tools(question, allowed_codes)
+                write_mode = classify_statement_mode(question)
+                ranked = sorted(matched.items(), key=lambda kv: -kv[1])
+                calls = [ToolCall(code=code) for code, _sc in ranked[:MAX_TOOLS_PER_MESSAGE]]
+                intent = "write_request" if write_mode == "write_command" else ("query" if calls else "unsupported")
+                return IntentOutcome(
+                    intent=intent, tool_calls=calls, is_real_llm=False,
+                    rule_meta={"fallback": "llm_unavailable", "fallback_code": exc.code},
+                )
+            raise
         is_real = bool(getattr(result, "is_real_llm", False))
         total_in += result.input_tokens or 0
         total_out += result.output_tokens or 0

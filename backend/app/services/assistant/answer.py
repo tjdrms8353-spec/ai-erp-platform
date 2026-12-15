@@ -171,13 +171,18 @@ def template_answer(question: str, envelopes: list, facts: FactsTable, period_la
 
 
 def generate_answer(question: str, envelopes: list, period_labels: list[str],
-                    completer=complete) -> tuple[str, dict]:
+                    completer=complete, force_template: bool = False) -> tuple[str, dict]:
     """실제 LLM 최종 답변 생성 + 수치 검증.
 
     반환: (답변 본문, 메타정보) — meta에는 검증 결과·폴백 여부·토큰이 포함된다.
     """
     facts = extract_facts(envelopes)
     meta: dict = {"answer_is_real_llm": False, "answer_fallback": False, "answer_violations": []}
+    if force_template:
+        # 외부 AI 모드 — 조회 결과(실제 금액·거래처명)는 외부로 보내지 않고 서버 템플릿으로만 답변
+        meta["answer_fallback"] = True
+        meta["answer_template_reason"] = "EXTERNAL_LLM_DATA_PROTECTION"
+        return template_answer(question, envelopes, facts, period_labels), meta
     try:
         result = completer(ANSWER_SYSTEM_PROMPT, build_answer_prompt(question, envelopes, period_labels),
                            json_mode=False)

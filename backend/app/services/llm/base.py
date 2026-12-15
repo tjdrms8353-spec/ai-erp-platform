@@ -70,17 +70,11 @@ def get_provider_by_name(provider: str) -> BaseLLMProvider:
 def get_provider() -> BaseLLMProvider:
     """환경변수 기반 Provider 선택 — 기본은 규칙 기반(외부 호출 없음).
 
-    외부 Provider(gemini)가 설정되어도 AI_VERIFICATION_ENV가 아닌 환경에서는
-    서버가 외부 호출을 강제 차단하고 rules로 처리한다(명시적 안전 정책 — 은폐가
-    아니라 로그와 provider/status 사유로 드러낸다).
+    gemini 선택 시에도 실제 데이터 보호는 파이프라인의 구조적 장치(가명화·내부 답변
+    조합·문맥/결과 미전송)가 담당하며 Provider 선택만으로 우회할 수 없다.
     """
     settings = get_settings()
     name = (getattr(settings, "llm_provider", "rules") or "rules").strip().lower()
-    if name == "gemini" and not getattr(settings, "ai_verification_env", False):
-        import logging
-        logging.getLogger("app.llm").warning(
-            "외부 AI 차단 — AI_VERIFICATION_ENV가 아닌 환경이므로 rules로 처리합니다(실제 데이터 외부 전송 방지)")
-        name = "rules"
     return get_provider_by_name(name)
 
 

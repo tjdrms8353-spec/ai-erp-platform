@@ -50,6 +50,9 @@ def _analysis_key(ocr_job: OcrJob, provider) -> str:
 
 def _current_provider():
     provider = get_provider()
+    if provider.name == "gemini":
+        # 문서 OCR 원문은 실제 기업 기밀 — 외부 AI로 전송하지 않고 내부 rules 분석으로 강제
+        provider = get_provider_by_name("rules")
     ok, reason = provider.available()
     if not ok:
         raise _err(reason or "선택된 LLM Provider를 사용할 수 없습니다", "LLM_PROVIDER_UNAVAILABLE", 503)

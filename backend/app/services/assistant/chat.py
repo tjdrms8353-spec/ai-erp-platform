@@ -102,7 +102,7 @@ def _finish(db: Session, msg: AssistantMessage, status: str, content: str, meta:
 
 def _handle_write_request(db: Session, msg: AssistantMessage, membership: Membership, user: User,
                           question: str, prior_messages: list[AssistantMessage], user_message: AssistantMessage,
-                          base_meta: dict, started: float) -> None:
+                          base_meta: dict, started: float, pseudo=None, gemini_mode: bool = False) -> None:
     """자연어 업무 요청을 업무 실행 '제안'으로 변환 — 실제 업무 데이터는 변경하지 않는다.
 
     실패·권한 부족·미지원 업무이면 제안을 만들지 않고 안내 메시지로 종료한다.
@@ -129,8 +129,11 @@ def _handle_write_request(db: Session, msg: AssistantMessage, membership: Member
     write_context = build_write_extraction_context(
         db, membership.workspace_id, msg.conversation_id, prior_messages, user_message, ws_type
     )
-    extraction = extract_write_fields(question, ws_type, write_context.lines,
+    extraction = extract_write_fields(pseudo.mask(question) if pseudo else question,
+                                      ws_type, [] if gemini_mode else write_context.lines,
                                       completer=completer_override or complete)
+    if pseudo is not None and getattr(extraction, "fields", None):
+        extraction.fields = pseudo.unmap(extraction.fields)
     meta["extraction_is_real_llm"] = extraction.is_real_llm
     meta["extraction_input_tokens"] = extraction.input_tokens
     meta["extraction_output_tokens"] = extraction.output_tokens
@@ -272,22 +275,46 @@ def process_message(message_id: int, workspace_id: int, user_id: int) -> None:
             _finish(db, msg, "failed", GENERAL_FAIL_MESSAGE, {}, started, "NO_QUESTION")
             return
         question = user_msg.content
+        # 외부 AI(gemini) 모드: 비정형 민감정보 가명화 — 실제 값은 서버에만 두고 구조만 외부 전송
+        from app.services.llm.base import get_provider as _llm_provider
+        gemini_mode = _llm_provider().name == "gemini"
+        pseudo = None
+        if gemini_mode:
+            from app.db.models.b2b.customer import Customer
+            from app.db.models.b2b.product import Product
+            from app.services.llm.pseudonym import Pseudonymizer
+            names = [n for (n,) in db.query(Customer.name).filter(
+                Customer.workspace_id == workspace_id, Customer.deleted_at.is_(None)).limit(150)]
+            names += [n for (n,) in db.query(Product.name).filter(
+                Product.workspace_id == workspace_id, Product.deleted_at.is_(None)).limit(150)]
+            pseudo = Pseudonymizer(names)
+        llm_question = pseudo.mask(question) if pseudo else question
         # 직전 질문 자체는 프롬프트 본문에 포함되므로 문맥에서는 제외 — 최근 6건만
         recent_lines = [f"{'사용자' if m.role == 'user' else 'AI'}: {m.content[:200]}" for m in prior if m.id != user_msg.id][-6:]
         # 장기 대화 요약 — 갱신 필요 시 시도하고 실패하면 기존 단기 문맥만 사용한다.
         from app.services.assistant import summarize as summary_service
-        try:
-            if summary_service.needs_summary(db, conv):
-                summary_service.refresh_summary(db, conv, completer=completer_override or complete)
-        except Exception:
-            pass  # 요약 실패는 무시 — 단기 문맥으로 진행
-        context_lines = summary_service.build_context_block(conv, recent_lines)
+        if gemini_mode:
+            # 대화 기록·요약은 실제 데이터를 포함 — 외부 AI 모드에서는 생성·전송하지 않는다
+            context_lines = []
+        else:
+            try:
+                if summary_service.needs_summary(db, conv):
+                    summary_service.refresh_summary(db, conv, completer=completer_override or complete)
+            except Exception:
+                pass  # 요약 실패는 무시 — 단기 문맥으로 진행
+            context_lines = summary_service.build_context_block(conv, recent_lines)
 
         tool_specs = public_tool_specs(db, membership)
 
         _set_status(db, msg, "processing")
-        outcome = classify_intent(question, tool_specs, context_lines,
+        outcome = classify_intent(llm_question, tool_specs, context_lines,
                                   completer=completer_override or complete)
+        if pseudo is not None:
+            for call in outcome.tool_calls:
+                if call.query:
+                    call.query = pseudo.unmap(call.query)
+            if outcome.write_summary:
+                outcome.write_summary = pseudo.unmap(outcome.write_summary)
 
         base_meta: dict = {
             "prompt_version": ASSISTANT_PROMPT_VERSION,
@@ -323,7 +350,8 @@ def process_message(message_id: int, workspace_id: int, user_id: int) -> None:
             return
 
         if outcome.intent == "write_request":
-            _handle_write_request(db, msg, membership, user, question, prior, user_msg, base_meta, started)
+            _handle_write_request(db, msg, membership, user, question, prior, user_msg, base_meta, started,
+                              pseudo=pseudo, gemini_mode=gemini_mode)
             return
 
         if outcome.intent == "unsupported":
@@ -395,7 +423,8 @@ def process_message(message_id: int, workspace_id: int, user_id: int) -> None:
         # ---- 답변 생성 ----
         _set_status(db, msg, "answering")
         answer, answer_meta = generate_answer(question, envelopes, period_labels,
-                                              completer=completer_override or complete)
+                                              completer=completer_override or complete,
+                                              force_template=gemini_mode)
         base_meta.update(answer_meta)
         if tool_errors:
             failed_names = ", ".join(e["tool_code"] for e in tool_errors)
