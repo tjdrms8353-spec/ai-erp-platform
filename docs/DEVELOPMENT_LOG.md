@@ -2361,3 +2361,12 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 확인된 기존 안전 구조: 연동 토큰은 production에서 환경 토큰 자동 생성 없음(사용자 발급 경로 부재), 외부 AI 전송은 전 사용자 가명화 강제(데모 임의 입력 원문 미전송), AI 화면 ProviderStatusCard로 gemini/rules 제공자 구분 표시
 - 제한의 근사치 특성: IP 레이트는 인메모리(재시작 리셋) — DB 상한(DEMO_MAX_ACTIVE 30·AI 30회/환경·파일 5개/환경)이 최악 경우 방어. 동시 생성 경쟁으로 환경 수 상한 수건 초과 가능성은 잔여 근사치로 보고
 - TiDB 검증: ai_erp_test 적용·롤백·재적용 PASS, 운영 ai_erp에 demo_c3d4e5f6a7b8 적용 — 기존 users 25 전부 is_demo=0 유지(오분류 없음), workspaces 45 유지
+
+
+## 2026-12-15 운영 배포 완료 및 실측 검증 (커밋 de780b2)
+
+- 백엔드 전체 회귀 **447 passed / 9 skipped / 0 failed**(데모 전용 11건 포함), 프론트엔드 120 passed, production build PASS 후 develop·main 동시 push(de780b2) — Render 자동 배포
+- 운영 DB 마이그레이션: ai_erp_test 적용·롤백·재적용 PASS 후 ai_erp에 demo_c3d4e5f6a7b8 적용 — 기존 users 25 전부 is_demo=0 유지(오분류 없음), 기존 데이터 무변경
+- 운영 실측 **14/14 PASS**: 비로그인 홈페이지/가이드/로그인 200, 데모 로그인 3종 201, is_demo 응답 표시, 멤버십 단일 격리, 시드 거래처 3건, 초대 차단 403, 워크스페이스 생성 차단 403, AI 질문 접수 201, 타 데모 워크스페이스 404, health/db 정상
+- 잔여 한계: 만료 데모 정리는 신규 데모 생성 시점에 실행(주기적 스케줄러 없음) — 만료 데모는 인증이 즉시 차단되므로 보안 영향 없으며 저장소 잔여만 후속 정리. 데모 기능 사용이 있는 한 자연 정리됨
+- 운영에 생성된 검증용 데모 3건은 24시간 후 자연 만료 — 인증 차단 후 다음 데모 생성 시 자동 정리
