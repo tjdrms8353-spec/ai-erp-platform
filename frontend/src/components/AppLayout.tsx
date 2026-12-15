@@ -22,7 +22,7 @@ export function AppLayout() {
   const { accessToken, user } = useAuthStore()
   const { currentWorkspaceId } = useWorkspaceStore()
 
-  if (!accessToken) return <Navigate to="/" replace />
+  if (!accessToken) return <Navigate to="/login" replace />
   if (!user) return <UserLoader />
 
   // 로그인했지만 워크스페이스가 하나도 없으면 생성/선택 화면으로
@@ -152,6 +152,12 @@ function Shell() {
               {m.upcoming && <span className="text-[10px] text-slate-400">준비 중</span>}
             </NavLink>
           ))}
+          <NavLink
+            to="/guide"
+            className="mt-2 flex items-center rounded-lg border-t border-slate-100 px-3 py-2 pt-3 text-sm text-slate-500 hover:bg-slate-50 hover:text-blue-600"
+          >
+            사용 가이드
+          </NavLink>
         </nav>
       </aside>
       {/* 모바일 오버레이 */}
@@ -249,10 +255,37 @@ function Shell() {
 
         {/* 본문 */}
         <main className="flex-1 p-4 md:p-6" key={location.pathname + String(currentWorkspaceId)}>
+          {user!.is_demo && <DemoBanner />}
           <Outlet context={{ canWrite, role: current.role }} />
         </main>
       </div>
       <ToastHost />
+    </div>
+  )
+}
+
+
+
+/** 데모 체험 안내 배너 — 데모 계정일 때만 표시. 종료·가이드·회원가입 연결. */
+function DemoBanner() {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const { clear } = useAuthStore()
+  const { setCurrentWorkspace } = useWorkspaceStore()
+  const endDemo = () => {
+    queryClient.clear()
+    clear()
+    setCurrentWorkspace(null)
+    navigate('/')
+  }
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm" role="status">
+      <span className="font-medium text-amber-800">데모 체험 중 — 가상 샘플 데이터입니다</span>
+      <span className="text-xs text-amber-700">24시간 후 만료 · 파일 5개 · AI 30회 제한</span>
+      <span className="flex-1" />
+      <Link to="/guide" className="text-xs font-medium text-blue-600 hover:underline">사용 가이드</Link>
+      <Link to="/login?mode=register" className="text-xs font-medium text-blue-600 hover:underline">회원가입</Link>
+      <button type="button" onClick={endDemo} className="text-xs font-medium text-slate-500 hover:text-slate-700">데모 종료</button>
     </div>
   )
 }

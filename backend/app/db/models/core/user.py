@@ -1,7 +1,7 @@
 """users 테이블 — 사용자 계정."""
 import enum
 
-from sqlalchemy import Boolean, String
+from sqlalchemy import Boolean, DateTime, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -31,3 +31,6 @@ class User(Base, TimestampMixin):
     reset_token_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
     reset_token_expires_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # 원클릭 데모 계정 식별·만료 — 데모 제한 서버 강제용
+    is_demo: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
+    demo_expires_at: Mapped[object] = mapped_column(DateTime(timezone=True), nullable=True)

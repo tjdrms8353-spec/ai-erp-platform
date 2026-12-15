@@ -44,3 +44,4 @@ class UserResponse(BaseModel):
     display_name: str
     status: str
     workspaces: list[WorkspaceBrief] = []
+    is_demo: bool = False

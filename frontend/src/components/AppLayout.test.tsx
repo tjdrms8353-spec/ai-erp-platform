@@ -22,6 +22,7 @@ function renderApp(initialPath = '/app') {
       <MemoryRouter initialEntries={[initialPath]}>
         <Routes>
           <Route path="/" element={<Navigate to="/login-redirect" replace />} />
+          <Route path="/login" element={<Navigate to="/login-redirect" replace />} />
           <Route path="/login-redirect" element={<><LocationProbe />로그인 화면</>} />
           <Route path="/app" element={<AppLayout />}>
             <Route index element={<div>홈 본문</div>} />

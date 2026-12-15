@@ -78,6 +78,9 @@ def refresh_tokens(db: Session, refresh_token: str) -> TokenResponse:
     user = db.get(User, int(claims["sub"]))
     if not user or user.token_version != claims.get("tv"):
         raise AppError(detail="유효하지 않거나 폐기된 토큰입니다", code="TOKEN_REVOKED", status_code=401)
+    if getattr(user, "is_demo", False):
+        from app.services.demo import check_demo_user_active
+        check_demo_user_active(user)  # 만료 데모는 토큰 갱신도 차단 — 세션 연장 불가
     return issue_tokens(user)
 
 

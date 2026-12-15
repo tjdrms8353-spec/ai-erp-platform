@@ -13,6 +13,7 @@ export interface UserResponse {
   display_name: string
   status: string
   workspaces: WorkspaceBrief[]
+  is_demo?: boolean
 }
 
 export interface TokenResponse {

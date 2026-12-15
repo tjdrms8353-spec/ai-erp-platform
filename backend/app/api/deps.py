@@ -37,6 +37,9 @@ def get_current_user(
         raise AppError(detail="유효하지 않거나 폐기된 토큰입니다", code="TOKEN_REVOKED", status_code=401)
     if not user.is_active or user.status == UserStatus.DISABLED.value:
         raise AppError(detail="비활성화된 계정입니다", code="USER_DISABLED", status_code=403)
+    if user.is_demo:
+        from app.services.demo import check_demo_user_active
+        check_demo_user_active(user)  # 만료 데모 세션 차단
     return user
 
 

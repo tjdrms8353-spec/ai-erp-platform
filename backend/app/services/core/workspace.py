@@ -40,6 +40,8 @@ def seed_default_modules(db: Session, workspace: Workspace) -> None:
 def create_workspace(db: Session, user: User, name: str, ws_type: str,
                      industry: str | None = None, purpose: str | None = None) -> Workspace:
     """워크스페이스 생성 + 요청자를 owner로 등록 + 기본 모듈 시드."""
+    from app.services.demo import block_demo_restricted
+    block_demo_restricted(user, "워크스페이스 생성")  # 데모의 추가 워크스페이스 생성 차단 — 정리 범위 이탈 방지
     workspace = Workspace(
         name=name, type=ws_type, industry=industry, purpose=purpose, owner_id=user.id
     )
@@ -155,6 +157,9 @@ def update_member(db: Session, workspace: Workspace, actor: User,
 def create_invite(db: Session, workspace: Workspace, actor: User,
                   email: str, role: str) -> Invitation:
     """만료형 초대 링크 생성. MVP는 이메일 발송 없이 토큰(링크)을 반환한다."""
+    from app.services.demo import block_demo_restricted
+    block_demo_restricted(actor, "구성원 초대")
+
     # 이미 멤버인 이메일인지 확인
     existing_member = db.scalar(
         select(Membership)
@@ -209,6 +214,9 @@ def accept_invite(db: Session, user: User, token: str) -> tuple[Invitation, Work
 
     초대 이메일과 로그인 사용자 이메일이 일치해야 한다.
     """
+    from app.services.demo import block_demo_restricted
+    block_demo_restricted(user, "워크스페이스 초대 수락")
+
     invite = db.scalar(select(Invitation).where(Invitation.token == token))
     if not invite:
         raise NotFoundError("초대를 찾을 수 없습니다")

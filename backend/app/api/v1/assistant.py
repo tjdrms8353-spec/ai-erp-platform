@@ -212,6 +212,17 @@ def ask_question(
     응답 메시지는 pending으로 시작하며 상태는 messages 목록으로 조회한다.
     실제 처리 시점에 권한·모듈이 다시 검증된다.
     """
+    if current_user.is_demo:
+        from sqlalchemy import func, select as sa_select
+        from app.db.models.assistant import AssistantMessage
+        from app.services.demo import DEMO_MAX_AI_CALLS, _err
+        cnt = db.scalar(sa_select(func.count(AssistantMessage.id)).where(
+            AssistantMessage.workspace_id == membership.workspace_id,
+            AssistantMessage.role == "user")) or 0
+        if cnt >= DEMO_MAX_AI_CALLS:
+            raise _err(
+                f"데모 체험에서는 AI 비서를 최대 {DEMO_MAX_AI_CALLS}회까지 사용할 수 있습니다. 회원가입하면 제한 없이 사용할 수 있습니다",
+                "DEMO_AI_LIMIT", 429)
     conv = conversation_service.get_conversation(db, membership.workspace_id, current_user.id, conversation_id)
     if conv.status != "active":
         raise ValidationAppError("보관된 대화에는 질문할 수 없습니다. 대화를 다시 활성화해주세요")

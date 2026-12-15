@@ -6,11 +6,12 @@
 from fastapi import APIRouter
 
 from app.api.v1 import reviews  # noqa: F401
-from app.api.v1 import analysis, assistant, auth, b2b, b2c, files, health, invites, mapping, notifications, ocr, workspaces
+from app.api.v1 import analysis, assistant, auth, b2b, b2c, demo, files, health, invites, mapping, notifications, ocr, workspaces
 
 api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(health.router)
 api_router.include_router(auth.router)
+api_router.include_router(demo.router)
 api_router.include_router(workspaces.router)
 api_router.include_router(invites.router)
 api_router.include_router(b2b.router)

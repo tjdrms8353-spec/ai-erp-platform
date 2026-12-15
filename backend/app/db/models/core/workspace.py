@@ -24,6 +24,8 @@ class Workspace(Base, TimestampMixin):
     purpose: Mapped[str | None] = mapped_column(String(255), nullable=True)
     settings: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    # 데모 워크스페이스 식별 — 운영 데이터와 분리 표시·정리 대상 구분
+    is_demo: Mapped[bool] = mapped_column(default=False, server_default="0", nullable=False)
 
     owner = relationship("User", foreign_keys=[owner_id])
     memberships = relationship("Membership", back_populates="workspace")

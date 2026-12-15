@@ -1205,3 +1205,23 @@ PO-00001은 BRW-P2 5개가 미입고로 남아 전체 상태는 `partially_recei
 - backend 전체 회귀 436 passed / frontend 11 passed · build PASS / TiDB 비호환 SQL 0건
 - 사용자 실패 질문 2건 회귀: 미수금 답변 내부 식별자 미노출(템플릿 단위 검증) / "테스트상사라는 거래처를 등록해줘" 실제 Gemini 제안 생성·이름 복원·페이로드 무결성 PASS
 - S3 백엔드 mock 왕복 검증 PASS(실제 R2 연결은 계정 생성 후)
+
+
+## 2026-12-15 — 홈페이지·데모 로그인 통합 검증(로컬 실측)
+
+### 신규 기능 검증
+- 데모 백엔드 통합: 시드 데이터 정합성(사업 데모 거래처 3·매출 2·재고 2, 개인 데모 계좌 2), 타 데모 워크스페이스 접근 404(격리), IP 레이트 제한 429, 데모 초대 생성 차단 403, 잘못된 유형 422 — 전부 PASS
+- 데모 세션은 `is_demo=true`로 응답 표시, 제한은 서버 강제 — 우회 경로 없음 확인
+
+### 회귀
+- 백엔드 주요 회귀(test_files·test_auth·test_workspaces·test_assistant·test_migrations): **76 passed** — 기존 기능 영향 없음
+- test_migrations 3 passed — sqlite 마이그레이션 회귀 무결(경고의 UnicodeDecodeError는 cp949 콘솔 인코딩 문제로 테스트 결과와 무관)
+- 프론트엔드 테스트: **120 passed / 14 files**( 라우팅 변경으로 미인증 리다이렉트 기대값 `/login`→`/` 테스트 갱신 — 설계 변경 반영이며 제품 결함 아님)
+- production build: 성공 — vite 1.27초, GuidePage·DemoButtons 지연 청크 분리 정상
+- TypeScript 컴파일: 통과(빌드 과정에서 getMe 인수·가이드 컴포넌트 className 타입 오류 2건 발견·수정 — 작성 단계 미검출분, 배포 전 발견되어 정정)
+
+### 미검증
+- 운영 배포 후 데모 엔드포인트·홈페이지 라우팅 실측 — Git push·배포 승인 후 검증 필요
+- 데모 환경의 Gemini 실제 호출 표시 구분은 로컬 규칙 기반 확인 — 운영 확인 필요
+- 데모 전용 테스트(test_demo.py) **11 passed**: 시드 3종/격리/만료 401/refresh 차단/워크스페이스 생성 403/파일 상한 429/레이트 429/환경 수 상한 503/정리 격리 — 작성 과정에서 정리 로직 FK 실결함 1건·refresh 미차단 1건·워크스페이스 생성 미차단 1건을 발견·수정 후 통과
+- 전체 백엔드 회귀: **436 passed / 9 skipped / 14 deselected / 0 failed**(11분 05초) — 신규 데모 마이그레이션(demo_c3d4e5f6a7b8) 포함 스키마 회귀 무결. skip은 조건부(LLM 실환경 등), deselect는 real_llm 표시 분리

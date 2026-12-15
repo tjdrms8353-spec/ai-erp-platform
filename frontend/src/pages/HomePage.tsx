@@ -1,6 +1,6 @@
 /** 유형별 홈 — PERSONAL: 개인 생활 관리, SOLE_PROPRIETOR/COMPANY: 기업 업무 관리. */
 import { useQuery } from '@tanstack/react-query'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { listInventory, listPendingPurchases, listReceivables, listSales } from '@/api/b2b'
@@ -21,6 +21,40 @@ function useWsQuery<T>(key: string[], wsId: number, fn: () => Promise<T>) {
 
 /* ---------- 개인 홈 ---------- */
 
+
+/** 처음 사용하기 안내 카드 — 데이터가 비어있을 때 표시, 닫으면 localStorage에 기록.
+ * 과도한 팝업 대신 화면 상단의 얇은 카드로 제공한다. */
+function OnboardingCard({ type }: { type: string }) {
+  const key = `onboarding-dismissed-${type}`
+  const [dismissed, setDismissed] = useState(() => localStorage.getItem(key) === '1')
+  if (dismissed) return null
+  const close = () => {
+    localStorage.setItem(key, '1')
+    setDismissed(true)
+  }
+  const steps = type === 'PERSONAL'
+    ? ['계좌 메뉴에서 첫 계좌를 등록하세요', '수입·지출을 등록하면 분석에서 흐름을 확인할 수 있습니다', 'AI 비서에게 “이번 달 수입 지출 알려줘”라고 물어보세요']
+    : ['거래처 메뉴에서 첫 거래처를 등록하세요', '상품을 등록하고 매입·매출을 기록하세요', 'AI 비서에게 “현재 미수금은 얼마야?”라고 물어보세요', '문서 메뉴에서 영수증 OCR을 체험해 보세요']
+  return (
+    <div className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-sm font-semibold text-blue-800">처음 사용하기 — 이렇게 시작해 보세요</p>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs text-blue-900">
+            {steps.map((s) => <li key={s}>{s}</li>)}
+          </ol>
+          <Link to="/guide" className="mt-2 inline-block text-xs font-medium text-blue-600 hover:underline">
+            사용자 가이드에서 자세히 보기 →
+          </Link>
+        </div>
+        <button type="button" onClick={close} aria-label="안내 닫기" className="rounded p-1 text-blue-400 hover:bg-blue-100 hover:text-blue-600">
+          ✕
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function PersonalHome({ wsId }: { wsId: number }) {
   const balance = useWsQuery(['accounts', 'balance-summary'], wsId, getBalanceSummary)
   const recent = useWsQuery(['transactions', 'recent'], wsId, () => recentTransactions(5))
@@ -39,6 +73,7 @@ function PersonalHome({ wsId }: { wsId: number }) {
 
   return (
     <>
+      <OnboardingCard type="PERSONAL" />
       <PageHeader title="개인 홈" description="계좌 잔액과 최근 수입·지출, 할 일과 일정을 한눈에 봅니다." />
 
       {/* 잔액 요약 */}
@@ -177,6 +212,7 @@ function BusinessHome({ wsId }: { wsId: number }) {
 
   return (
     <>
+      <OnboardingCard type="BIZ" />
       <PageHeader title="업무 홈" description="매출·미수금·재고·발주 현황을 한눈에 봅니다." />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

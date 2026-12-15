@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 
 import { getMe, login, register } from '@/api/auth'
 import { ApiError } from '@/api/errors'
+import { DemoButtons } from '@/components/DemoButtons'
 import { useAuthStore } from '@/stores/useAuthStore'
 
 const inputCls =
@@ -12,7 +13,8 @@ const labelCls = 'mb-1 block text-sm font-medium text-slate-700'
 
 /** 로그인/회원가입 화면 — 로그인 성공 시 /app으로 이동. */
 export function AuthPage() {
-  const [mode, setMode] = useState<'login' | 'register'>('login')
+  const [params] = useSearchParams()
+  const [mode, setMode] = useState<'login' | 'register'>(params.get('mode') === 'register' ? 'register' : 'login')
   const { accessToken, user } = useAuthStore()
 
   if (accessToken && user) return <Navigate to="/app" replace />
@@ -34,9 +36,14 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-8">
       <div className="w-full max-w-md rounded-xl border bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-semibold text-slate-800">AI ERP Platform</h1>
+        <Link to="/" className="text-sm text-slate-400 hover:text-blue-600">← 서비스 소개</Link>
+        <h1 className="mt-1 text-xl font-semibold text-slate-800">AI ERP Platform</h1>
         <p className="mt-1 text-sm text-slate-500">{title}</p>
         {children}
+        <div className="mt-5 border-t border-slate-100 pt-4">
+          <p className="mb-2 text-center text-xs text-slate-500">또는 가입 없이 바로 체험</p>
+          <DemoButtons compact />
+        </div>
       </div>
     </div>
   )

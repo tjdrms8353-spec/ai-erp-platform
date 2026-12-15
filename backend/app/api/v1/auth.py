@@ -32,6 +32,7 @@ def _user_response(user, db: Session) -> UserResponse:
         display_name=user.display_name,
         status=user.status,
         workspaces=get_user_workspaces(db, user),
+        is_demo=bool(getattr(user, 'is_demo', False)),
     )
 
 

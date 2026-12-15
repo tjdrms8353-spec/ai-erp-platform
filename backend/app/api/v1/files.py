@@ -46,6 +46,9 @@ async def upload(
     db: Session = Depends(get_db),
 ):
     """파일 업로드 — 형식·시그니처·무결성·크기 검증, 워크스페이스 내 해시 중복 검사."""
+    if current_user.is_demo:
+        from app.services.demo import demo_file_count_check
+        demo_file_count_check(db, membership.workspace_id)
     uploaded, duplicate = await svc.upload_file_async(db, membership.workspace_id, current_user, file)
     res = FileResponse.model_validate(uploaded)
     res.duplicate = duplicate
