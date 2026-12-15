@@ -205,7 +205,9 @@ def _d(v):
 def _num(v):
     if v is None:
         return None
-    return int(v) if float(v) == int(float(v)) else float(v)
+    # 입고 items JSON 등에서 수량이 문자열('90.000')로 역직렬화되는 경우가 있어 float 경유로 정규화
+    f = float(v)
+    return int(f) if f == int(f) else f
 
 
 def build_rows(db: Session, ws: str) -> dict:

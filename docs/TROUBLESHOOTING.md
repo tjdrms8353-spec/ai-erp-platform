@@ -109,3 +109,12 @@
 2. 운영 실측 없이 "정상" 판단 금지
 3. 외부 서비스 문법(TiDB·R2)은 실제 호출로만 검증
 4. 보안 제약(삭제 차단·가명화)은 문서화하여 검증 기준과 일치
+
+## 16. 연동 API snapshots/latest 500 — 입고 JSON 문자열 수량 (2026-12-15)
+
+- **증상**: 운영에서 `GET /api/erp/v1/snapshots/latest` 500, capabilities는 정상
+- **원인 분석**: 운영 TiDB에 동일 SQL을 직접 실행 — 11개 쿼리 전부 정상(SQL 무관). 실제 코드 경로 재실행으로 traceback 확보
+- **실제 원인**: `_num()`이 `int(v)`를 먼저 시도 — 입고 `purchase_receipts.items` JSON에 수량이 Decimal 직렬화 결과인 문자열 `'90.000'`으로 저장되어 `int('90.000')` ValueError. sqlite 회귀는 문자열 수량 입고 데이터가 없어 미검출(제품 결함 — 데이터 형태 방어 부족)
+- **해결**: `_num`을 float 경유 정규화로 수정(문자열·Decimal·int 모두 처리) — API 계약 변경 없음
+- **검증**: 동일 형태 재현 회귀 테스트 2건 추가(test_integration_build_rows.py) — 입고 라인 수집·수치 정규화·JSON 직렬화 확인
+- **재발 방지**: JSON 컬럼 역직렬화 값은 타입이 보장되지 않음 — 수치 변환은 항상 float 경유

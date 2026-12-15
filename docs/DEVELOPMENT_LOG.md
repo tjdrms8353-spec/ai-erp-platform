@@ -2370,3 +2370,18 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 운영 실측 **14/14 PASS**: 비로그인 홈페이지/가이드/로그인 200, 데모 로그인 3종 201, is_demo 응답 표시, 멤버십 단일 격리, 시드 거래처 3건, 초대 차단 403, 워크스페이스 생성 차단 403, AI 질문 접수 201, 타 데모 워크스페이스 404, health/db 정상
 - 잔여 한계: 만료 데모 정리는 신규 데모 생성 시점에 실행(주기적 스케줄러 없음) — 만료 데모는 인증이 즉시 차단되므로 보안 영향 없으며 저장소 잔여만 후속 정리. 데모 기능 사용이 있는 한 자연 정리됨
 - 운영에 생성된 검증용 데모 3건은 24시간 후 자연 만료 — 인증 차단 후 다음 데모 생성 시 자동 정리
+
+## 2026-12-15 dayribbon 연동 ERP 측 준비·검증(독립 프로젝트)
+
+- 독립성 규칙 AGENTS.md 반영: 머지·폴더/저장소/DB/Render 통합·DB 교차 접근 금지, REST API 읽기 전용만 — DB 직접 연동 배제 이유는 독립 배포·장애 격리·접근 제한 강제
+- 연동 테스트 기업 생성: ws 180005 [TEST] 반도체제조 가상기업 — 운영 API 경유 거래처5/상품5/6개월 매출18·매입12·경비, 추세 계수 혼합, 완납/부분40%/미납, 매입입고→재고→출고 정합성. 시드 1차 실패(매입 품목 불일치 재고 부족)는 테스트 ws 한정 정리 후 전 품목 커버 매입으로 수정·재시드 성공
+- 토큰 발급: dayribbon-integration-test, ws 180005만 허용, 180일, 해시 저장 — 원문은 gitignore된 backend/.env.dayribbon-integration에만 보관
+- 운영 API 실측: 정상 200/미인증 401/오류 토큰 401/미허용 기업 404 PASS, capabilities 계약 일치. areas는 snapshot_id 필수(422는 계약상 정상)
+- **발견한 운영 결함**: snapshots/latest 500 — build_rows 내부 오류(실제 데이터). 연동 데이터 조회 차단 상태, 수정은 별도 승인 필요. dayribbon 실연동 착수는 수정 후 가능
+- 전달 지시서: docs/ERP_INTEGRATION_PACKAGE/DAYRIBBON_RUNBOOK.md
+
+## 2026-12-15 연동 snapshots/latest 500 수정
+
+- 원인 확정 경로: 운영 SQL 직접 실행(전부 정상) → 코드 경로 재실행으로 traceback 확보 — 추측 수정 배제 원칙 적용
+- 실제 원인: 입고 items JSON의 문자열 수량('90.000')을 _num이 int() 직접 변환 — ValueError. 수정: float 경유 정규화(계약 무변경)
+- 회귀: test_integration_build_rows.py 2건 추가 — 문자열 수량 재현, 전체 연동 테스트 통과
