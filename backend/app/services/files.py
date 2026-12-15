@@ -146,6 +146,9 @@ async def upload_file_async(db: Session, workspace_id: int, actor: User, upload:
         db.commit()
         return existing, True
 
+    from app.services.storage.quota import check_write_allowed
+    check_write_allowed(db, size)  # 무료 제공량 보호 — 용량·월간 쓰기 제한 초과 시 차단
+
     storage = get_storage()
     key = uuid.uuid4().hex  # 서버 생성 식별자 — 원본 파일명과 무관
     # 저장: 원자적 tmp→final(LocalStorage). 실패 시 예외 전파, 임시 파일은 저장소가 정리
@@ -156,7 +159,7 @@ async def upload_file_async(db: Session, workspace_id: int, actor: User, upload:
         uploader_id=actor.id,
         original_name=filename,
         storage_key=key,
-        storage_backend="local",
+        storage_backend=get_settings().storage_backend,
         mime_type=mime,
         extension=ext,
         size=size,
@@ -227,7 +230,10 @@ def get_file(db: Session, workspace_id: int, file_id: int) -> UploadedFile:
 
 def read_file_bytes(db: Session, workspace_id: int, file_id: int) -> tuple[UploadedFile, bytes]:
     file = _get(db, workspace_id, file_id)
-    storage = get_storage()
+    from app.services.storage import get_backend_by_name
+    from app.services.storage.quota import check_read_allowed
+    check_read_allowed()  # 월간 읽기 요청 자체 제한(근사치)
+    storage = get_backend_by_name(getattr(file, "storage_backend", "local") or "local")  # 파일 기록 백엔드로 읽기 — 전환 호환
     if not storage.exists(file.storage_key):
         raise _err("저장소에서 파일을 찾을 수 없습니다", "FILE_MISSING_IN_STORAGE", 404)
     return file, storage.open_read(file.storage_key)

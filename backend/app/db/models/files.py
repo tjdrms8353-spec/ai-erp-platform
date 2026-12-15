@@ -2,7 +2,7 @@
 
 AI 분석 결과(documents/ai_runs)와 파일 메타데이터는 분리한다(4단계-2 이후).
 """
-from sqlalchemy import BigInteger, ForeignKey, Index, String
+from sqlalchemy import UniqueConstraint, BigInteger, ForeignKey, Index, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -34,3 +34,19 @@ class UploadedFile(Base, TimestampMixin):
         Index("ix_uploaded_files_ws_sha256", "workspace_id", "sha256"),
         Index("ix_uploaded_files_ws_created", "workspace_id", "created_at"),
     )
+
+
+class StorageUsageCounter(Base):
+    """월간 저장소 요청 카운터 — 재시작 무관 영속적 근사치(자체 제한용)."""
+
+    __tablename__ = "storage_usage_counters"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    month: Mapped[str] = mapped_column(String(7), nullable=False)
+    count: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0)
+
+    __table_args__ = (
+        UniqueConstraint("kind", "month", name="uq_storage_usage_kind_month"),
+    )
+

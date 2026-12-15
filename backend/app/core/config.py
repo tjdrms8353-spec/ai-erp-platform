@@ -65,6 +65,10 @@ class Settings(BaseSettings):
     s3_access_key: str = ""
     s3_secret_key: str = ""
     s3_region: str = "auto"
+    # 저장소 무료 제공량 보호 — 총 용량·월간 요청 자체 제한(Cloudflare 실제 청구량과는 별개의 근사치)
+    storage_total_cap_gb: float = 8.0
+    storage_write_ops_monthly_limit: int = 500000
+    storage_read_ops_monthly_limit: int = 5000000
 
     # LLM 문서 분석(4단계-3) — 기본은 로컬 규칙 기반. 외부 Provider는 별도 승인 전 비활성
     llm_provider: str = "rules"

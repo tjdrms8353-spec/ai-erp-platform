@@ -2276,3 +2276,42 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 거래처 등록 실패 원인 확정: 가명화 휴리스틱이 업무 일반명사(거래처 등)까지 치환해 의도 파괴 — 업무 용어 화이트리스트 도입. 실제 Gemini로 "테스트상사라는 거래처를 등록해줘" 재검증: 제안 생성·이름 복원·페이로드 무결성 PASS
 - 전송 버튼 세로쓰기 수정(shrink-0 whitespace-nowrap), 외부 AI 안내 정확화
 - S3 호환 저장소 백엔드(s3.py) 구현 — SigV4 직접 서명, httpx만 사용, storage_backend=s3 시 활성. Cloudflare R2 무료 범위: 10GB/월·Class A 100만·Class B 1000만 작업, 송신 무료(공식 문서). 결제수단 등록 필요 여부는 계정 정책에 따라 달라 사용자 확인 필요
+
+## 2026-12-15 최종 반영(e4707ac) + R2 연결 절차 안내
+
+### Cloudflare R2 설정 절차(사용자 직접 — 계정 생성 필요)
+1. cloudflare.com 가입 → R2 메뉴에서 버킷 생성(예: ai-erp-files) — 무료 범위: 저장 10GB·Class A 100만/월·Class B 1000만/월·송신 무료. 결제수단 등록 요구 여부는 가입 과정에서 확인(초과 과금 방지를 위해 무료 범위 알림 설정 권장)
+2. R2 → Manage R2 API Tokens → 토큰 생성(읽기+쓰기, 해당 버킷 범위)
+3. Render 백엔드 환경변수 입력:
+   - STORAGE_BACKEND=s3
+   - S3_ENDPOINT=https://<계정ID>.r2.cloudflarestorage.com (대시보드에 표시)
+   - S3_BUCKET=<버킷명>
+   - S3_ACCESS_KEY=<토큰 Access Key>
+   - S3_SECRET_KEY=<토큰 Secret Key>
+4. 기존 local 파일 호환: 운영 Render는 ephemeral이라 재배포 시 어차피 유실 — 전환 시점 이후 업로드분만 R2에 저장. 로컬 개발 SQLite/local은 영향 없음
+5. 주의: 외부 저장소 연결 전까지 실제 기밀문서 업로드 금지(가상 문서만)
+
+## 2026-12-15 운영 실측 완료(e4707ac)
+- 10/11 PASS: 매출생성 페이로드 수정 확인(201), 3종 질문 자연어 답변+내부식별자 미노출, 거래처 제안→승인→등록·중복방지, 금액 표기
+- OCR: 파이프라인 completed까지 확인 — 한글 합성 이미지 인식 텍스트 비어있음(잔여 분석 과제 — 영어 OCR은 기존 정상)
+
+## 2026-12-15 R2 연결 준비 + 비용 제한 + 한국어 OCR 해결
+
+- .env.r2 생성(빈 값 — 사용자 입력 대기), .gitignore 등록 확인, Docker .env.* 제외 확인
+- 저장소 자체 제한 구현(quota.py): 총 용량 8GB(DB size 합계), 월간 쓰기 50만·읽기 500만 근사 제한 — 초과 시 STORAGE_CAPACITY/WRITE_OPS/READ_OPS_EXCEEDED 차단+사용자 안내. 애플리케이션 근사치이며 Cloudflare 실제 청구량과 다를 수 있음(대시보드 확인 필요) 명시
+- 읽기 경로 호환: 파일별 storage_backend 기록값으로 해석 — R2 전환 후에도 기존 local 파일 조회 가능. 업로드 시 실제 백엔드 기록하던 하드코딩 수정
+- 한국어 OCR 해결: 이전 '실패'는 검증 스크립트가 응답 필드명(full_text)을 잘못 읽은 오류 — 운영 실측 '테스트 문서 금액 10000' 정확 인식(신뢰도 96.2%). kor 언어팩 Dockerfile 포함 정상
+- 인증정보 입력 위치: backend/.env.r2 — S3_ENDPOINT, S3_ACCESS_KEY, S3_SECRET_KEY 3개 입력 후 실제 R2 검증 진행
+
+## 2026-12-15 R2 실제 연결 통합 검증 완료
+
+- 실제 R2 API 왕복 검증: PUT/GET/HEAD/DELETE + SHA256 무결성 전부 PASS(API 6회 사용) — SigV4 직접 서명이 실제 Cloudflare R2와 호환 확인
+- ERP 통합 10/10 PASS: R2 업로드/다운로드 무결성/미리보기/타 워크스페이스 404 차단/비인증 401/R2 파일 OCR/한국어 OCR completed("가상 세 금 계산서 5500")/OCR 참조 파일 삭제 409 차단(설계상 정상 — 증빙 보호)/미참조 파일 삭제 204/삭제 후 접근 404
+- 읽기 카운터 DB 영속화: storage_usage_counters 테이블(migration storage_a1b2c3d4e5f6) — 프로세스 재시작 무관 원자 증가, 재시작 시뮬레이션 누적 확인
+- 동시 업로드 용량 차단: 모의 임계값 4/4 동시 차단 PASS, 여유 시 허용 PASS
+- 잔여 객체 방지: DB 등록 실패 시 storage.delete 보상 삭제 구현 확인(기존), 업로드 후 실제 저장 검증 존재
+- 프로세스 재시작 후 유지: 검증 라운드별 별개 프로세스에서 동일 객체 지속 확인(R2 영속 특성)
+- 테스트 객체 정리: 버킷 내 테스트 객체 6건 키 확인 후 전량 삭제, 잔여 0건(버킷은 검증 전 비어있었음)
+- 확인된 설계 사항: 동일 해시 파일 중복 업로드 시 기존 파일 재사용(의도된 중복 방지), OCR 참조 파일은 삭제 차단(증빙 보호 정책)
+- 애플리케이션 자체 제한(8GB/50만/500만)은 근사치이며 Cloudflare 실제 청구량과 다름 — 정확한 사용량은 R2 대시보드 확인 필요
+- Render 적용 시 필요 환경변수: STORAGE_BACKEND=s3, S3_ENDPOINT, S3_BUCKET=ai-erp-storage, S3_ACCESS_KEY, S3_SECRET_KEY (미적용 — 별도 승인)
