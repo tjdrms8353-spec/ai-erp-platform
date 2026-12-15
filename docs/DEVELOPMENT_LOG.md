@@ -2323,3 +2323,10 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 운영 배포 시 마이그레이션은 자동 적용되지 않음 — Dockerfile 주석상 기존 운영 방식은 Render Shell에서 `alembic upgrade head` 수동 실행. 카운터 테이블은 미적용 상태여도 읽기 제한 검사 시 자체 생성되지 않으므로 배포 후 반드시 마이그레이션 실행 필요
 - 운영은 STORAGE_BACKEND 미설정(local 기본) 상태에서 정상 동작 유지 — R2 전환은 사용자가 Render 환경변수 등록 후 이루어짐
 - 운영 파일 유실 위험: Render ephemeral 특성상 재배포/재시작 시 local 업로드 파일은 유실됨(DB 기록만 잔존 가능) — R2 전환의 근거. 전환 후 신규 파일부터 영속화
+
+## 2026-12-15 운영 DB 마이그레이션 적용 완료
+
+- Render 무료 요금제는 Shell 미제공 — 로컬에서 .env.tidb의 root 관리 계정으로 ai_erp 대상 alembic upgrade head 실행(기존 운영 적용 방식과 동일)
+- storage_usage_counters 생성 확인, 기존 데이터(users 23/workspaces 41/files 5) 무변경, 앱 계정(ai_erp_app) 신규 테이블 읽기·쓰기 권한 정상
+- alembic/env.py 수정: DB 비밀번호의 % 문자가 configparser interpolation에서 오류를 일으키던 문제 — URL을 %%로 이스케이프해 설정하도록 수정(운영 적용의 전제 조건이었던 실제 버그)
+- .env.tidb.prod는 앱 전용 계정(CREATE 권한 없음) — 마이그레이션은 항상 관리 계정으로 실행 필요
