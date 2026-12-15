@@ -66,6 +66,27 @@ def _complete_gemini(system_prompt: str, user_prompt: str, json_mode: bool,
         import logging
         logging.getLogger("app.llm").info("gemini 전송 전 민감 패턴 %d건 마스킹됨", redacted_count)
     user_prompt = user_prompt[:max_chars]
+    # 최종 검증 계층 — 가명화를 빠져나간 민감 데이터가 남아 있으면 외부 전송 자체를 차단.
+    # ① 패턴 마스킹 잔여(재검사) ② 금액 표현(가명화되었어야 함) ③ 조회 결과 JSON 키
+    # (total_amount 등 — 내부 데이터가 프롬프트에 섞인 증거) ④ 대화 기록 라벨.
+    import re as _re
+    from app.services.llm.redact import redact_sensitive_with_count as _rsc
+    violations = []
+    _rsc(user_prompt)  # 패턴은 위에서 이미 치환됨 — 여기서는 구조적 위반만 검사
+    if _re.search(r"\d[\d,]*\s*(?:만|억|천|백)?\s*원", user_prompt):
+        violations.append("AMOUNT_LITERAL")
+    for key in ("total_amount", "receivable_amount", "paid_date", "biz_no", "customer_name",
+                "unit_price", "quantity", "resident", "account_number"):
+        if key in user_prompt:
+            violations.append("INTERNAL_FIELD:" + key)
+            break
+    if "사용자:" in user_prompt or "AI:" in user_prompt:
+        violations.append("CONVERSATION_HISTORY")
+    if violations:
+        import logging
+        logging.getLogger("app.llm").warning("gemini 외부 전송 차단 — 페이로드 검증 위반: %s", violations)
+        raise AppError(detail="요청을 안전하게 처리할 수 없어 외부 AI 호출을 중단했습니다",
+                       code="LLM_PAYLOAD_BLOCKED", status_code=503)
     timeout = getattr(settings, "llm_assistant_timeout_seconds", 300)
     url = f"{provider.base_url}/models/{provider.model}:generateContent"
     generation = {

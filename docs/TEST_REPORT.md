@@ -1200,3 +1200,8 @@ PO-00001은 BRW-P2 5개가 미입고로 남아 전체 상태는 `partially_recei
 - backend 전체 회귀 436 passed / write·execution·gemini focused 31 passed
 - 실제 Gemini E2E(가상 데이터): 조회 completed+내부답변 / 쓰기 제안·복원·승인전 미변경·승인후 등록 6/6 PASS
 - 외부 페이로드 감사: 실제 거래처명·금액·기업명 0건(전 호출 캡처 검사)
+
+## 2026-12-15 사용성 개선 검증
+- backend 전체 회귀 436 passed / frontend 11 passed · build PASS / TiDB 비호환 SQL 0건
+- 사용자 실패 질문 2건 회귀: 미수금 답변 내부 식별자 미노출(템플릿 단위 검증) / "테스트상사라는 거래처를 등록해줘" 실제 Gemini 제안 생성·이름 복원·페이로드 무결성 PASS
+- S3 백엔드 mock 왕복 검증 PASS(실제 R2 연결은 계정 생성 후)

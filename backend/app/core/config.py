@@ -59,6 +59,12 @@ class Settings(BaseSettings):
     ocr_max_text_chars: int = 200_000  # 추출 텍스트 최대 저장 크기
     ocr_render_dpi: int = 300
     storage_local_path: str = "./storage"
+    # S3 호환 객체 저장소(Cloudflare R2 등) — storage_backend=s3 일 때만 사용
+    s3_endpoint: str = ""
+    s3_bucket: str = ""
+    s3_access_key: str = ""
+    s3_secret_key: str = ""
+    s3_region: str = "auto"
 
     # LLM 문서 분석(4단계-3) — 기본은 로컬 규칙 기반. 외부 Provider는 별도 승인 전 비활성
     llm_provider: str = "rules"

@@ -15,4 +15,11 @@ def get_storage() -> StorageBackend:
     settings = get_settings()
     if settings.storage_backend == "local":
         return LocalStorage(settings.storage_local_path)
+    if settings.storage_backend == "s3":
+        from app.services.storage.s3 import S3StorageBackend
+        return S3StorageBackend(
+            endpoint=settings.s3_endpoint, bucket=settings.s3_bucket,
+            access_key=settings.s3_access_key, secret_key=settings.s3_secret_key,
+            region=getattr(settings, "s3_region", "auto") or "auto",
+        )
     raise RuntimeError(f"지원하지 않는 저장소 백엔드: {settings.storage_backend}")

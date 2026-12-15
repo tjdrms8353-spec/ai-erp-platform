@@ -23,6 +23,15 @@ _PERSON_TITLE = re.compile(r"(?<![가-힣])([가-힣]{2,4})(?=님|씨|대표|팀
 _OBJ_PARTICLE = re.compile(r"(?<![가-힣])([가-힣]{2,15})(?=을|를|에게|께)")
 
 
+
+# 업무 일반명사 — 의도를 결정하는 핵심 용어는 가명화하지 않는다(과잉 치환 시 의도 파괴)
+_BUSINESS_TERMS = {
+    "거래처", "고객", "공급처", "매출", "매입", "상품", "제품", "일정", "할일", "할 일",
+    "지출", "수입", "직원", "거래", "문서", "계좌", "예산", "재고", "알림", "메모",
+    "카테고리", "보고서", "미수금", "입금", "출금", "송금", "견적", "주문", "발주",
+}
+
+
 class Pseudonymizer:
     """요청 단위 가명화기 — 매핑은 서버 메모리에만 존재하며 외부로 나가지 않는다."""
 
@@ -33,6 +42,13 @@ class Pseudonymizer:
         # 워크스페이스 실제 엔티티 이름(거래처·상품) — 긴 이름부터 치환
         self._entities = sorted({n for n in (entity_names or []) if n and len(n) >= 2},
                                 key=len, reverse=True)
+
+    def _mask_particle_name(self, m) -> str:
+        """목적격 조사 앞 명사 가명화 — 단 업무 일반명사는 의도 유지를 위해 보존."""
+        word = m.group(1)
+        if word in _BUSINESS_TERMS:
+            return m.group(0)
+        return self._put(word, "이름")
 
     def _put(self, value: str, prefix: str) -> str:
         for ph, v in self._map.items():
@@ -52,7 +68,7 @@ class Pseudonymizer:
                 out = out.replace(name, self._put(name, "거래처"))
         out = _ORG_SUFFIX.sub(lambda m: self._put(m.group(0), "거래처"), out)
         out = _PERSON_TITLE.sub(lambda m: self._put(m.group(1), "이름"), out)
-        out = _OBJ_PARTICLE.sub(lambda m: self._put(m.group(1), "이름"), out)
+        out = _OBJ_PARTICLE.sub(self._mask_particle_name, out)
         out = _AMOUNT.sub(lambda m: self._put(m.group(0), "금액"), out)
         out = _QUOTED.sub(lambda m: self._put(m.group(1), "이름"), out)
         return out

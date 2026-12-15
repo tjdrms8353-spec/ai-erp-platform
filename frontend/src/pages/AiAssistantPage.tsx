@@ -178,7 +178,7 @@ export default function AiAssistantPage() {
 
       {providerQuery.data && !['ollama', 'rules', 'mock'].includes(providerQuery.data.provider) && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          외부 AI({providerQuery.data.provider})가 활성화되어 있습니다. 대화 내용과 조회 결과 일부가 외부 AI 서비스로 전송될 수 있으며,
+          외부 AI({providerQuery.data.provider})가 활성화되어 있습니다. 명령 해석에 필요한 가명화된 질문 구조만 전송되며 조회 결과·대화 기록·문서 원문은 전송되지 않습니다.
           민감 패턴은 서버에서 마스킹합니다. 무료 이용 시 전송 데이터가 제공사의 제품 개선에 사용될 수 있으므로 기밀 정보는 입력하지 마세요.
         </div>
       )}
@@ -459,7 +459,7 @@ function MessageComposer({ value, onChange, disabled, sending, maxLength, onSubm
           aria-label="AI 비서 질문 입력"
           className="w-full resize-none rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:bg-slate-50"
         />
-        <Button onClick={onSubmit} disabled={!canSend} aria-label="질문 전송">
+        <Button onClick={onSubmit} disabled={!canSend} aria-label="질문 전송" className="shrink-0 whitespace-nowrap">
           {sending ? '전송 중…' : '질문'}
         </Button>
       </div>

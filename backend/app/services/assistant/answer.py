@@ -131,43 +131,93 @@ def validate_answer_numbers(answer: str, facts: FactsTable) -> tuple[bool, list[
     return not violations, violations
 
 
+TOOL_DISPLAY_NAMES = {
+    "b2b_sales_overview": "매출 현황", "b2b_sales_list": "매출 내역", "b2b_receivables_overview": "미수금 현황",
+    "b2b_receivables_list": "미수금 내역", "b2b_purchases_overview": "매입 현황", "b2b_purchases_list": "매입 내역",
+    "b2b_inventory_list": "재고 현황", "b2b_customer_list": "거래처 목록",
+    "b2c_income_expense_summary": "수입·지출 요약", "b2c_transaction_list": "수입·지출 내역",
+    "b2c_account_balance": "계좌 잔액", "b2c_asset_summary": "자산 요약",
+    "b2c_schedule_list": "일정", "b2c_todo_list": "할 일", "b2c_budget_status": "예산 현황",
+    "common_notification_list": "알림", "common_document_list": "문서", "common_file_list": "파일",
+    "common_member_list": "멤버", "common_audit_log": "변경 이력",
+}
+# 금액 라벨 — 내부 키를 사용자 표현으로 변환
+KEY_LABELS = {
+    "total_amount": "합계 금액", "receivable_total": "미수금 합계", "receivable_amount": "미수금",
+    "income_total": "수입 합계", "expense_total": "지출 합계", "net_income": "순수입(수입-지출)",
+    "asset_total": "자산 합계", "card_balance_total": "카드 부채 합계", "count": "건수",
+    "balance": "잔액", "quantity": "수량", "total": "합계",
+    "paid_total": "수금 완료", "unpaid_total": "미수금",
+}
+
+
+def _fmt_amount(value: float) -> str:
+    return f"{int(round(value)):,}원"
+
+
 def template_answer(question: str, envelopes: list, facts: FactsTable, period_labels: list[str]) -> str:
-    """검증 실패·LLM 불가 시 사용하는 서버 결정적 답변 — 수치는 facts에서만 인용."""
+    """서버 결정적 답변 — 내부 식별자 없이 사용자 친화적으로. 수치는 facts에서만 인용.
+
+    - 도구 코드·DB 컬럼명 등 개발 식별자는 표시하지 않는다.
+    - 데이터 없음과 금액 0원을 구분한다(empty 플래그 기준).
+    """
     period_text = ", ".join(sorted(set(p for p in period_labels if p))) or "전체 기간"
-    lines = [f"조회 결과를 정리해 드립니다(기간: {period_text})."]
-    empty_all = True
+    lines = [f"{period_text} 기준으로 조회했습니다."]
+    sections = []
+    any_data = False
     for env in envelopes:
         empty = env.empty if hasattr(env, "empty") else env.get("empty", True)
         code = env.tool_code if hasattr(env, "tool_code") else env.get("tool_code", "")
+        name = TOOL_DISPLAY_NAMES.get(code, "조회 결과")
+        data = env.data if hasattr(env, "data") else env.get("data", {})
         if empty:
-            lines.append(f"- {code}: 해당 기간에 조회된 데이터가 없습니다.")
-        else:
-            empty_all = False
-    if empty_all:
-        return "\n".join(lines)
-    # 핵심 수치 상위 일부만 — 라벨 경로의 마지막 키를 한국어 간단 라벨로 표시
-    seen = set()
-    shown = 0
-    key_labels = {
-        "total_amount": "합계 금액", "receivable_total": "미수금 합계", "income_total": "수입 합계",
-        "expense_total": "지출 합계", "net_income": "순수입", "asset_total": "자산 합계",
-        "card_balance_total": "카드 부채 합계", "count": "건수",
-    }
-    for path, value in facts.labeled:
-        key = path.split(".")[-1]
-        label = key_labels.get(key)
-        if not label or (label, value) in seen:
+            sections.append(f"[{name}] 해당 기간에 데이터가 없습니다.")
             continue
-        seen.add((label, value))
-        if key == "count":
-            lines.append(f"- {label}: {int(value)}건")
-        else:
-            lines.append(f"- {label}: {int(value):,}원")
-        shown += 1
-        if shown >= 8:
-            break
-    lines.append("자세한 내용은 아래 조회 결과와 출처 화면에서 확인할 수 있습니다.")
-    return "\n".join(lines)
+        any_data = True
+        parts = []
+        # 핵심 수치 — 라벨 매핑이 있는 주요 값만(중복 제거)
+        seen = set()
+        for path, value in facts.labeled:
+            key = path.split(".")[-1]
+            label = KEY_LABELS.get(key)
+            if not label or (label, value) in seen:
+                continue
+            seen.add((label, value))
+            if key in ("count",):
+                parts.append(f"{label} {int(value)}건")
+            elif key == "quantity":
+                parts.append(f"{label} {value:,.1f}")
+            else:
+                parts.append(f"{label} {_fmt_amount(value)}")
+            if len(parts) >= 5:
+                break
+        # 행 목록 요약 — 첫 몇 건의 이름·금액만(있을 때)
+        rows = []
+        if isinstance(data, dict):
+            for k in ("items", "rows", "list"):
+                if isinstance(data.get(k), list):
+                    rows = data[k][:5]
+                    break
+        row_lines = []
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            nm = row.get("customer_name") or row.get("supplier_name") or row.get("product_name")                 or row.get("name") or row.get("title") or row.get("doc_no") or ""
+            amt = row.get("total_amount") or row.get("receivable_amount") or row.get("amount")
+            try:
+                amt_txt = f" {_fmt_amount(float(amt))}" if amt is not None else ""
+            except (TypeError, ValueError):
+                amt_txt = ""
+            if nm:
+                row_lines.append(f"  · {nm}{amt_txt}")
+        body = chr(10).join(row_lines[:5])
+        head = f"[{name}] " + (", ".join(parts) if parts else "조회되었습니다.")
+        sections.append(head + (chr(10) + body if body else ""))
+    if not any_data and sections:
+        lines.append("표시할 데이터가 없습니다. 다른 기간이나 조건으로 질문해 보세요.")
+    lines.extend(sections)
+    lines.append("자세한 내용은 해당 업무 화면에서 확인하실 수 있습니다.")
+    return chr(10).join(lines)
 
 
 def generate_answer(question: str, envelopes: list, period_labels: list[str],
