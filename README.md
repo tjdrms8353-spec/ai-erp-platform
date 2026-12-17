@@ -1,10 +1,53 @@
+<div align="center">
+
 # AI ERP Platform
 
-> AI 비서와 사용자 승인 기반 자동화를 결합한 개인·개인사업자·기업용 업무 관리 플랫폼
+**AI가 제안하고, 사람이 승인하는 안전한 업무 자동화**<br>
+개인·개인사업자·기업을 위한 AI 비서 기반 업무 관리 플랫폼 — 자연어 조회·OCR·승인 기반 자동화·외부 ERP 연동 API
 
-**서비스 접속**: https://ai-erp-frontend-nj1j.onrender.com — 회원가입 없이 **원클릭 데모**로 즉시 체험할 수 있습니다
-**백엔드 API**: https://ai-erp-platform.onrender.com · **저장소**: https://github.com/tjdrms8353-spec/ai-erp-platform
-**개발자 포트폴리오**: https://song-seonggeun-portfolio.netlify.app/
+[![Service](https://img.shields.io/website?url=https%3A%2F%2Fai-erp-frontend-nj1j.onrender.com&style=flat-square&label=Service&up_message=online&up_color=2EF2C4&down_message=offline&logo=render)](https://ai-erp-frontend-nj1j.onrender.com)
+[![Backend API](https://img.shields.io/website?url=https%3A%2F%2Fai-erp-platform.onrender.com%2Fapi%2Fv1%2Fhealth&style=flat-square&label=Backend%20API&up_message=online&up_color=3D8BFF&down_message=offline&logo=fastapi)](https://ai-erp-platform.onrender.com/api/v1/health)
+[![Last Commit](https://img.shields.io/github/last-commit/tjdrms8353-spec/ai-erp-platform?style=flat-square&color=2EF2C4)](https://github.com/tjdrms8353-spec/ai-erp-platform/commits/main)
+[![Repo Size](https://img.shields.io/github/repo-size/tjdrms8353-spec/ai-erp-platform?style=flat-square&color=8B7BFF)](https://github.com/tjdrms8353-spec/ai-erp-platform)
+[![Top Language](https://img.shields.io/github/languages/top/tjdrms8353-spec/ai-erp-platform?style=flat-square&color=FFC857)](https://github.com/tjdrms8353-spec/ai-erp-platform)
+[![Languages](https://img.shields.io/github/languages/count/tjdrms8353-spec/ai-erp-platform?style=flat-square&color=FFC857)](https://github.com/tjdrms8353-spec/ai-erp-platform)
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![TiDB](https://img.shields.io/badge/TiDB%20Cloud-CC0000?style=for-the-badge&logo=tidb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Tesseract](https://img.shields.io/badge/Tesseract%20OCR-4B8BBE?style=for-the-badge&logo=tesseract&logoColor=white)
+![Cloudflare R2](https://img.shields.io/badge/Cloudflare%20R2-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
+
+![Tests](https://img.shields.io/badge/Backend%20Tests-453%20passed-2EF2C4?style=flat-square)
+![OCR](https://img.shields.io/badge/OCR-Korean%20%C2%B7%20Internal-3D8BFF?style=flat-square)
+![Privacy](https://img.shields.io/badge/AI%20Privacy-Pseudonymized-8B7BFF?style=flat-square)
+![Integration](https://img.shields.io/badge/ERP%20API-Read--only%20REST-FF6B81?style=flat-square)
+
+### [Live Demo — ai-erp-frontend-nj1j.onrender.com](https://ai-erp-frontend-nj1j.onrender.com) · 회원가입 없이 원클릭 데모
+
+### [Developer Portfolio — song-seonggeun-portfolio.netlify.app](https://song-seonggeun-portfolio.netlify.app/)
+
+</div>
+
+---
+
+## Overview
+
+AI 비서가 조회·등록을 **제안**하고 사용자가 **승인**해야만 실행되는 구조로, 자동화의 편의와 데이터 안전을 동시에 확보한 업무 관리 플랫폼입니다. 실제 업무 데이터는 외부 AI에 전송되지 않는 구조적 보호 설계가 핵심입니다.
+
+| 항목 | 내용 |
+|---|---|
+| 서비스 주소 | **https://ai-erp-frontend-nj1j.onrender.com** (Render) |
+| 백엔드 API | https://ai-erp-platform.onrender.com |
+| 개발자 | 송성근 — 1인 기획·설계·개발·배포 · [포트폴리오](https://song-seonggeun-portfolio.netlify.app/) |
+| 개발 기간 | 2026. 11. 24 기획 시작 — 2026. 12. 15 운영 배포, 현재 운영 중 |
+| 핵심 스택 | FastAPI · React · TiDB Cloud · Gemini · Tesseract OCR · Cloudflare R2 |
+| 구성 | AI 비서(승인 기반) → B2C 가계부 → B2B 매출·매입·재고 → OCR 문서 → 외부 연동 API |
 
 ---
 
