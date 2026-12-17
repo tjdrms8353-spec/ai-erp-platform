@@ -2385,3 +2385,12 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 원인 확정 경로: 운영 SQL 직접 실행(전부 정상) → 코드 경로 재실행으로 traceback 확보 — 추측 수정 배제 원칙 적용
 - 실제 원인: 입고 items JSON의 문자열 수량('90.000')을 _num이 int() 직접 변환 — ValueError. 수정: float 경유 정규화(계약 무변경)
 - 회귀: test_integration_build_rows.py 2건 추가 — 문자열 수량 재현, 전체 연동 테스트 통과
+
+## 2026-12-15 연동 API 운영 최종 검증 완료 (92abd82 배포)
+
+- 배포 지연 확인 교훈: Render 무료 빌드 35분+ 소요 — 구버전 응답 기간에 코드 경로를 운영 DB 직접 실행으로 분리 검증해 배포 완료 후 즉시 확정
+- 운영 실측 전부 PASS: snapshots/latest 200·snapshot_id 발급, areas 계약 구조(latest에 행 없음·areas로 조회), capabilities available 5/partial 9/unsupported 18 = 기존 문서 일치
+- 정합성: 매출 orders 18·order_lines 18·purchase_orders 12·receipts 30·cash_flow 18, 미수금 84,502,000원 ERP 업무 API와 정확히 일치, 재고 수량 정밀도 유지(소수 손실 없음)
+- 변경 갱신: 신규 매출 90001 등록·확정·출고·부분입금 50% 후 다음 스냅샷에 즉시 반영(orders 19·미수금 잔여 330,000원) — 실시간 반영 구조 확인. 취소 409는 출고·입금 후 취소 불가인 정상 업무 규칙(해당 매출은 유효 테스트 데이터로 유지)
+- 인증·제어: 만료·폐기 임시 토큰 401 확인 후 정리, 미허용 기업 404, 감사 로그 적재 확인, dayribbon 토큰 유지
+- 시드 변경으로 미수금·매출 수치는 검증 시점 기준 — dayribbon 측은 ERP 업무 API 대조 없이 연동 응답 자체를 기준으로 사용

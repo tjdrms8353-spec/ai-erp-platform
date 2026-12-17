@@ -12,7 +12,7 @@
 | 경로 | 실측 |
 |---|---|
 | GET `/api/erp/v1/capabilities?company_id=180005` | 200 — `datasets` 키에 영역별 status(available/partial/unsupported)·date_basis |
-| GET `/api/erp/v1/snapshots/latest?company_id=180005` | **500 발생 — ERP 측 결함(아래 §5)**. 정상 시 스냅샷 생성·`snapshot_id` 반환(TTL 600초, DB 영속) |
+| GET `/api/erp/v1/snapshots/latest?company_id=180005` | 200 — 스냅샷 생성·`snapshot_id` 반환(TTL 600초, DB 영속). 응답에 데이터 행은 없음 — areas로 조회 |
 | GET `/api/erp/v1/areas/{area_key}?company_id=180005&snapshot_id=<id>` | snapshot_id **필수**(없으면 422). 먼저 snapshots/latest 호출이 순서 |
 
 ## 3. 테스트 데이터 구성(운영 API로 실제 등록)
@@ -24,8 +24,11 @@
 - capabilities 응답 계약 일치(snapshot_supported, TTL 600초, latest-only)
 - 감사 로그·요청 횟수 제한·토큰 해시 저장·만료/폐기 구조는 기존 회귀 검증 유지(10건 멱등 통과 이력)
 
-## 5. 미해결 결함(별도 승인 후 수정 필요)
-- `snapshots/latest`가 운영에서 500 — build_rows가 실제 다개월 데이터 처리 중 내부 오류. areas는 snapshot_id가 필요해 현재 연동 데이터 조회가 차단된 상태. **수정 전까지 dayribbon 측 실연동 착수 불가**
+## 5. 운영 검증 완료(2026-12-15, 커밋 92abd82)
+- 이전 500 결함(입고 JSON 문자열 수량 변환 오류) 수정·배포 완료 — 운영 실측 snapshots/latest 200
+- 실측 정합성: 매출 orders 18건 정확, 미수금 합계 84,502,000원이 ERP 업무 API와 정확히 일치, 재고 수량 정밀도 유지, cash_flow 18건
+- 업무 변경 반영: 신규 매출 등록 후 다음 snapshots/latest 호출에 즉시 반영(18→19건) 확인 — latest 호출마다 신규 스냅샷 즉시 생성되며 TTL 600초는 스냅샷 자체의 유효기간. 갱신은 주기적 latest 호출로 충분
+- **dayribbon 측 실연동 착수 가능 상태**
 
 ## 6. dayribbon 측 후속 검증(결함 수정 후)
 어댑터 확인 → 운영 API 연결 → 스냅샷 수신 → BI 수치 비교 → 변경 후 갱신(TTL 600초 이내 캐시 — 갱신은 신규 snapshots/latest 호출) → 통합 분석 → 연결 실패 시 dayribbon 기존 기능 유지. 실패를 가짜 데이터로 위장 금지, 기업별 접근 제한 유지.

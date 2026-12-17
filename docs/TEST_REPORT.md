@@ -1234,3 +1234,9 @@ PO-00001은 BRW-P2 5개가 미입고로 남아 전체 상태는 `partially_recei
 - 운영 실측 **14/14 PASS**: 비로그인 홈페이지/가이드/로그인 200, 데모 로그인 3종 201, is_demo 응답 표시, 멤버십 단일 격리, 시드 거래처 3건, 초대 차단 403, 워크스페이스 생성 차단 403, AI 질문 접수 201, 타 데모 워크스페이스 404, health/db 정상
 - 잔여 한계: 만료 데모 정리는 신규 데모 생성 시점에 실행(주기적 스케줄러 없음) — 만료 데모는 인증이 즉시 차단되므로 보안 영향 없으며 저장소 잔여만 후속 정리. 데모 기능 사용이 있는 한 자연 정리됨
 - 운영에 생성된 검증용 데모 3건은 24시간 후 자연 만료 — 인증 차단 후 다음 데모 생성 시 자동 정리
+
+## 2026-12-15 — 연동 API 운영 결함 수정 및 최종 검증
+
+- 결함 수정 회귀: test_integration_build_rows.py 2건(입고 JSON 문자열 수량 재현) 추가, 백엔드 전체 **449 passed / 0 failed**
+- 운영 실측(92abd82 배포 후): snapshots/latest 200·areas 200·정합성(미수금 84,502,000원 ERP 일치)·변경 즉시 반영·만료/폐기 401·미허용 기업 404·감사 로그 — 전부 PASS
+- capabilities 32영역: available 5(products/customers/suppliers/inventory_movements/receivables)·partial 9·unsupported 18 — 문서와 일치
