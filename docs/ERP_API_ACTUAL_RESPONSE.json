@@ -1,7 +1,7 @@
 {
- "note": "실제 API 응답 비식별 예시(개발 DB 가상 데이터, generated_data=true). 토큰 값은 포함하지 않음 — 인증은 Authorization: Bearer <연동 클라이언트 토큰>",
+ "note": "실제 API 응답 비식별 예시(개발 DB 가상 데이터, generated_data=true). 토큰 값은 포함하지 않음 — 인증은 Authorization: Bearer <연동 클라이언트 토큰>. 2026-12-17 데이터 완성도 보완 후 로컬 재캡처(available 10·partial 4·unsupported 18)",
  "base_url": "/api/erp/v1",
- "captured": "2026-12-11",
+ "captured": "2026-12-17",
  "company_id_example": 28,
  "capabilities": {
   "schema_version": "1.0",
@@ -11,7 +11,7 @@
   "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
   "snapshot_supported": true,
   "snapshot_scope": "persistent database snapshot, TTL 600s — latest-only, no historical reconstruction",
-  "latest_as_of": "2026-12-11",
+  "latest_as_of": "2026-12-17",
   "datasets": {
    "products": {
     "status": "available",
@@ -26,25 +26,25 @@
     "date_basis": "snapshot"
    },
    "orders": {
-    "status": "partial",
+    "status": "available",
     "area": "orders",
     "priority": "P0",
     "date_basis": "confirmation_date",
-    "note": "우리 ERP는 주문/확정 통합 구조 — 확정일=issue_date, 견적=quotation"
+    "note": "우리 ERP는 주문/확정 통합 구조 — 확정일=issue_date, 견적=quotation. total_amount는 부가세 포함, 라인 금액은 공급가 기준"
    },
    "order_lines": {
-    "status": "partial",
+    "status": "available",
     "area": "orders",
     "priority": "P0",
     "date_basis": "parent_order",
-    "note": "라인별 출고 추적 없음 — remaining_qty=ordered_qty"
+    "note": "출고는 주문 단위 — 출고 시 전 라인 전량 납품으로 remaining/delivered를 실제 상태로 제공"
    },
    "deliveries": {
-    "status": "partial",
+    "status": "available",
     "area": "orders",
     "priority": "P0",
     "date_basis": "delivery_date",
-    "note": "라인별 배송 없음 — 매출 shipped_at 기준 주문 단위만"
+    "note": "주문 단위 출고를 라인별로 전개 — delivered_qty=ordered_qty(전량 출고 구조)"
    },
    "suppliers": {
     "status": "available",
@@ -60,11 +60,11 @@
     "note": "자재/상품 구분 없음 — material_id는 상품 ID로 대체(partial)"
    },
    "inventory": {
-    "status": "partial",
+    "status": "available",
     "area": "purchasing_inventory_bom",
     "priority": "P0",
     "date_basis": "snapshot",
-    "note": "예약 재고 개념 없음 — reserved_qty=0"
+    "note": "예약 재고 개념이 없는 ERP라 reserved_qty=0이 실제 값 — material_id는 상품 ID"
    },
    "bom": {
     "status": "unsupported",
@@ -80,10 +80,11 @@
     "note": "헤더+라인 목록 제공 — 다중 자재 발주는 lines로 표시"
    },
    "receipts": {
-    "status": "partial",
+    "status": "available",
     "area": "purchasing_inventory_bom",
     "priority": "P0",
-    "date_basis": "received_date"
+    "date_basis": "received_date",
+    "note": "실제 입고는 라인 전개로 수량 제공 — expected는 발주 잔량 기반 예정으로 상태 구분"
    },
    "inventory_opening": {
     "status": "unsupported",
@@ -222,14 +223,198 @@
   "source": "erp",
   "generated_data": true,
   "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
-  "snapshot_id": "snap-39ebc12a675d47a4a0732b8e",
-  "as_of_date": "2026-12-11",
+  "snapshot_id": "snap-eff1b7d3768d4cf4a96c875e",
+  "as_of_date": "2026-12-17",
   "version": 1,
   "observed_from": null,
-  "observed_to": "2026-12-11",
+  "observed_to": "2026-12-17",
   "forecast_from": null,
   "forecast_to": null,
-  "generated_at": "2026-12-11T00:22:56.648262+09:00"
+  "generated_at": "2026-12-17T14:18:38.712513+09:00"
+ },
+ "area_example_orders": {
+  "area_key": "orders",
+  "records": [
+   {
+    "dataset_id": "products",
+    "product_id": "31",
+    "sku": "E2F-P1",
+    "product_name": "E2F상품",
+    "unit": "개",
+    "unit_price": 100000,
+    "cost_krw": 50000,
+    "safety_stock_qty": 0,
+    "is_active": true
+   },
+   {
+    "dataset_id": "products",
+    "product_id": "32",
+    "sku": "E2F-S1",
+    "product_name": "E2F서비스",
+    "unit": "개",
+    "unit_price": 50000,
+    "cost_krw": null,
+    "safety_stock_qty": 0,
+    "is_active": true
+   },
+   {
+    "dataset_id": "customers",
+    "customer_id": "25",
+    "customer_name": "E2F고객사",
+    "biz_no": null,
+    "ceo": null,
+    "email": null,
+    "phone": null
+   },
+   {
+    "dataset_id": "customers",
+    "customer_id": "27",
+    "customer_name": "E2F겸용",
+    "biz_no": null,
+    "ceo": null,
+    "email": null,
+    "phone": null
+   },
+   {
+    "dataset_id": "orders",
+    "order_id": "26",
+    "customer_id": "25",
+    "customer_name": "E2F고객사",
+    "doc_no": "S-00001",
+    "confirmation_date": "2026-12-03",
+    "confirmed": true,
+    "currency": "KRW",
+    "status": "completed",
+    "total_amount": 3300000,
+    "supply_amount": 3000000,
+    "tax_amount": 300000,
+    "order_date": "2026-12-03",
+    "promised_delivery_date": null,
+    "scenario_status": "historical"
+   },
+   {
+    "dataset_id": "orders",
+    "order_id": "27",
+    "customer_id": "25",
+    "customer_name": "E2F고객사",
+    "doc_no": "S-00002",
+    "confirmation_date": "2026-12-03",
+    "confirmed": true,
+    "currency": "KRW",
+    "status": "confirmed",
+    "total_amount": 1099890,
+    "supply_amount": 999900,
+    "tax_amount": 99990,
+    "order_date": "2026-12-03",
+    "promised_delivery_date": null,
+    "scenario_status": "historical"
+   },
+   {
+    "dataset_id": "order_lines",
+    "order_line_id": "26",
+    "order_id": "26",
+    "product_id": "31",
+    "product_name": "E2F상품",
+    "ordered_qty": 30,
+    "remaining_qty": 0,
+    "delivered_qty": 30,
+    "unit_price": 100000,
+    "line_amount": 3000000,
+    "currency": "KRW",
+    "unit": "개"
+   },
+   {
+    "dataset_id": "order_lines",
+    "order_line_id": "27",
+    "order_id": "27",
+    "product_id": "31",
+    "product_name": "E2F상품",
+    "ordered_qty": 9999,
+    "remaining_qty": 9999,
+    "delivered_qty": 0,
+    "unit_price": 100,
+    "line_amount": 999900,
+    "currency": "KRW",
+    "unit": "개"
+   },
+   {
+    "dataset_id": "deliveries",
+    "delivery_id": "26-26",
+    "order_id": "26",
+    "order_line_id": "26",
+    "delivery_date": "2026-12-03",
+    "delivered_qty": 30,
+    "status": "delivered",
+    "note": "주문 단위 출고를 라인으로 전개"
+   },
+   {
+    "dataset_id": "deliveries",
+    "delivery_id": "30-30",
+    "order_id": "30",
+    "order_line_id": "30",
+    "delivery_date": "2026-12-03",
+    "delivered_qty": 1,
+    "status": "delivered",
+    "note": "주문 단위 출고를 라인으로 전개"
+   }
+  ],
+  "pagination": {
+   "offset": 0,
+   "limit": 500,
+   "total_filtered": 18,
+   "has_more": false,
+   "next_offset": null
+  },
+  "metadata": {
+   "schema_version": "1.0",
+   "company_id": "28",
+   "source": "erp",
+   "generated_data": true,
+   "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
+   "snapshot_id": "snap-eff1b7d3768d4cf4a96c875e",
+   "as_of_date": "2026-12-17",
+   "datasets": {
+    "products": {
+     "status": "available",
+     "total_filtered": 3,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "snapshot"
+    },
+    "customers": {
+     "status": "available",
+     "total_filtered": 2,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "snapshot"
+    },
+    "orders": {
+     "status": "available",
+     "total_filtered": 4,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "confirmation_date",
+     "note": "우리 ERP는 주문/확정 통합 구조 — 확정일=issue_date, 견적=quotation. total_amount는 부가세 포함, 라인 금액은 공급가 기준"
+    },
+    "order_lines": {
+     "status": "available",
+     "total_filtered": 6,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "parent_order",
+     "note": "출고는 주문 단위 — 출고 시 전 라인 전량 납품으로 remaining/delivered를 실제 상태로 제공"
+    },
+    "deliveries": {
+     "status": "available",
+     "total_filtered": 3,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "delivery_date",
+     "note": "주문 단위 출고를 라인별로 전개 — delivered_qty=ordered_qty(전량 출고 구조)"
+    }
+   }
+  },
+  "note_trimmed": "데이터셋별 2건씩만 수록(비식별 예시)"
  },
  "area_example_purchasing": {
   "area_key": "purchasing_inventory_bom",
@@ -267,19 +452,127 @@
     "is_active": true
    },
    {
-    "dataset_id": "materials",
-    "material_id": "33",
-    "material_name": "비활성용",
+    "dataset_id": "inventory",
+    "material_id": "31",
+    "as_of": "2026-12-17",
+    "on_hand_qty": 75,
+    "reserved_qty": 0,
+    "available_qty": 75,
+    "safety_stock_qty": 0,
     "unit": "개",
-    "is_active": false
+    "location": "기본"
+   },
+   {
+    "dataset_id": "purchase_orders",
+    "purchase_order_id": "11",
+    "supplier_id": "26",
+    "doc_no": "PO-00001",
+    "order_date": "2026-12-03",
+    "status": "received",
+    "currency": "KRW",
+    "amount_krw": 5500000,
+    "amount_contract_currency": 5500000,
+    "expected_receipt_date": null,
+    "material_id": "31",
+    "ordered_qty": 100,
+    "unit": "개",
+    "unit_price": 50000,
+    "lines": [
+     {
+      "purchase_item_id": "11",
+      "material_id": "31",
+      "material_name": "E2F상품",
+      "ordered_qty": 100,
+      "received_qty": 100,
+      "unit_price": 50000,
+      "amount": 5000000,
+      "unit": "개"
+     }
+    ],
+    "forecast_cash_included": false,
+    "scenario_status": "historical",
+    "note": "헤더+라인 목록 — 다중 자재는 lines 참조"
+   },
+   {
+    "dataset_id": "purchase_orders",
+    "purchase_order_id": "12",
+    "supplier_id": "26",
+    "doc_no": "PO-00002",
+    "order_date": "2026-12-03",
+    "status": "confirmed",
+    "currency": "KRW",
+    "amount_krw": 11000,
+    "amount_contract_currency": 11000,
+    "expected_receipt_date": null,
+    "material_id": "31",
+    "ordered_qty": 10,
+    "unit": "개",
+    "unit_price": 1000,
+    "lines": [
+     {
+      "purchase_item_id": "12",
+      "material_id": "31",
+      "material_name": "E2F상품",
+      "ordered_qty": 10,
+      "received_qty": 0,
+      "unit_price": 1000,
+      "amount": 10000,
+      "unit": "개"
+     }
+    ],
+    "forecast_cash_included": false,
+    "scenario_status": "confirmed_future",
+    "note": "헤더+라인 목록 — 다중 자재는 lines 참조"
+   },
+   {
+    "dataset_id": "receipts",
+    "receipt_id": "expected-12",
+    "purchase_order_id": "12",
+    "material_id": "31",
+    "expected_date": null,
+    "expected_qty": 10,
+    "status": "expected",
+    "unit": "개",
+    "note": "발주 잔량 기반 예정 입고"
+   },
+   {
+    "dataset_id": "receipts",
+    "receipt_id": "20-11",
+    "purchase_order_id": "11",
+    "material_id": "31",
+    "received_date": "2026-12-03",
+    "received_qty": 40,
+    "status": "received",
+    "unit": "개",
+    "note": "입고 라인"
+   },
+   {
+    "dataset_id": "inventory_movements",
+    "movement_id": "35",
+    "material_id": "31",
+    "movement_type": "in",
+    "qty": 40,
+    "ref_type": "purchase_receipt",
+    "ref_id": "20",
+    "date": "2026-12-03"
+   },
+   {
+    "dataset_id": "inventory_movements",
+    "movement_id": "36",
+    "material_id": "31",
+    "movement_type": "in",
+    "qty": 60,
+    "ref_type": "purchase_receipt",
+    "ref_id": "21",
+    "date": "2026-12-03"
    }
   ],
   "pagination": {
    "offset": 0,
-   "limit": 5,
+   "limit": 500,
    "total_filtered": 17,
-   "has_more": true,
-   "next_offset": 5
+   "has_more": false,
+   "next_offset": null
   },
   "metadata": {
    "schema_version": "1.0",
@@ -287,8 +580,8 @@
    "source": "erp",
    "generated_data": true,
    "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
-   "snapshot_id": "snap-39ebc12a675d47a4a0732b8e",
-   "as_of_date": "2026-12-11",
+   "snapshot_id": "snap-eff1b7d3768d4cf4a96c875e",
+   "as_of_date": "2026-12-17",
    "datasets": {
     "suppliers": {
      "status": "available",
@@ -306,12 +599,12 @@
      "note": "자재/상품 구분 없음 — material_id는 상품 ID로 대체(partial)"
     },
     "inventory": {
-     "status": "partial",
+     "status": "available",
      "total_filtered": 1,
      "unit": "mixed",
      "currency": "KRW",
      "date_basis": "snapshot",
-     "note": "예약 재고 개념 없음 — reserved_qty=0"
+     "note": "예약 재고 개념이 없는 ERP라 reserved_qty=0이 실제 값 — material_id는 상품 ID"
     },
     "bom": {
      "status": "unsupported",
@@ -327,11 +620,12 @@
      "note": "헤더+라인 목록 제공 — 다중 자재 발주는 lines로 표시"
     },
     "receipts": {
-     "status": "partial",
+     "status": "available",
      "total_filtered": 3,
      "unit": "mixed",
      "currency": "KRW",
-     "date_basis": "received_date"
+     "date_basis": "received_date",
+     "note": "실제 입고는 라인 전개로 수량 제공 — expected는 발주 잔량 기반 예정으로 상태 구분"
     },
     "inventory_opening": {
      "status": "unsupported",
@@ -346,7 +640,8 @@
      "date_basis": "date"
     }
    }
-  }
+  },
+  "note_trimmed": "데이터셋별 2건씩만 수록(비식별 예시)"
  },
  "area_example_cash_flow": {
   "area_key": "cash_flow",
@@ -388,7 +683,7 @@
   ],
   "pagination": {
    "offset": 0,
-   "limit": 5,
+   "limit": 500,
    "total_filtered": 2,
    "has_more": false,
    "next_offset": null
@@ -399,8 +694,8 @@
    "source": "erp",
    "generated_data": true,
    "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
-   "snapshot_id": "snap-39ebc12a675d47a4a0732b8e",
-   "as_of_date": "2026-12-11",
+   "snapshot_id": "snap-eff1b7d3768d4cf4a96c875e",
+   "as_of_date": "2026-12-17",
    "datasets": {
     "cash_accounts": {
      "status": "unsupported",
@@ -432,6 +727,109 @@
      "date_basis": "period"
     }
    }
-  }
+  },
+  "note_trimmed": "데이터셋별 2건씩만 수록(비식별 예시)"
+ },
+ "area_example_lending": {
+  "area_key": "lending_receivables_payables",
+  "records": [
+   {
+    "dataset_id": "receivables",
+    "invoice_id": "27",
+    "customer_id": "25",
+    "doc_no": "S-00002",
+    "confirmed": true,
+    "currency": "KRW",
+    "remaining_amount": 1099890,
+    "status": "open",
+    "invoice_date": "2026-12-03",
+    "due_date": null
+   },
+   {
+    "dataset_id": "receivables",
+    "invoice_id": "30",
+    "customer_id": "25",
+    "doc_no": "S-00005",
+    "confirmed": true,
+    "currency": "KRW",
+    "remaining_amount": 165000,
+    "status": "open",
+    "invoice_date": "2026-12-03",
+    "due_date": null
+   },
+   {
+    "dataset_id": "payables",
+    "bill_id": "po-11",
+    "supplier_id": "26",
+    "confirmed": true,
+    "currency": "KRW",
+    "remaining_amount": 5500000,
+    "status": "open",
+    "due_date": null,
+    "invoice_date": "2026-12-03",
+    "note": "지급 추적 없음 — remaining은 상한 추정"
+   },
+   {
+    "dataset_id": "payables",
+    "bill_id": "po-12",
+    "supplier_id": "26",
+    "confirmed": false,
+    "currency": "KRW",
+    "remaining_amount": 11000,
+    "status": "open",
+    "due_date": null,
+    "invoice_date": "2026-12-03",
+    "note": "지급 추적 없음 — remaining은 상한 추정"
+   }
+  ],
+  "pagination": {
+   "offset": 0,
+   "limit": 500,
+   "total_filtered": 4,
+   "has_more": false,
+   "next_offset": null
+  },
+  "metadata": {
+   "schema_version": "1.0",
+   "company_id": "28",
+   "source": "erp",
+   "generated_data": true,
+   "note": "현재 DB는 개발용 가상 데이터 — generated_data=true",
+   "snapshot_id": "snap-eff1b7d3768d4cf4a96c875e",
+   "as_of_date": "2026-12-17",
+   "datasets": {
+    "loan_contracts": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "snapshot"
+    },
+    "debt_schedules": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "due_date"
+    },
+    "receivables": {
+     "status": "available",
+     "total_filtered": 2,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "snapshot"
+    },
+    "payables": {
+     "status": "partial",
+     "total_filtered": 2,
+     "unit": "mixed",
+     "currency": "KRW",
+     "date_basis": "snapshot",
+     "note": "매입 지급 추적 없음 — remaining_amount=total_amount(미지급 가정, 상한 추정)"
+    },
+    "foreign_exposures": {
+     "status": "unsupported",
+     "total_filtered": null,
+     "date_basis": "snapshot"
+    }
+   }
+  },
+  "note_trimmed": "데이터셋별 2건씩만 수록(비식별 예시)"
  }
 }

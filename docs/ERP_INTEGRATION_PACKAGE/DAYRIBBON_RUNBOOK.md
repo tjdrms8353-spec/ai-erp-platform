@@ -32,3 +32,41 @@
 
 ## 6. dayribbon 측 후속 검증(결함 수정 후)
 어댑터 확인 → 운영 API 연결 → 스냅샷 수신 → BI 수치 비교 → 변경 후 갱신(TTL 600초 이내 캐시 — 갱신은 신규 snapshots/latest 호출) → 통합 분석 → 연결 실패 시 dayribbon 기존 기능 유지. 실패를 가짜 데이터로 위장 금지, 기업별 접근 제한 유지.
+
+## 7. 데이터 완성도 보완(2026-12-17) — available 5→10
+
+ERP 연동 API의 데이터 제공 범위가 보완됐다(아직 운영 미배포 — ERP 배포 후 유효).
+
+### 변경 전후 영역별 지원 상태
+| 상태 | 변경 전 | 변경 후 |
+|---|---|---|
+| available | 5 (products·customers·suppliers·inventory_movements·receivables) | **10** (+orders·order_lines·deliveries·inventory·receipts) |
+| partial | 9 | **4** (materials·purchase_orders·payables·cash_flow_events) |
+| unsupported | 18 | 18 (변경 없음) |
+
+### 승격된 데이터셋의 분석 활용
+- **orders**: confirmation_date·supply_amount·tax_amount·total_amount(부가세 포함)·status·customer_id 모두 실제 값 — 매출 추이·월별 집계 가능
+- **order_lines**: remaining_qty·delivered_qty·unit_price·currency 실제 값 — 출고 완료 라인은 remaining=0, 미출고는 remaining=ordered. 수주잔량(order backlog) 계산 가능
+- **deliveries**: 라인 단위 전개 — order_line_id·delivered_qty·delivery_date 실제 값. 전량 출고 구조라 라인 delivered_qty=ordered_qty
+- **inventory**: 상품 실제 단위로 on_hand 제공 — reserved_qty=0은 예약 개념 부재의 실제 값
+- **receipts**: 실제 입고 라인 전개 + 미입고 발주 잔량은 status=expected로 구분
+
+### supports_analysis() 수정 시 필요한 조건(dayribbon 측 작업)
+dayribbon이 지표별로 필요한 데이터셋의 상태를 확인해 **지표 단위로 활성화**하는 방식을 권한다:
+1. 매출 추이·매출 분석: orders(available)만으로 가능
+2. 수주잔량·납품 분석: orders+order_lines+deliveries(모두 available)로 가능
+3. 미수금: receivables(available, 기존과 동일)
+4. 재고 분석: inventory+inventory_movements(available)로 수량 추이 가능 — 단 materials가 partial이라 **BOM·소요량 전개가 필요한 지표는 여전히 불가**
+5. 채무(미지급금) 확정 분석: payables가 partial 유지 — 지급 추적 기능이 ERP에 없어 정확한 지급액 미제공. 상한 추정값을 확정값처럼 사용하지 말 것
+6. 현금 흐름: cash_flow_events는 실제 수금·비용 지출만(partial) — 예정 현금·계좌 잔액 지표는 불가
+7. 생산·품질·설비·인사·대출 관련 지표: unsupported 18종 — ERP에 기능 자체가 없어 제공 불가
+
+### 데이터 집계 기준
+- 금액: KRW, orders.total_amount는 부가세 포함 — 공급가 기준 집계가 필요하면 supply_amount 사용
+- 날짜 기준: orders=confirmation_date(=issue_date), deliveries=delivery_date, receipts=received_date, inventory_movements=date
+- 취소 거래(cancelled)는 모든 데이터셋에서 제외됨 — 집계 시 별도 필터 불필요
+- 견적은 orders에서 status=quotation으로 분리 제공 — 확정 매출 집계 시 제외 필요
+- 데이터 없음과 실제 0: 행이 없으면 데이터 없음, 수량 0은 실제 0
+
+### 정합성 검증 기준(갱신된 실측값은 배포 후 확인)
+배포 후 dayribbon에서 검증 시: 매출 건수·미수금 합계(기존 확인값 84,832,000원은 참고)가 ERP 업무 화면과 일치하는지, 출고 완료 매출의 order_lines remaining_qty=0인지 비교.

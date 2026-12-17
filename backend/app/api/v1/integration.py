@@ -30,22 +30,23 @@ DATASETS = {
     # orders 영역
     "products": {"area": "orders", "status": "available", "date_basis": "snapshot", "priority": "P2"},
     "customers": {"area": "orders", "status": "available", "date_basis": "snapshot", "priority": "P2"},
-    "orders": {"area": "orders", "status": "partial", "date_basis": "confirmation_date", "priority": "P0",
-               "note": "우리 ERP는 주문/확정 통합 구조 — 확정일=issue_date, 견적=quotation"},
-    "order_lines": {"area": "orders", "status": "partial", "date_basis": "parent_order", "priority": "P0",
-                    "note": "라인별 출고 추적 없음 — remaining_qty=ordered_qty"},
-    "deliveries": {"area": "orders", "status": "partial", "date_basis": "delivery_date", "priority": "P0",
-                   "note": "라인별 배송 없음 — 매출 shipped_at 기준 주문 단위만"},
+    "orders": {"area": "orders", "status": "available", "date_basis": "confirmation_date", "priority": "P0",
+               "note": "우리 ERP는 주문/확정 통합 구조 — 확정일=issue_date, 견적=quotation. total_amount는 부가세 포함, 라인 금액은 공급가 기준"},
+    "order_lines": {"area": "orders", "status": "available", "date_basis": "parent_order", "priority": "P0",
+                    "note": "출고는 주문 단위 — 출고 시 전 라인 전량 납품으로 remaining/delivered를 실제 상태로 제공"},
+    "deliveries": {"area": "orders", "status": "available", "date_basis": "delivery_date", "priority": "P0",
+                   "note": "주문 단위 출고를 라인별로 전개 — delivered_qty=ordered_qty(전량 출고 구조)"},
     # purchasing 영역
     "suppliers": {"area": "purchasing_inventory_bom", "status": "available", "date_basis": "snapshot", "priority": "P0"},
     "materials": {"area": "purchasing_inventory_bom", "status": "partial", "date_basis": "snapshot", "priority": "P0",
                   "note": "자재/상품 구분 없음 — material_id는 상품 ID로 대체(partial)"},
-    "inventory": {"area": "purchasing_inventory_bom", "status": "partial", "date_basis": "snapshot", "priority": "P0",
-                  "note": "예약 재고 개념 없음 — reserved_qty=0"},
+    "inventory": {"area": "purchasing_inventory_bom", "status": "available", "date_basis": "snapshot", "priority": "P0",
+                  "note": "예약 재고 개념이 없는 ERP라 reserved_qty=0이 실제 값 — material_id는 상품 ID"},
     "bom": {"area": "purchasing_inventory_bom", "status": "unsupported", "date_basis": "snapshot", "priority": "P0"},
     "purchase_orders": {"area": "purchasing_inventory_bom", "status": "partial", "date_basis": "order_date", "priority": "P0",
                         "note": "헤더+라인 목록 제공 — 다중 자재 발주는 lines로 표시"},
-    "receipts": {"area": "purchasing_inventory_bom", "status": "partial", "date_basis": "received_date", "priority": "P0"},
+    "receipts": {"area": "purchasing_inventory_bom", "status": "available", "date_basis": "received_date", "priority": "P0",
+                 "note": "실제 입고는 라인 전개로 수량 제공 — expected는 발주 잔량 기반 예정으로 상태 구분"},
     "inventory_opening": {"area": "purchasing_inventory_bom", "status": "unsupported", "date_basis": "as_of", "priority": "P1"},
     "inventory_movements": {"area": "purchasing_inventory_bom", "status": "available", "date_basis": "date", "priority": "P2"},
     # production 영역 — 전부 미지원
@@ -231,30 +232,44 @@ def build_rows(db: Session, ws: str) -> dict:
             rows["suppliers"].append({"supplier_id": str(r[0]), "supplier_name": r[1], "biz_no": r[3], "ceo": r[4], "email": r[5], "phone": r[6]})
 
     sale_status_map = {"quote": "quotation", "issued": "confirmed", "partially_paid": "confirmed", "paid": "completed", "cancelled": "cancelled"}
-    sales = q("SELECT id,customer_id,doc_no,issue_date,due_date,status,total_amount,currency,paid_amount,receivable_amount,shipped_at FROM sales WHERE workspace_id=:ws AND deleted_at IS NULL ORDER BY id")
+    sales = q("SELECT id,customer_id,doc_no,issue_date,due_date,status,total_amount,currency,paid_amount,receivable_amount,shipped_at,supply_amount,tax_amount FROM sales WHERE workspace_id=:ws AND deleted_at IS NULL ORDER BY id")
     sale_customer = {str(r[0]): r[1] for r in sales}
+    sale_shipped = {str(r[0]): r[10] for r in sales}  # order 단위 출고일 — None이면 미출고
+    customer_names = {str(r[0]): r[1] for r in q("SELECT id,name FROM customers WHERE workspace_id=:ws AND deleted_at IS NULL")}
+    product_units = {str(r[0]): (r[1] or "개") for r in q("SELECT id,unit FROM products WHERE workspace_id=:ws AND deleted_at IS NULL")}
     for r in sales:
         sid, status = str(r[0]), r[5]
         if status == "cancelled":
             continue  # 취소 제외(계약 4항)
         confirmed = status in ("issued", "partially_paid", "paid")
         rows["orders"].append({
-            "order_id": sid, "customer_id": str(r[1]) if r[1] else None, "doc_no": r[2],
+            "order_id": sid, "customer_id": str(r[1]) if r[1] else None,
+            "customer_name": customer_names.get(str(r[1]) or ""),
+            "doc_no": r[2],
             "confirmation_date": _d(r[3]) if confirmed else None, "confirmed": confirmed,
             "currency": r[7] or "KRW", "status": sale_status_map.get(status, status),
-            "total_amount": _num(r[6]), "order_date": _d(r[3]), "promised_delivery_date": _d(r[4]),
+            "total_amount": _num(r[6]), "supply_amount": _num(r[11]), "tax_amount": _num(r[12]),
+            "order_date": _d(r[3]), "promised_delivery_date": _d(r[4]),
             "scenario_status": "historical" if confirmed else "planned"})
-        if r[10]:  # shipped_at — 주문 단위 배송(partial)
-            rows["deliveries"].append({"order_id": sid, "order_line_id": None, "delivery_date": _d(r[10]),
-                                       "delivered_qty": None, "note": "주문 단위 출고일 — 라인별 수량 미지원"})
     for r in q("SELECT id,sale_id,product_id,description,qty,unit_price,amount FROM sales_items WHERE deleted_at IS NULL ORDER BY id"):
         sale_id = str(r[1])
         if sale_id not in sale_customer:
             continue  # 타 워크스페이스 라인 제외(부모 기준)
+        shipped_at = sale_shipped.get(sale_id)
+        ordered = _num(r[4])
+        # 출고는 주문 단위로만 존재 — 출고된 주문은 전 라인 전량 납품이 실제 상태다.
+        delivered = ordered if shipped_at else 0
         rows["order_lines"].append({
             "order_line_id": str(r[0]), "order_id": sale_id, "product_id": str(r[2]) if r[2] else None,
-            "product_name": r[3], "ordered_qty": _num(r[4]), "remaining_qty": _num(r[4]),
-            "unit_price": _num(r[5]), "line_amount": _num(r[6]), "currency": "KRW", "unit": "개"})
+            "product_name": r[3], "ordered_qty": ordered, "remaining_qty": (ordered or 0) - (delivered or 0),
+            "delivered_qty": delivered,
+            "unit_price": _num(r[5]), "line_amount": _num(r[6]), "currency": "KRW",
+            "unit": product_units.get(str(r[2]) or "", "개")})
+        if shipped_at:
+            rows["deliveries"].append({
+                "delivery_id": sale_id + "-" + str(r[0]), "order_id": sale_id, "order_line_id": str(r[0]),
+                "delivery_date": _d(shipped_at), "delivered_qty": delivered,
+                "status": "delivered", "note": "주문 단위 출고를 라인으로 전개"})
 
     purchase_info = {}
     purchase_rows = q("SELECT id,customer_id,doc_no,order_date,status,total_amount,currency,expected_date FROM purchases WHERE workspace_id=:ws AND deleted_at IS NULL ORDER BY id")
@@ -345,7 +360,7 @@ def build_rows(db: Session, ws: str) -> dict:
             "material_id": str(r[0]), "as_of": date.today().isoformat(),
             "on_hand_qty": _num(r[1]) or 0, "reserved_qty": 0,
             "available_qty": _num(r[1]) or 0, "safety_stock_qty": _num(ss) or 0,
-            "unit": "개", "location": r[2]})
+            "unit": product_units.get(str(r[0]), "개"), "location": r[2]})
     for r in q("SELECT id,product_id,movement_type,qty,ref_type,ref_id,moved_at FROM inventory_movements WHERE workspace_id=:ws AND deleted_at IS NULL ORDER BY moved_at,id"):
         rows["inventory_movements"].append({
             "movement_id": str(r[0]), "material_id": str(r[1]), "movement_type": r[2],

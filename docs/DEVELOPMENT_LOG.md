@@ -2394,3 +2394,13 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 변경 갱신: 신규 매출 90001 등록·확정·출고·부분입금 50% 후 다음 스냅샷에 즉시 반영(orders 19·미수금 잔여 330,000원) — 실시간 반영 구조 확인. 취소 409는 출고·입금 후 취소 불가인 정상 업무 규칙(해당 매출은 유효 테스트 데이터로 유지)
 - 인증·제어: 만료·폐기 임시 토큰 401 확인 후 정리, 미허용 기업 404, 감사 로그 적재 확인, dayribbon 토큰 유지
 - 시드 변경으로 미수금·매출 수치는 검증 시점 기준 — dayribbon 측은 ERP 업무 API 대조 없이 연동 응답 자체를 기준으로 사용
+
+## 2026-12-17 연동 API 데이터 완성도 보완 — available 5→10 (미배포)
+
+- 배경: dayribbon 실연동 검증에서 API 연결·수신은 정상이나 partial 데이터는 완전한 분석에 사용하지 않는 계약상 매출·수주·납품 지표 차단 확인 — ERP 측 데이터 제공 완성도 보완 착수(코드 수정·로컬/TiDB 테스트 검증까지 승인 범위, 배포는 별도 승인)
+- partial 실제 원인 분석: ①order_lines/deliveries — 변환 로직이 라인 잔량을 보수적으로 전량 미납으로만 제공했으나, 우리 ERP는 주문 단위 전량 출고 구조라 shipped_at 기준으로 라인 잔량·납품 수량이 실제 확정 가능 ②inventory — reserved_qty=0은 예약 개념 부재의 실제 값이며 계약 필수 7필드 충족 ③receipts — 라인 전개로 실제 수량 제공 중. payables는 지급 추적 기능 부재로 partial 유지가 정확(근거 없는 승격 배제)
+- 구현(backend/app/api/v1/integration.py, 마이그레이션 없음): order_lines remaining/delivered를 shipped_at 기반 실제 값으로, deliveries 라인 단위 전개(delivery_id={sale}-{line}), orders supply_amount/tax_amount 추가(하위 호환), inventory unit을 상품 실제 단위로. 가짜 데이터·0 채우기 없음
+- 승격: orders·order_lines·deliveries·inventory·receipts → available 10/partial 4/unsupported 18
+- 검증: 회귀 tests/test_integration_build_rows.py 6 passed(출고 라인 진실성·미출고 잔량 신규), 백엔드 전체 453 passed/9 skipped(SQLite), TiDB ai_erp_test 픽스처 검증(출고 remaining=0·미출고 remaining=50·deliveries 라인 전개·unit=EA 확인 후 정리), 운영 TiDB 실데이터 읽기(ws 180005: orders 필수 누락 0·출고 라인 19건 remaining=0·deliveries 19건 라인 레벨·receipts received 30건 결측 0)
+- 문서 갱신: ERP_API_IMPLEMENTATION_RESULT.md §6 신설, DAYRIBBON_RUNBOOK.md §7(dayribbon supports_analysis() 수정 조건·지표별 활성화 방법), ERP_API_CONTRACT.md 부록 A(구현 준수 현황), ERP_API_ACTUAL_RESPONSE.json 재캡처(2026-12-17, 로컬 dev.db)
+- 미검증·잔여: 운영 배포 전이라 운영 API는 구버전 상태 — 배포 후 capabilities 실측·dayribbon 종단 검증 필요. payables 정확 지급액은 매입 지급 추적 기능 선행 필요. unsupported 18종(생산·BOM·대출 등)은 ERP 기능 부재로 장기 미지원

@@ -54,3 +54,70 @@ def test_build_rows_with_string_qty_receipt(db_session):
     assert received, "입고 라인이 수집되어야 함"
     assert received[0]["received_qty"] == 90  # '90.000' → 90
     json.dumps(rows)  # 스냅샷 저장 직렬화 가능
+
+
+def _seed_sales(db, shipped):
+    """출고/미출고 매출 1건씩 — 라인 잔량·납품 전개 검증용."""
+    from app.db.models.b2b.sale import Sale, SaleItem
+    u = User(email="br2@test.com", password_hash=hash_password("x"), display_name="t", status="ACTIVE")
+    db.add(u); db.flush()
+    ws = Workspace(name="br ws2", type="COMPANY", owner_id=u.id)
+    db.add(ws); db.flush()
+    db.add(Membership(workspace_id=ws.id, user_id=u.id, role="owner"))
+    c = Customer(workspace_id=ws.id, name="거래처", type="corp", relation="customer", is_active=True)
+    db.add(c); db.flush()
+    p = Product(workspace_id=ws.id, sku="P9", name="반도체", unit="EA", price=1000, track_inventory=True)
+    db.add(p); db.flush()
+    from datetime import datetime
+    for i, ship in enumerate(shipped):
+        s = Sale(workspace_id=ws.id, customer_id=c.id, doc_no=f"S-{i}", issue_date=date.today(),
+                 status="issued", supply_amount=100000, tax_amount=10000, total_amount=110000,
+                 currency="KRW", shipped_at=datetime.utcnow() if ship else None)
+        db.add(s); db.flush()
+        db.add(SaleItem(sale_id=s.id, product_id=p.id, description="반도체", qty=100, unit_price=1000, amount=100000))
+    db.commit()
+    return ws
+
+
+def test_order_lines_shipped_delivery_truth(db_session):
+    """출고된 매출은 전 라인 전량 납품 — remaining=0·delivered=ordered, 라인별 납품 행 생성."""
+    ws = _seed_sales(db_session, [True])
+    rows = build_rows(db_session, str(ws.id))
+    line = rows["order_lines"][0]
+    assert line["remaining_qty"] == 0 and line["delivered_qty"] == 100 and line["ordered_qty"] == 100
+    assert line["unit"] == "EA"  # 상품 단위 사용(하드코딩 '개' 아님)
+    delivery = rows["deliveries"][0]
+    assert delivery["order_line_id"] == line["order_line_id"]
+    assert delivery["delivered_qty"] == 100 and delivery["delivery_date"]
+    assert delivery["delivery_id"]
+
+
+def test_order_lines_unshipped_remaining_truth(db_session):
+    """미출고 매출은 전량 미납 — remaining=ordered·delivered=0, 납품 행 없음."""
+    ws = _seed_sales(db_session, [False])
+    rows = build_rows(db_session, str(ws.id))
+    line = rows["order_lines"][0]
+    assert line["remaining_qty"] == 100 and line["delivered_qty"] == 0
+    assert rows["deliveries"] == []
+
+
+def test_orders_amount_breakdown_and_customer_name(db_session):
+    """orders는 부가세 분리 표기와 거래처명을 실제 값으로 제공."""
+    ws = _seed_sales(db_session, [False])
+    rows = build_rows(db_session, str(ws.id))
+    order = rows["orders"][0]
+    assert order["supply_amount"] == 100000 and order["tax_amount"] == 10000
+    assert order["total_amount"] == 110000
+    assert order["customer_name"] == "거래처"
+    for field in ("confirmation_date", "confirmed", "currency", "order_id", "status", "total_amount"):
+        assert field in order
+
+
+def test_promoted_dataset_statuses():
+    """승격 영역의 상태가 capabilities 정의에 반영됐는지 고정."""
+    from app.api.v1.integration import DATASETS
+    for key in ("orders", "order_lines", "deliveries", "inventory", "receipts"):
+        assert DATASETS[key]["status"] == "available", key
+    # 근거 없는 승격 방지 — 지급 추적·포장 단위·다중라인 헤더는 partial 유지
+    for key in ("payables", "materials", "purchase_orders", "cash_flow_events"):
+        assert DATASETS[key]["status"] == "partial", key

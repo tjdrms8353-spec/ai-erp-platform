@@ -1240,3 +1240,12 @@ PO-00001은 BRW-P2 5개가 미입고로 남아 전체 상태는 `partially_recei
 - 결함 수정 회귀: test_integration_build_rows.py 2건(입고 JSON 문자열 수량 재현) 추가, 백엔드 전체 **449 passed / 0 failed**
 - 운영 실측(92abd82 배포 후): snapshots/latest 200·areas 200·정합성(미수금 84,502,000원 ERP 일치)·변경 즉시 반영·만료/폐기 401·미허용 기업 404·감사 로그 — 전부 PASS
 - capabilities 32영역: available 5(products/customers/suppliers/inventory_movements/receivables)·partial 9·unsupported 18 — 문서와 일치
+
+## 2026-12-17 — 연동 API 데이터 완성도 보완 검증 (미배포)
+
+- 회귀 테스트: tests/test_integration_build_rows.py **6 passed** — 신규 2건(출고 라인 remaining=0·delivered=ordered·납품 행 생성 / 미출고 remaining=ordered·납품 행 없음) 포함
+- 백엔드 전체 회귀: **453 passed / 9 skipped / 0 failed** (SQLite, 12분 14초)
+- TiDB 테스트 DB(ai_erp_test): 최소 픽스처로 build_rows 직접 실행 — 출고 remaining=0·미출고 remaining=50·deliveries 라인 전개(delivered_qty=100)·unit=EA 확인, 검증 후 픽스처 정리 완료
+- 운영 TiDB 읽기 전용 실측(ws 180005): orders 19건 필수 필드 누락 0·출고 라인 19건 remaining=0 검증 True·deliveries 19건 라인 레벨·inventory 7건·receipts received 30건 결측 0
+- capabilities 실제 응답 재캡처(로컬 dev.db, ws 28): available 10·partial 4·unsupported 18 — docs/ERP_API_ACTUAL_RESPONSE.json 갱신
+- 미검증: 운영 배포 후 실측(배포는 별도 승인), 프론트엔드 변경 없음(연동 API는 백엔드 전용)

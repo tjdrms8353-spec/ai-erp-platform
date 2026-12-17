@@ -339,3 +339,30 @@ AI Context 일정 근거. base 전망은 이 배열이 아니라 정규화된 ob
 
 ## 8. 인수 기준 및 협의 사항
 팀원은 지원/부분/미지원 32종 매핑표, 실제 API base URL, 인증 방식(비밀값 별도), 테스트 기업 ID, 기준일/스냅샷 방식, 실제 응답 샘플(비식별), 상태·단위·기간 차이, 미지원 원인과 구현 파일/테스트 결과를 전달한다. 인증 기업 격리, 페이지 중복/누락 없음, 정상 0건 구분, ID 참조 및 현금 원장 중복 방지, 재고/BOM/예약 대사를 확인한다. API 경로와 스냅샷 저장 방식은 신규 제안이며 팀원 구현을 확인한 뒤 조정 가능. 실 ERP 테스트는 아직 수행하지 않았다.
+
+---
+
+## 부록 A. ERP 측 구현 준수 현황(2026-12-17 갱신)
+
+이 부록은 계약 자체의 변경이 아니라, ai-erp-platform 구현이 본 계약의 필수 필드를 어디까지 충족하는지 기록한 것이다. 상세는 `docs/ERP_API_IMPLEMENTATION_RESULT.md` §6 참조.
+
+### 필수 필드 충족으로 available 승격된 데이터셋(변환 로직 보완, 가짜 데이터 없음)
+| dataset | 계약 필수 필드 충족 근거 |
+|---|---|
+| orders | confirmation_date(=issue_date, 주문/확정 통합 구조의 실제 값)·confirmed·currency·order_id·status·total_amount 모두 실제 값. supply_amount·tax_amount·customer_name을 계약 외 추가 필드로 제공 |
+| order_lines | currency·order_id·order_line_id·product_id·remaining_qty·unit_price 충족. remaining_qty는 shipped_at 기반 실제 값(출고 완료=0, 미출고=ordered). delivered_qty·ordered_qty·unit(상품 마스터 단위) 추가 제공 |
+| deliveries | delivered_qty·delivery_date·order_id·order_line_id 충족 — 라인 단위 전개, delivery_id·status 추가. 전량 출고 구조라 delivered_qty=ordered_qty는 실제 값 |
+| inventory | as_of·available_qty·material_id·on_hand_qty·reserved_qty·safety_stock_qty·unit 7개 필수 필드 모두 실제 값(reserved_qty=0은 예약 개념 부재 ERP의 실제 값, safety_stock은 상품 마스터 값) |
+| receipts | 실제 입고 라인 전개로 material_id·received_qty 실제 값, 미입고 잔량은 status=expected로 상태 구분 |
+
+### 유지되는 제약(계약상 완전 충족 불가 — partial/unsupported 유지)
+- payables: 지급 추적 기능 부재 — remaining_amount는 상한 추정, 확정값 아님
+- cash_flow_events: 실제 수금·비용 지출만 — 계좌 원장·예정 현금 없음
+- materials: 자재/상품 구분 부재(material_id=product_id 대체)
+- purchase_orders: 다중 자재 발주는 헤더 첫 라인 + lines 배열(계약 외 확장)
+- 생산·BOM·품질·설비·대출·외화·인사 18종: ERP에 기능 자체가 없음
+
+### 집계 시 주의(구현 기준)
+- orders.total_amount는 부가세 포함 — 공급가 기준은 supply_amount 사용
+- 취소(cancelled) 거래는 전 데이터셋에서 제외, 견적은 orders.status=quotation으로 분리
+- 본 부록의 승격은 2026-12-17 코드 기준이며 운영 배포 전까지 운영 API에는 반영되지 않는다
