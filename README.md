@@ -3,7 +3,8 @@
 > AI 비서와 사용자 승인 기반 자동화를 결합한 개인·개인사업자·기업용 업무 관리 플랫폼
 
 **서비스 접속**: https://ai-erp-frontend-nj1j.onrender.com — 회원가입 없이 **원클릭 데모**로 즉시 체험할 수 있습니다
-**백엔드 API**: https://ai-erp-platform.onrender.com · **저장소**: https://github.com/tjdrms8353-spec/ai-erp-platform (Private)
+**백엔드 API**: https://ai-erp-platform.onrender.com · **저장소**: https://github.com/tjdrms8353-spec/ai-erp-platform
+**개발자 포트폴리오**: https://song-seonggeun-portfolio.netlify.app/
 
 ---
 
@@ -103,14 +104,16 @@ flowchart LR
         DB[("TiDB Cloud<br/>ai_erp")]
         R2[("Cloudflare R2<br/>파일 객체")]
     end
-    subgraph External["외부 AI"]
+    subgraph External["외부 서비스"]
         GEM["Gemini API<br/>가명화 명령 구조만"]
+        BI["외부 BI 시스템<br/>(dayribbon 등)"]
     end
     UI --> FE
     UI -->|HTTPS + JWT| BE
     BE -->|TLS + SQL| DB
     BE -->|SigV4 서명| R2
     BE -->|의도 분석만| GEM
+    BI -->|REST 읽기 전용<br/>클라이언트별 토큰| BE
 ```
 
 ### AI 비서 처리 흐름 — 외부 전송 없는 구조
@@ -277,3 +280,14 @@ npm run dev
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | 테스트 보고서 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 시스템 설계 |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | 요구사항 정의 |
+
+---
+
+## 14. About — 개발자
+
+**송성근 (Song Seonggeun)** — 1인 기획·설계·개발·배포
+
+- **포트폴리오**: https://song-seonggeun-portfolio.netlify.app/
+- **GitHub**: https://github.com/tjdrms8353-spec
+- 이 프로젝트는 기획(요구사항 정의)부터 DB 설계·백엔드·프론트엔드·AI 연동·OCR·운영 배포까지 전 과정을 직접 수행한 개인 프로젝트입니다
+- 상세 개발 과정과 문제 해결 기록: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) · [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
