@@ -365,4 +365,4 @@ AI Context 일정 근거. base 전망은 이 배열이 아니라 정규화된 ob
 ### 집계 시 주의(구현 기준)
 - orders.total_amount는 부가세 포함 — 공급가 기준은 supply_amount 사용
 - 취소(cancelled) 거래는 전 데이터셋에서 제외, 견적은 orders.status=quotation으로 분리
-- 본 부록의 승격은 2026-12-17 코드 기준이며 운영 배포 전까지 운영 API에는 반영되지 않는다
+- 본 부록의 승격은 2026-12-17 운영 배포(커밋 6f9f164)로 운영 API에 반영 완료 — 운영 실측 검증 통과

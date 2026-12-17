@@ -1249,3 +1249,9 @@ PO-00001은 BRW-P2 5개가 미입고로 남아 전체 상태는 `partially_recei
 - 운영 TiDB 읽기 전용 실측(ws 180005): orders 19건 필수 필드 누락 0·출고 라인 19건 remaining=0 검증 True·deliveries 19건 라인 레벨·inventory 7건·receipts received 30건 결측 0
 - capabilities 실제 응답 재캡처(로컬 dev.db, ws 28): available 10·partial 4·unsupported 18 — docs/ERP_API_ACTUAL_RESPONSE.json 갱신
 - 미검증: 운영 배포 후 실측(배포는 별도 승인), 프론트엔드 변경 없음(연동 API는 백엔드 전용)
+
+## 2026-12-17 — 운영 배포 후 최종 실측 (커밋 6f9f164)
+
+- Render 자동 배포 완료 후 운영 실측: capabilities **available 10·partial 4·unsupported 18** 확인
+- snapshots/latest 200·areas 4개 영역 200 — orders 19건 필수 누락 0·supply+tax=total 19/19, order_lines 출고 19건 remaining=0, deliveries 19건 라인 레벨, inventory 7건 필수 7필드 충족, receipts 30건, receivables 미수금 84,832,000원 일치
+- 기존 기능: health 200·health/db connected·auth 라우트 정상

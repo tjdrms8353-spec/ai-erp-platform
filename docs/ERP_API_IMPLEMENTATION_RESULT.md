@@ -1,7 +1,7 @@
 # ERP 연동 API 구현 결과(ERP_API_IMPLEMENTATION_RESULT)
 
 작성일: 2026-12-10 / 최종 갱신: 2026-12-17 | 대상 프로젝트: ai-erp-platform | 계약서: docs/ERP_INTEGRATION_PACKAGE/ERP_API_CONTRACT.md v1.0
-※ 2026-12-17 데이터 완성도 보완: orders·order_lines·deliveries·inventory·receipts를 partial→available로 승격(available 5→10, partial 9→4). 승격 근거·변환 방식은 아래 §2·§4와 DAYRIBBON_RUNBOOK §7 참조. 아직 미배포 — 운영 반영은 배포 후 유효.
+※ 2026-12-17 데이터 완성도 보완: orders·order_lines·deliveries·inventory·receipts를 partial→available로 승격(available 5→10, partial 9→4). 승격 근거·변환 방식은 아래 §2·§4와 DAYRIBBON_RUNBOOK §7 참조. 2026-12-17 운영 배포 완료(커밋 6f9f164) — 운영 API 실측 available 10·partial 4·unsupported 18 확인.
 ※ 연동 패키지 원본은 파일명 `ERP_INTEGRATION_RESULT.md`·`ERP_ACTUAL_API_SAMPLE.json`을 요구하나, 사용자 지시서의 파일명(`ERP_API_IMPLEMENTATION_RESULT.md`·`ERP_API_ACTUAL_RESPONSE.json`)을 우선 적용했다 — 내용은 동일한 전달 항목을 포함한다.
 
 ## 1. API 주소 및 인증

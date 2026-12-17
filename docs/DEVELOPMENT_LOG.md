@@ -2404,3 +2404,11 @@ backend 404 passed/9 skipped/0 failed + real_llm 14 + frontend 120 = 538개. TiD
 - 검증: 회귀 tests/test_integration_build_rows.py 6 passed(출고 라인 진실성·미출고 잔량 신규), 백엔드 전체 453 passed/9 skipped(SQLite), TiDB ai_erp_test 픽스처 검증(출고 remaining=0·미출고 remaining=50·deliveries 라인 전개·unit=EA 확인 후 정리), 운영 TiDB 실데이터 읽기(ws 180005: orders 필수 누락 0·출고 라인 19건 remaining=0·deliveries 19건 라인 레벨·receipts received 30건 결측 0)
 - 문서 갱신: ERP_API_IMPLEMENTATION_RESULT.md §6 신설, DAYRIBBON_RUNBOOK.md §7(dayribbon supports_analysis() 수정 조건·지표별 활성화 방법), ERP_API_CONTRACT.md 부록 A(구현 준수 현황), ERP_API_ACTUAL_RESPONSE.json 재캡처(2026-12-17, 로컬 dev.db)
 - 미검증·잔여: 운영 배포 전이라 운영 API는 구버전 상태 — 배포 후 capabilities 실측·dayribbon 종단 검증 필요. payables 정확 지급액은 매입 지급 추적 기능 선행 필요. unsupported 18종(생산·BOM·대출 등)은 ERP 기능 부재로 장기 미지원
+
+## 2026-12-17 연동 API 데이터 완성도 보완 운영 배포·최종 검증 (6f9f164)
+
+- develop·main 동시 push 후 Render 자동 배포 완료 — 운영 capabilities 실측 available 10·partial 4·unsupported 18 확인(배포 전 5·9·18에서 변경)
+- 운영 실측(ws 180005, snapshots/latest 200·areas 200): orders 19건 필수 필드 누락 0·supply_amount+tax_amount=total_amount 19/19 일치·cancelled 제외 확인, order_lines 필수 누락 0·출고 라인 19건 remaining=0, deliveries 19건 필수 누락 0·delivery_id 존재, inventory 7건 필수 7필드 누락 0, receipts received 30건 수량 존재, receivables 13건 미수금 합계 84,832,000원(기존 실측값과 일치), inventory_movements 49건, cash_flow_events 19건(inflow 13·outflow 6)
+- 기존 ERP 기능 유지: /api/v1/health 200·/health/db mysql connected·로그인 라우트 정상(405=라우트 존재) — 배포 diff가 integration.py 한정이며 전체 회귀 453 passed 사전 통과
+- ERP_API_ACTUAL_RESPONSE.json을 운영 API 실캡처로 최종 갱신, RUNBOOK·CONTRACT·IMPLEMENTATION_RESULT의 미배포 표기를 운영 실측 결과로 갱신
+- dayribbon 측 후속(supports_analysis 판단·BI 검증)은 dayribbon 프로젝트 세션에서 진행 — ERP 측 연동 개발은 여기서 종료
